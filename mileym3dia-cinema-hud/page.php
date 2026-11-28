@@ -1,6 +1,6 @@
 <?php
 /**
- * Default Universal Page Template (Clean Cinema HUD Subpage Header)
+ * Default Universal Page Template
  *
  * @package mileym3dia-hud
  */
@@ -9,7 +9,7 @@ get_header();
 get_template_part( 'template-parts/subpage-hud-header' );
 ?>
 
-<main id="primary" class="m3-zone-section">
+<main id="primary" class="m3-section-dark">
 	<div class="m3-wrap">
 		<?php
 		while ( have_posts() ) :

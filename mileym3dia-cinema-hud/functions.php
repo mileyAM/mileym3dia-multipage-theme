@@ -1,11 +1,6 @@
 <?php
 /**
- * MILEYM3DIA — Official M3 Cinema HUD Theme Functions
- *
- * Implements the 3-Pillar Zone Architecture from "Design System":
- * - Zone 01: M3 Studio   (#FF2825 Red)
- * - Zone 02: Creator Hub (#0088FF Blue)
- * - Zone 03: Insights    (#00DF59 Green)
+ * MILEYM3DIA Studio — Theme Setup, CPTs & Starter Content
  *
  * @package mileym3dia-hud
  */
@@ -14,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'M3_HUD_VERSION', '2.0.0' );
+define( 'M3_STUDIO_VERSION', '3.0.0' );
 
 function m3_hud_setup() {
 	add_theme_support( 'title-tag' );
@@ -25,10 +20,19 @@ function m3_hud_setup() {
 		'html5',
 		array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' )
 	);
+	add_theme_support(
+		'custom-logo',
+		array(
+			'height'      => 128,
+			'width'       => 128,
+			'flex-height' => true,
+			'flex-width'  => true,
+		)
+	);
 
 	register_nav_menus(
 		array(
-			'primary' => __( 'Primary Studio Navigation', 'mileym3dia-hud' ),
+			'primary' => __( 'Primary Navigation', 'mileym3dia-hud' ),
 		)
 	);
 }
@@ -36,42 +40,35 @@ add_action( 'after_setup_theme', 'm3_hud_setup' );
 
 function m3_hud_enqueue() {
 	wp_enqueue_style(
-		'm3-hud-fonts',
-		'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Syne:wght@700;800&display=swap',
-		array(),
-		null
-	);
-
-	wp_enqueue_style(
-		'm3-hud-style',
+		'm3-studio-style',
 		get_stylesheet_uri(),
-		array( 'm3-hud-fonts' ),
-		M3_HUD_VERSION
+		array(),
+		M3_STUDIO_VERSION
 	);
 
 	wp_enqueue_script(
-		'm3-hud-nav',
+		'm3-studio-nav',
 		get_template_directory_uri() . '/assets/js/navigation.js',
 		array(),
-		M3_HUD_VERSION,
+		M3_STUDIO_VERSION,
 		true
 	);
 }
 add_action( 'wp_enqueue_scripts', 'm3_hud_enqueue' );
 
 /**
- * Register Portfolio Projects & Creator Hub Resources CPTs
+ * Register Portfolio & Creator Resources Custom Post Types
  */
 function m3_hud_register_cpts() {
 	register_post_type(
 		'm3_portfolio',
 		array(
 			'labels'       => array(
-				'name'          => __( 'Portfolio Reels', 'mileym3dia-hud' ),
+				'name'          => __( 'Portfolio', 'mileym3dia-hud' ),
 				'singular_name' => __( 'Project', 'mileym3dia-hud' ),
 			),
 			'public'       => true,
-			'menu_icon'    => 'dashicons-video-alt3',
+			'menu_icon'    => 'dashicons-format-video',
 			'supports'     => array( 'title', 'editor', 'thumbnail', 'excerpt' ),
 			'show_in_rest' => true,
 		)
@@ -91,7 +88,7 @@ function m3_hud_register_cpts() {
 		'm3_resource',
 		array(
 			'labels'       => array(
-				'name'          => __( 'Hub Resources', 'mileym3dia-hud' ),
+				'name'          => __( 'Resources', 'mileym3dia-hud' ),
 				'singular_name' => __( 'Resource', 'mileym3dia-hud' ),
 			),
 			'public'       => true,
@@ -114,124 +111,41 @@ function m3_hud_register_cpts() {
 add_action( 'init', 'm3_hud_register_cpts' );
 
 /**
- * Resolve Active Pillar Zone (#FF2825 Studio, #0088FF Creator Hub, #00DF59 Insights)
+ * Helper to resolve default card image by index/topic when post has no featured thumbnail yet
  */
-function m3_hud_get_zone( $post_id = null ) {
-	if ( ! $post_id && is_singular() ) {
-		$post_id = get_queried_object_id();
-	}
-
-	$slug     = $post_id ? get_post_field( 'post_name', $post_id ) : '';
-	$template = $post_id ? get_page_template_slug( $post_id ) : '';
-
-	$zones = array(
-		'studio'   => array(
-			'key'    => 'studio',
-			'label'  => 'ZONE 01 // M3 STUDIO',
-			'accent' => '#FF2825',
-			'ink'    => '#FFFFFF',
-			'slate'  => '[ SCENE 01 | TAKE 01 | 16MM ]',
-		),
-		'hub'      => array(
-			'key'    => 'hub',
-			'label'  => 'ZONE 02 // CREATOR HUB',
-			'accent' => '#0088FF',
-			'ink'    => '#FFFFFF',
-			'slate'  => '[ SCENE 02 | HUB VAULT | 4K ]',
-		),
-		'insights' => array(
-			'key'    => 'insights',
-			'label'  => 'ZONE 03 // INSIGHTS & FIELD NOTES',
-			'accent' => '#00DF59',
-			'ink'    => '#060608',
-			'slate'  => '[ SCENE 03 | DISPATCH | 24FPS ]',
-		),
+function m3_hud_card_image( $key = 'cinema' ) {
+	$base = get_template_directory_uri() . '/assets/images/';
+	$map  = array(
+		'cinema'   => 'hero-cinema.jpg',
+		'web'      => 'card-web.jpg',
+		'music'    => 'card-music.jpg',
+		'branding' => 'card-branding.jpg',
 	);
-
-	$active = 'studio';
-	if ( in_array( $template, array( 'page-creator-hub.php', 'page-resources.php' ), true ) || in_array( $slug, array( 'creator-hub', 'resources' ), true ) || is_singular( 'm3_resource' ) ) {
-		$active = 'hub';
-	} elseif ( is_home() || is_archive() || is_singular( 'post' ) || 'blog' === $slug || 'insights' === $slug ) {
-		$active = 'insights';
-	}
-
-	if ( $post_id ) {
-		$override = get_post_meta( $post_id, '_m3_zone_key', true );
-		if ( isset( $zones[ $override ] ) ) {
-			$active = $override;
-		}
-	}
-
-	return $zones[ $active ];
+	$file = isset( $map[ $key ] ) ? $map[ $key ] : 'hero-cinema.jpg';
+	return $base . $file;
 }
 
 /**
- * Page Editor Meta Box for Assigning Any Page to Zone 01, Zone 02, or Zone 03
- */
-function m3_hud_add_meta_box() {
-	add_meta_box(
-		'm3_hud_zone_box',
-		__( 'M3 Pillar Zone Assignment', 'mileym3dia-hud' ),
-		'm3_hud_render_zone_box',
-		'page',
-		'side',
-		'high'
-	);
-}
-add_action( 'add_meta_boxes', 'm3_hud_add_meta_box' );
-
-function m3_hud_render_zone_box( $post ) {
-	wp_nonce_field( 'm3_hud_save_zone', 'm3_hud_zone_nonce' );
-	$val = get_post_meta( $post->ID, '_m3_zone_key', true );
-	?>
-	<p>
-		<select name="m3_zone_key" style="width:100%;">
-			<option value="" <?php selected( $val, '' ); ?>><?php esc_html_e( 'Automatic by Template', 'mileym3dia-hud' ); ?></option>
-			<option value="studio" <?php selected( $val, 'studio' ); ?>><?php esc_html_e( 'Zone 01: M3 Studio (#FF2825 Red)', 'mileym3dia-hud' ); ?></option>
-			<option value="hub" <?php selected( $val, 'hub' ); ?>><?php esc_html_e( 'Zone 02: Creator Hub (#0088FF Blue)', 'mileym3dia-hud' ); ?></option>
-			<option value="insights" <?php selected( $val, 'insights' ); ?>><?php esc_html_e( 'Zone 03: Insights (#00DF59 Green)', 'mileym3dia-hud' ); ?></option>
-		</select>
-	</p>
-	<?php
-}
-
-function m3_hud_save_zone( $post_id ) {
-	if ( ! isset( $_POST['m3_hud_zone_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['m3_hud_zone_nonce'] ) ), 'm3_hud_save_zone' ) ) {
-		return;
-	}
-	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
-		return;
-	}
-	if ( ! current_user_can( 'edit_page', $post_id ) ) {
-		return;
-	}
-	if ( isset( $_POST['m3_zone_key'] ) ) {
-		update_post_meta( $post_id, '_m3_zone_key', sanitize_key( wp_unslash( $_POST['m3_zone_key'] ) ) );
-	}
-}
-add_action( 'save_post_page', 'm3_hud_save_zone' );
-
-/**
- * Fallback Navigation Menu
+ * Fallback Primary Navigation
  */
 function m3_hud_fallback_menu() {
 	$slug = is_singular() ? get_post_field( 'post_name', get_queried_object_id() ) : '';
 	?>
 	<ul>
-		<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="<?php echo is_front_page() ? 'is-active' : ''; ?>">Studio</a></li>
+		<li><a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="<?php echo is_front_page() ? 'is-active' : ''; ?>">Home</a></li>
 		<li><a href="<?php echo esc_url( home_url( '/about/' ) ); ?>" class="<?php echo 'about' === $slug ? 'is-active' : ''; ?>">About</a></li>
 		<li><a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" class="<?php echo 'services' === $slug ? 'is-active' : ''; ?>">Services</a></li>
 		<li><a href="<?php echo esc_url( home_url( '/portfolio/' ) ); ?>" class="<?php echo 'portfolio' === $slug ? 'is-active' : ''; ?>">Portfolio</a></li>
-		<li><a href="<?php echo esc_url( home_url( '/creator-hub/' ) ); ?>" class="<?php echo 'creator-hub' === $slug ? 'is-active' : ''; ?>">Creator Hub</a></li>
 		<li><a href="<?php echo esc_url( home_url( '/resources/' ) ); ?>" class="<?php echo 'resources' === $slug ? 'is-active' : ''; ?>">Resources</a></li>
-		<li><a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="<?php echo ( is_home() || is_singular( 'post' ) ) ? 'is-active' : ''; ?>">Insights</a></li>
+		<li><a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>" class="<?php echo ( is_home() || is_singular( 'post' ) ) ? 'is-active' : ''; ?>">Blog</a></li>
+		<li><a href="<?php echo esc_url( home_url( '/creator-hub/' ) ); ?>" class="<?php echo 'creator-hub' === $slug ? 'is-active' : ''; ?>">Creator Hub</a></li>
 		<li><a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="<?php echo 'contact' === $slug ? 'is-active' : ''; ?>">Contact</a></li>
 	</ul>
 	<?php
 }
 
 /**
- * Auto-Seed Core Pages on Theme Activation
+ * Auto-Seed Core Pages & 3 Balanced Starter Blog Articles on Theme Activation
  */
 function m3_hud_seed_pages() {
 	$pages = array(
@@ -239,9 +153,9 @@ function m3_hud_seed_pages() {
 		'about'       => array( 'title' => 'About', 'template' => 'page-about.php' ),
 		'services'    => array( 'title' => 'Services', 'template' => 'page-services.php' ),
 		'portfolio'   => array( 'title' => 'Portfolio', 'template' => 'page-portfolio.php' ),
-		'creator-hub' => array( 'title' => 'Creator Hub', 'template' => 'page-creator-hub.php' ),
 		'resources'   => array( 'title' => 'Resources', 'template' => 'page-resources.php' ),
-		'blog'        => array( 'title' => 'Insights', 'template' => '' ),
+		'blog'        => array( 'title' => 'Blog', 'template' => '' ),
+		'creator-hub' => array( 'title' => 'Creator Hub', 'template' => 'page-creator-hub.php' ),
 		'contact'     => array( 'title' => 'Contact', 'template' => 'page-contact.php' ),
 	);
 
@@ -270,6 +184,61 @@ function m3_hud_seed_pages() {
 		update_option( 'page_on_front', $ids['home'] );
 		if ( ! empty( $ids['blog'] ) ) {
 			update_option( 'page_for_posts', $ids['blog'] );
+		}
+	}
+
+	// Remove default "Hello world!" if untouched and seed 3 balanced studio articles
+	$hello = get_page_by_path( 'hello-world', OBJECT, 'post' );
+	if ( $hello ) {
+		wp_delete_post( $hello->ID, true );
+	}
+
+	$starter_posts = array(
+		array(
+			'slug'    => 'how-to-plan-a-video-shoot-on-a-budget',
+			'title'   => 'How to Plan a Video Shoot on a Budget',
+			'cat'     => 'Creative Business',
+			'img_key' => 'cinema',
+			'excerpt' => 'A practical pre-production checklist for getting clean lighting, crisp audio, and cinematic framing without overspending.',
+		),
+		array(
+			'slug'    => 'my-favorite-ai-and-web-tools-right-now',
+			'title'   => 'My Favorite AI & Web Tools Right Now',
+			'cat'     => 'Web & Tech',
+			'img_key' => 'web',
+			'excerpt' => 'The exact design, editing, and WordPress utilities we use every week to ship faster without sacrificing quality.',
+		),
+		array(
+			'slug'    => 'layering-textures-in-music-production',
+			'title'   => 'Layering Textures in Music Production',
+			'cat'     => 'Music Production',
+			'img_key' => 'music',
+			'excerpt' => 'How subtle room tone, foley layers, and analog bus saturation turn flat beats into wide, dimensional records.',
+		),
+	);
+
+	foreach ( $starter_posts as $sp ) {
+		if ( ! get_page_by_path( $sp['slug'], OBJECT, 'post' ) ) {
+			$term = term_exists( $sp['cat'], 'category' );
+			if ( ! $term ) {
+				$term = wp_insert_term( $sp['cat'], 'category' );
+			}
+			$cat_id = is_array( $term ) ? (int) $term['term_id'] : (int) $term;
+
+			$post_id = wp_insert_post(
+				array(
+					'post_title'    => $sp['title'],
+					'post_name'     => $sp['slug'],
+					'post_excerpt'  => $sp['excerpt'],
+					'post_content'  => '<p>' . esc_html( $sp['excerpt'] ) . '</p>',
+					'post_status'   => 'publish',
+					'post_type'     => 'post',
+					'post_category' => $cat_id ? array( $cat_id ) : array(),
+				)
+			);
+			if ( $post_id && ! is_wp_error( $post_id ) ) {
+				update_post_meta( $post_id, '_m3_card_img_key', $sp['img_key'] );
+			}
 		}
 	}
 }

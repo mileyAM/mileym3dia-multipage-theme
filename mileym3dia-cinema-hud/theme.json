@@ -5,43 +5,36 @@
     "appearanceTools": true,
     "layout": {
       "contentSize": "820px",
-      "wideSize": "1180px"
+      "wideSize": "1220px"
     },
     "color": {
       "defaultPalette": false,
       "palette": [
-        { "slug": "obsidian", "color": "#060608", "name": "Obsidian Dark (#060608)" },
-        { "slug": "surface", "color": "#0C0C12", "name": "HUD Surface (#0C0C12)" },
-        { "slug": "m3-red", "color": "#FF2825", "name": "M3 Studio Red (#FF2825)" },
-        { "slug": "m3-blue", "color": "#0088FF", "name": "Creator Hub Blue (#0088FF)" },
-        { "slug": "m3-green", "color": "#00DF59", "name": "Insights Green (#00DF59)" },
-        { "slug": "editorial-white", "color": "#FFFFFF", "name": "Editorial White (#FFFFFF)" },
-        { "slug": "film-amber", "color": "#E6A700", "name": "Kodak 500T Amber (#E6A700)" }
+        { "slug": "obsidian", "color": "#090A0E", "name": "Obsidian Black" },
+        { "slug": "surface", "color": "#12141C", "name": "Studio Surface" },
+        { "slug": "studio-light", "color": "#F5F6F8", "name": "Studio Light" },
+        { "slug": "white", "color": "#FFFFFF", "name": "Pure White" },
+        { "slug": "m3-red", "color": "#EE242B", "name": "Official M3 Red" }
       ]
     },
     "typography": {
       "fontFamilies": [
         {
-          "fontFamily": "'Syne', -apple-system, BlinkMacSystemFont, sans-serif",
+          "fontFamily": "'Barlow Condensed', 'Arial Narrow', sans-serif",
           "slug": "display",
-          "name": "Syne Display"
+          "name": "Barlow Condensed"
         },
         {
-          "fontFamily": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+          "fontFamily": "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
           "slug": "sans",
-          "name": "Inter Sans"
-        },
-        {
-          "fontFamily": "'JetBrains Mono', monospace",
-          "slug": "mono",
-          "name": "JetBrains Mono HUD"
+          "name": "Plus Jakarta Sans"
         }
       ]
     }
   },
   "styles": {
     "color": {
-      "background": "#060608",
+      "background": "#090A0E",
       "text": "#FFFFFF"
     },
     "typography": {

@@ -1,59 +1,78 @@
 <?php
 /**
- * Template Name: M3 Creator Hub — Zone 02
- *
- * Zone 02: Creator Hub (#0088FF Electric Blue ONLY)
+ * Template Name: M3 Creator Hub
  *
  * @package mileym3dia-hud
  */
 
 get_header();
+$img_dir = get_template_directory_uri() . '/assets/images/';
 get_template_part(
 	'template-parts/subpage-hud-header',
 	null,
 	array(
-		'headline'    => 'TOOLS. PRESETS.',
-		'accent_word' => 'CREATOR HUB.',
-		'lead'        => 'Zone 02 is built exclusively for creators—unlocking cinema LUTs, 35mm HUD mattes, vocal chains, and community feedback.',
+		'eyebrow'     => 'CREATOR HUB',
+		'headline'    => 'CONNECT. LEARN.',
+		'accent_word' => 'GROW.',
+		'lead'        => 'A dedicated space for creators to access exclusive resources, share work, and collaborate.',
 	)
 );
 ?>
 
-<main id="primary" class="m3-zone-section m3-zone-hub">
-	<div class="m3-wrap m3-grid-2" style="align-items: center;">
-		<div>
-			<div class="m3-eyebrow"><span class="m3-eyebrow-bar"></span><span>CREATOR MEMBERSHIP</span></div>
-			<h2 class="m3-h2" style="margin-bottom: 1rem;">CONNECT. SHARE. LEVEL UP.</h2>
-			<p style="color: var(--m3-sec); margin-bottom: 1.4rem;">
-				Get instant access to our working production vault and connect with filmmakers, producers, and designers.
-			</p>
-			<ul style="list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.75rem; font-size: 0.92rem;">
-				<li><strong style="color: var(--m3-blue);">●</strong> 500T Cinema Color LUTs &amp; 35mm Grain Scans</li>
-				<li><strong style="color: var(--m3-blue);">●</strong> REC Viewfinder, Slate &amp; Barcode Overlay Pack</li>
-				<li><strong style="color: var(--m3-blue);">●</strong> Studio Vocal Chains &amp; Riser SFX</li>
-				<li><strong style="color: var(--m3-blue);">●</strong> Cut &amp; Mix Feedback Channels</li>
-			</ul>
-			<a href="<?php echo esc_url( home_url( '/resources/' ) ); ?>" class="m3-btn m3-btn-blue">BROWSE ALL RESOURCES ›</a>
-		</div>
-
-		<div class="m3-card card-blue" style="padding: 2rem;">
+<main id="primary">
+	<section class="m3-section-dark">
+		<div class="m3-wrap m3-grid-2">
 			<div>
-				<span class="m3-tag m3-tag-blue">HUB ACCESS</span>
-				<h3 class="m3-h3" style="margin-top: 0.85rem; margin-bottom: 0.5rem;">UNLOCK THE M3 VAULT</h3>
-				<form method="post" action="">
-					<div class="m3-field">
-						<label for="hub_alias">Creator Name / Handle</label>
-						<input id="hub_alias" name="hub_alias" type="text" class="m3-input" placeholder="@yourhandle" required />
-					</div>
-					<div class="m3-field">
-						<label for="hub_mail">Email Address</label>
-						<input id="hub_mail" name="hub_mail" type="email" class="m3-input" placeholder="you@studio.com" required />
-					</div>
-					<button type="submit" class="m3-btn m3-btn-blue" style="width: 100%;">ENTER CREATOR HUB ›</button>
-				</form>
+				<span class="m3-eyebrow">MEMBERSHIP</span>
+				<h2 class="m3-h2" style="margin-bottom: 1rem;">JOIN THE CREATOR HUB.</h2>
+				<p style="color: var(--m3-text-sec); margin-bottom: 1.4rem;">
+					Get early access to studio LUTs, audio presets, web templates, and behind-the-scenes breakdowns.
+				</p>
+				<ul style="list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-bottom: 1.75rem; font-size: 0.94rem;">
+					<li><strong class="m3-accent-red">✓</strong> Exclusive downloads, LUTs &amp; audio presets</li>
+					<li><strong class="m3-accent-red">✓</strong> Early access to new templates &amp; tools</li>
+					<li><strong class="m3-accent-red">✓</strong> Connect &amp; collaborate with other creators</li>
+					<li><strong class="m3-accent-red">✓</strong> Behind-the-scenes tutorials &amp; breakdowns</li>
+				</ul>
+				<a href="<?php echo esc_url( home_url( '/resources/' ) ); ?>" class="m3-btn m3-btn-primary">BROWSE FREE TOOLS ›</a>
+			</div>
+
+			<div class="m3-feature-box" style="padding: 2rem;">
+				<div>
+					<span class="m3-eyebrow">FREE ACCESS</span>
+					<h3 class="m3-h3" style="margin-bottom: 0.5rem;">JOIN THE COMMUNITY</h3>
+					<p style="font-size: 0.9rem; color: var(--m3-text-sec); margin-bottom: 1.25rem;">
+						Enter your name and email for instant access to member downloads and new drops.
+					</p>
+					<form method="post" action="">
+						<div class="m3-field">
+							<label for="hub_name">Name</label>
+							<input id="hub_name" name="hub_name" type="text" class="m3-input" placeholder="Your name" required />
+						</div>
+						<div class="m3-field">
+							<label for="hub_email">Email</label>
+							<input id="hub_email" name="hub_email" type="email" class="m3-input" placeholder="you@example.com" required />
+						</div>
+						<button type="submit" class="m3-btn m3-btn-primary" style="width: 100%;">JOIN THE HUB ›</button>
+					</form>
+				</div>
 			</div>
 		</div>
-	</div>
+	</section>
+
+	<section class="m3-section-light">
+		<div class="m3-wrap m3-grid-3">
+			<div class="m3-feature-box" style="background: #FFFFFF; color: var(--m3-text-dark); border-color: var(--m3-border-light);">
+				<div><span class="m3-accent-red" style="font-weight:700; font-size:0.8rem;">01</span><h3 class="m3-h3" style="margin-top:0.45rem;">RESOURCES</h3><p style="font-size:0.9rem; color:var(--m3-text-dark-sec); margin-top:0.35rem;">Members-only LUTs, presets, and starter kits.</p></div>
+			</div>
+			<div class="m3-feature-box" style="background: #FFFFFF; color: var(--m3-text-dark); border-color: var(--m3-border-light);">
+				<div><span class="m3-accent-red" style="font-weight:700; font-size:0.8rem;">02</span><h3 class="m3-h3" style="margin-top:0.45rem;">COMMUNITY</h3><p style="font-size:0.9rem; color:var(--m3-text-dark-sec); margin-top:0.35rem;">Share work, get feedback, and find collaborators.</p></div>
+			</div>
+			<div class="m3-feature-box" style="background: #FFFFFF; color: var(--m3-text-dark); border-color: var(--m3-border-light);">
+				<div><span class="m3-accent-red" style="font-weight:700; font-size:0.8rem;">03</span><h3 class="m3-h3" style="margin-top:0.45rem;">SUPPORT</h3><p style="font-size:0.9rem; color:var(--m3-text-dark-sec); margin-top:0.35rem;">Ask production, web, and audio questions anytime.</p></div>
+			</div>
+		</div>
+	</section>
 </main>
 
 <?php

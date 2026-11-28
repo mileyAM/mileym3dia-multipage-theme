@@ -2,77 +2,62 @@
 /**
  * Template Name: M3 Services — Studio Capabilities
  *
- * Zone 01: M3 Studio (#FF2825)
- *
  * @package mileym3dia-hud
  */
 
 get_header();
+$img_dir = get_template_directory_uri() . '/assets/images/';
 get_template_part(
 	'template-parts/subpage-hud-header',
 	null,
 	array(
-		'headline'    => 'CREATE. CAPTURE.',
+		'eyebrow'     => 'SERVICES',
+		'headline'    => 'CREATIVE SOLUTIONS THAT',
 		'accent_word' => 'ELEVATE.',
-		'lead'        => 'Full-spectrum creative production—from 4K cinema shoots and custom WordPress platforms to music scoring and brand identity.',
+		'lead'        => 'Full-service video production, web design, branding, music production, and digital tools tailored to your goals.',
 	)
 );
 ?>
 
 <main id="primary">
-	<section class="m3-zone-section">
-		<div class="m3-wrap m3-grid-2">
+	<section class="m3-section-dark">
+		<div class="m3-wrap m3-grid-3">
 			<?php
 			$services = array(
-				array( '01 // FILM', 'VIDEO PRODUCTION', 'Commercials, music videos, brand films, and vertical social reels shot with cinema lighting and color grading.' ),
-				array( '02 // DIGITAL', 'WEB DESIGN & WORDPRESS', 'Bespoke dark-mode studio sites, creator directories, and lightning-fast custom WordPress themes.' ),
-				array( '03 // SOUND', 'MUSIC SCORE & AUDIO', 'Original beats, commercial scoring, vocal chains, mixing, and mastering.' ),
-				array( '04 // IDENTITY', 'BRANDING & GRAPHICS', 'Logo lockups, street-cinema visual systems, apparel graphics, and release artwork.' ),
+				array( 'hero-cinema.jpg', 'VIDEO', 'Video Production', 'Commercials, music videos, brand films, and social visuals shot and graded in-house.' ),
+				array( 'card-web.jpg', 'DIGITAL', 'Web Design & WordPress', 'Modern, responsive custom websites and creator platforms built for speed and clarity.' ),
+				array( 'card-branding.jpg', 'IDENTITY', 'Branding & Visual Design', 'Logos, visual systems, apparel graphics, and complete brand guidelines.' ),
+				array( 'card-music.jpg', 'AUDIO', 'Music Production', 'Original beats, scoring, vocal mixing, mastering, and custom sound design.' ),
+				array( 'hero-cinema.jpg', 'SOCIAL', 'Content Creation', 'Short-form reels, YouTube production, and ongoing monthly content packages.' ),
+				array( 'card-web.jpg', 'TOOLKITS', 'Digital Tools & Presets', 'Custom LUTs, templates, presets, and creator utilities.' ),
 			);
 			foreach ( $services as $s ) :
 				?>
 				<article class="m3-card">
-					<div>
-						<span class="m3-tag"><?php echo esc_html( $s[0] ); ?></span>
-						<h2 class="m3-h3" style="margin-top: 0.85rem;"><?php echo esc_html( $s[1] ); ?></h2>
-						<p style="font-size: 0.92rem; color: var(--m3-sec); margin-top: 0.45rem;"><?php echo esc_html( $s[2] ); ?></p>
+					<div class="m3-card-media">
+						<img src="<?php echo esc_url( $img_dir . $s[0] ); ?>" alt="<?php echo esc_attr( $s[2] ); ?>" />
+						<span class="m3-badge"><?php echo esc_html( $s[1] ); ?></span>
 					</div>
-					<div class="m3-card-foot m3-mono">
-						<span>CUSTOM SCOPE</span>
-						<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" style="color: var(--m3-red);">BOOK SERVICE →</a>
+					<div class="m3-card-body">
+						<h2 class="m3-card-title"><?php echo esc_html( $s[2] ); ?></h2>
+						<p class="m3-card-excerpt"><?php echo esc_html( $s[3] ); ?></p>
+						<div class="m3-card-foot">
+							<span>CUSTOM QUOTE</span>
+							<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="m3-card-link">LEARN MORE →</a>
+						</div>
 					</div>
 				</article>
 			<?php endforeach; ?>
 		</div>
 	</section>
 
-	<!-- Editorial White Process Band -->
-	<section class="m3-editorial-white">
-		<div class="m3-wrap">
-			<div class="m3-sec-head">
-				<div>
-					<div class="m3-eyebrow" style="color: #08080B;">
-						<span class="m3-eyebrow-bar" style="background: var(--m3-red);"></span>
-						<span>PRODUCTION WORKFLOW</span>
-					</div>
-					<h2 class="m3-h2">HOW WE SHIP.</h2>
-				</div>
+	<section class="m3-cta">
+		<div class="m3-wrap m3-cta-inner">
+			<div>
+				<span class="m3-eyebrow">HAVE A PROJECT IN MIND?</span>
+				<h2 class="m3-h2">LET'S BRING IT TO LIFE.</h2>
 			</div>
-
-			<div class="m3-grid-3">
-				<div class="m3-service-tile">
-					<span class="m3-mono">STEP 01</span>
-					<div><h3 class="m3-h3">BLUEPRINT &amp; TREATMENT</h3><p style="font-size:0.84rem; color:var(--m3-sec); margin-top:0.35rem;">Creative direction, shot lists, wireframes, and sonic palette.</p></div>
-				</div>
-				<div class="m3-service-tile">
-					<span class="m3-mono">STEP 02</span>
-					<div><h3 class="m3-h3">CAPTURE &amp; ENGINEER</h3><p style="font-size:0.84rem; color:var(--m3-sec); margin-top:0.35rem;">On-set cinema capture, studio tracking, and clean front-end code.</p></div>
-				</div>
-				<div class="m3-service-tile">
-					<span class="m3-mono">STEP 03</span>
-					<div><h3 class="m3-h3">GRADE, MASTER &amp; LAUNCH</h3><p style="font-size:0.84rem; color:var(--m3-sec); margin-top:0.35rem;">500T color finish, final mixdown, and multi-platform rollout.</p></div>
-				</div>
-			</div>
+			<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="m3-btn m3-btn-primary">GET A QUOTE ›</a>
 		</div>
 	</section>
 </main>

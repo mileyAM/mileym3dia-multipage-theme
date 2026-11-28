@@ -2,8 +2,6 @@
 /**
  * Template Name: M3 Contact — Studio Quote
  *
- * Zone 01: M3 Studio (#FF2825) + Nonce-Protected Quote Form
- *
  * @package mileym3dia-hud
  */
 
@@ -17,8 +15,8 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['m3_hud_nonce'] ) &&
 	if ( $name && is_email( $email ) && $notes ) {
 		wp_mail(
 			get_option( 'admin_email' ),
-			sprintf( '[MILEYM3DIA Quote] %s — %s', $service, $name ),
-			"Name: {$name}\nEmail: {$email}\nService: {$service}\n\nBrief:\n{$notes}",
+			sprintf( '[MILEYM3DIA Inquiry] %s — %s', $service, $name ),
+			"Name: {$name}\nEmail: {$email}\nService: {$service}\n\nMessage:\n{$notes}",
 			array( 'Reply-To: ' . $email )
 		);
 		$m3_sent = true;
@@ -30,37 +28,48 @@ get_template_part(
 	'template-parts/subpage-hud-header',
 	null,
 	array(
-		'headline'    => 'BRING YOUR VISION',
-		'accent_word' => 'TO LIFE.',
-		'lead'        => 'Ready to book a shoot, launch a custom WordPress build, or collaborate? Send your project brief below.',
+		'eyebrow'     => 'CONTACT',
+		'headline'    => "LET'S WORK",
+		'accent_word' => 'TOGETHER.',
+		'lead'        => "Have a project in mind, a question, or want a custom quote? Fill out the form below and we'll get back to you soon.",
 	)
 );
 ?>
 
-<main id="primary" class="m3-zone-section">
-	<div class="m3-wrap m3-grid-2">
+<main id="primary" class="m3-section-dark">
+	<div class="m3-wrap m3-grid-2" style="align-items: start;">
 		<div>
-			<div class="m3-eyebrow"><span class="m3-eyebrow-bar"></span><span>DIRECT STUDIO LINE</span></div>
-			<h2 class="m3-h2" style="margin-bottom: 1rem;">GET IN TOUCH.</h2>
-			<p style="color: var(--m3-sec); margin-bottom: 1.5rem; max-width: 46ch;">
-				Whether it's a one-off production or an ongoing creative partnership, we respond fast with clear scope and timelines.
+			<span class="m3-eyebrow">GET IN TOUCH</span>
+			<h2 class="m3-h2" style="margin-bottom: 1rem;">START YOUR PROJECT.</h2>
+			<p style="color: var(--m3-text-sec); margin-bottom: 1.75rem; max-width: 44ch;">
+				From video production and custom websites to music production and branding, tell us what you're building.
 			</p>
-			<div class="m3-card" style="gap: 0.5rem;">
-				<span class="m3-mono">STUDIO DISPATCH</span>
-				<a href="mailto:hello@mileym3dia.com" style="font-weight: 700; color: var(--m3-red);">hello@mileym3dia.com</a>
-				<span class="m3-mono">TELFORD, PA &bull; AVAILABLE WORLDWIDE</span>
+
+			<div style="display: flex; flex-direction: column; gap: 1rem;">
+				<div class="m3-feature-box" style="padding: 1.25rem;">
+					<div>
+						<div style="font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--m3-text-muted);">EMAIL</div>
+						<a href="mailto:hello@mileym3dia.com" style="font-weight: 700; font-size: 1.02rem; color: var(--m3-white);">hello@mileym3dia.com</a>
+					</div>
+				</div>
+				<div class="m3-feature-box" style="padding: 1.25rem;">
+					<div>
+						<div style="font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--m3-text-muted);">LOCATION</div>
+						<div style="font-weight: 700; font-size: 1.02rem;">Telford, PA &bull; Available Worldwide</div>
+					</div>
+				</div>
 			</div>
 		</div>
 
-		<div class="m3-card" style="padding: 2rem;">
+		<div class="m3-feature-box" style="padding: 2rem;">
 			<?php if ( $m3_sent ) : ?>
-				<div style="padding: 1.25rem; border: 1px solid var(--m3-green); border-radius: 6px;">
-					<span class="m3-mono" style="color: var(--m3-green);">● TRANSMISSION RECEIVED</span>
-					<h3 class="m3-h3" style="margin-top: 0.45rem;">THANKS FOR REACHING OUT!</h3>
-					<p style="color: var(--m3-sec); margin-top: 0.35rem;">Your project brief is in our queue—we'll reply shortly.</p>
+				<div style="padding: 1.25rem; border: 1px solid var(--m3-red); border-radius: 6px;">
+					<span class="m3-eyebrow">MESSAGE SENT</span>
+					<h3 class="m3-h3">THANKS FOR REACHING OUT!</h3>
+					<p style="color: var(--m3-text-sec); margin-top: 0.4rem;">We received your message and will reply shortly.</p>
 				</div>
 			<?php else : ?>
-				<form method="post" action="">
+				<form method="post" action="" style="width: 100%;">
 					<?php wp_nonce_field( 'm3_hud_inquiry', 'm3_hud_nonce' ); ?>
 					<div class="m3-field">
 						<label for="m3_name">Name *</label>
@@ -71,19 +80,19 @@ get_template_part(
 						<input id="m3_email" name="m3_email" type="email" class="m3-input" required />
 					</div>
 					<div class="m3-field">
-						<label for="m3_service">Service Pillar</label>
+						<label for="m3_service">Project Type</label>
 						<select id="m3_service" name="m3_service" class="m3-input">
 							<option value="Video Production">Video Production</option>
-							<option value="Web Design & WordPress">Web Design &amp; WordPress</option>
-							<option value="Music Score & Audio">Music Score &amp; Audio</option>
-							<option value="Branding & Identity">Branding &amp; Identity</option>
+							<option value="Web Design">Web Design</option>
+							<option value="Music Production">Music Production</option>
+							<option value="Branding & Content">Branding &amp; Content</option>
 						</select>
 					</div>
 					<div class="m3-field">
-						<label for="m3_notes">Project Brief *</label>
-						<textarea id="m3_notes" name="m3_notes" rows="4" class="m3-input" required placeholder="Timeline, goals, and deliverables..."></textarea>
+						<label for="m3_notes">Message *</label>
+						<textarea id="m3_notes" name="m3_notes" rows="4" class="m3-input" required placeholder="Tell us about your project..."></textarea>
 					</div>
-					<button type="submit" class="m3-btn m3-btn-red" style="width: 100%;">SEND PROJECT BRIEF ›</button>
+					<button type="submit" class="m3-btn m3-btn-primary" style="width: 100%;">SEND MESSAGE ›</button>
 				</form>
 			<?php endif; ?>
 		</div>

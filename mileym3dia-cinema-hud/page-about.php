@@ -2,77 +2,81 @@
 /**
  * Template Name: M3 About — Studio Story
  *
- * Zone 01: M3 Studio (#FF2825) + Editorial White Story Breakout
- *
  * @package mileym3dia-hud
  */
 
 get_header();
+$img_dir = get_template_directory_uri() . '/assets/images/';
 get_template_part(
 	'template-parts/subpage-hud-header',
 	null,
 	array(
+		'eyebrow'     => 'ABOUT',
 		'headline'    => 'MORE THAN A STUDIO.',
 		'accent_word' => "IT'S A MINDSET.",
-		'lead'        => 'MILEYM3DIA is an independent creative studio helping creators, brands, and independent artists bring ideas to life across film, web, sound, and digital tools.',
+		'lead'        => 'MILEYM3DIA is an independent creative studio focused on helping creators, brands, and businesses bring their ideas to life through high-quality visuals, sound, and digital tools.',
 	)
 );
 ?>
 
 <main id="primary">
-	<!-- Editorial White Story Breakout -->
-	<section class="m3-editorial-white">
-		<div class="m3-wrap m3-grid-2" style="align-items: center;">
-			<div>
-				<div class="m3-eyebrow" style="color: #08080B;">
-					<span class="m3-eyebrow-bar" style="background: var(--m3-red);"></span>
-					<span>OUR ORIGIN</span>
+	<section class="m3-section-dark">
+		<div class="m3-wrap">
+			<div class="m3-pillar-row" style="margin-bottom: 0;">
+				<div class="m3-pillar-mini">
+					<span class="m3-pillar-num">01</span>
+					<div><strong>Creative Production</strong><div style="font-size:0.84rem; color:var(--m3-text-sec);">Video, photo &amp; content</div></div>
 				</div>
-				<h2 class="m3-h2" style="margin-bottom: 1rem;">THE STORY BEHIND MILEYM3DIA.</h2>
-				<p style="color: #2B2B38; margin-bottom: 1rem;">
-					What started as a relentless passion for music and visual storytelling evolved into a multidisciplinary studio engineered to help creators and businesses stand out.
-				</p>
-				<p style="color: #4A4A5A; margin-bottom: 1.5rem;">
-					Every frame we shoot, every mix we print, and every WordPress flagship we ship is built with street-cinema grit and technical precision.
-				</p>
-				<a href="<?php echo esc_url( home_url( '/portfolio/' ) ); ?>" class="m3-btn m3-btn-red">EXPLORE PORTFOLIO ›</a>
-			</div>
-
-			<div class="m3-viewfinder" style="color: #FFFFFF;">
-				<div style="display: flex; justify-content: space-between;" class="m3-mono">
-					<span style="color: var(--m3-red);">● STUDIO MANIFESTO</span>
-					<span>TELFORD, PA</span>
+				<div class="m3-pillar-mini">
+					<span class="m3-pillar-num">02</span>
+					<div><strong>Brand Building</strong><div style="font-size:0.84rem; color:var(--m3-text-sec);">Websites, identity &amp; design</div></div>
 				</div>
-				<div style="text-align: center; padding: 1.5rem 0;">
-					<svg width="58" height="40" viewBox="0 0 84 58" fill="none" aria-hidden="true" style="margin: 0 auto 0.6rem;">
-						<path d="M10 46L16 14L32 30L42 8L53 30L68 14L74 46H10Z" stroke="#FF2825" stroke-width="3.4" stroke-linejoin="round"/>
-						<path d="M13 53H71" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
-					</svg>
-					<div class="m3-h3">CREATE. CAPTURE. ELEVATE.</div>
+				<div class="m3-pillar-mini">
+					<span class="m3-pillar-num">03</span>
+					<div><strong>Audio &amp; Music</strong><div style="font-size:0.84rem; color:var(--m3-text-sec);">Production, mixing &amp; sound</div></div>
 				</div>
-				<div style="display: flex; justify-content: space-between;" class="m3-mono">
-					<span>INDEPENDENT STUDIO</span>
-					<span>EST. M3</span>
+				<div class="m3-pillar-mini">
+					<span class="m3-pillar-num">04</span>
+					<div><strong>Tools &amp; Education</strong><div style="font-size:0.84rem; color:var(--m3-text-sec);">Resources for creators</div></div>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<!-- 4 Studio Values -->
-	<section class="m3-zone-section">
+	<section class="m3-section-light">
+		<div class="m3-wrap m3-grid-2">
+			<div>
+				<span class="m3-eyebrow m3-eyebrow-dark">OUR STORY</span>
+				<h2 class="m3-h2" style="margin-bottom: 1rem;">THE STORY BEHIND MILEYM3DIA.</h2>
+				<p style="color: var(--m3-text-dark-sec); margin-bottom: 1rem;">
+					What started as a passion for music and visual storytelling has grown into a creative studio built to help others bring their ideas to life.
+				</p>
+				<p style="color: var(--m3-text-dark-sec); margin-bottom: 1.65rem;">
+					Across video production, web design, music production, and digital tools — we combine hands-on craft into one roof to create real value for creators, businesses, and independent artists.
+				</p>
+				<a href="<?php echo esc_url( home_url( '/portfolio/' ) ); ?>" class="m3-btn m3-btn-primary">VIEW OUR WORK ›</a>
+			</div>
+
+			<div class="m3-hero-media">
+				<img src="<?php echo esc_url( $img_dir . 'hero-cinema.jpg' ); ?>" alt="Inside MILEYM3DIA Studio" />
+			</div>
+		</div>
+	</section>
+
+	<section class="m3-section-dark">
 		<div class="m3-wrap">
-			<div class="m3-sec-head">
+			<div class="m3-sec-header">
 				<div>
-					<div class="m3-eyebrow"><span class="m3-eyebrow-bar"></span><span>CORE PRINCIPLES</span></div>
-					<h2 class="m3-h2">OUR VALUES.</h2>
+					<span class="m3-eyebrow">OUR VALUES</span>
+					<h2 class="m3-h2">WHAT DRIVES THE WORK.</h2>
 				</div>
 			</div>
 
 			<div class="m3-grid-4">
-				<article class="m3-card"><div><span class="m3-tag">01</span><h3 class="m3-h3" style="margin-top:0.75rem;">CREATIVITY</h3><p style="font-size:0.88rem; color:var(--m3-sec); margin-top:0.35rem;">Ideas without limits—built to cut through noise.</p></div></article>
-				<article class="m3-card"><div><span class="m3-tag">02</span><h3 class="m3-h3" style="margin-top:0.75rem;">QUALITY</h3><p style="font-size:0.88rem; color:var(--m3-sec); margin-top:0.35rem;">Cinema-grade execution across visuals, code, and sound.</p></div></article>
-				<article class="m3-card"><div><span class="m3-tag">03</span><h3 class="m3-h3" style="margin-top:0.75rem;">COMMUNITY</h3><p style="font-size:0.88rem; color:var(--m3-sec); margin-top:0.35rem;">Creators backing creators with open tools and resources.</p></div></article>
-				<article class="m3-card"><div><span class="m3-tag">04</span><h3 class="m3-h3" style="margin-top:0.75rem;">REAL RESULTS</h3><p style="font-size:0.88rem; color:var(--m3-sec); margin-top:0.35rem;">Strategic work that elevates your brand and audience.</p></div></article>
+				<div class="m3-feature-box"><div><span class="m3-accent-red" style="font-weight:700; font-size:0.8rem;">01</span><h3 class="m3-h3" style="margin-top:0.5rem;">CREATIVITY</h3><p style="font-size:0.9rem; color:var(--m3-text-sec); margin-top:0.4rem;">Ideas without limits — crafted to stand out.</p></div></div>
+				<div class="m3-feature-box"><div><span class="m3-accent-red" style="font-weight:700; font-size:0.8rem;">02</span><h3 class="m3-h3" style="margin-top:0.5rem;">QUALITY</h3><p style="font-size:0.9rem; color:var(--m3-text-sec); margin-top:0.4rem;">Do it right across every frame, mix, and line of code.</p></div></div>
+				<div class="m3-feature-box"><div><span class="m3-accent-red" style="font-weight:700; font-size:0.8rem;">03</span><h3 class="m3-h3" style="margin-top:0.5rem;">COMMUNITY</h3><p style="font-size:0.9rem; color:var(--m3-text-sec); margin-top:0.4rem;">Creators supporting creators with shared tools.</p></div></div>
+				<div class="m3-feature-box"><div><span class="m3-accent-red" style="font-weight:700; font-size:0.8rem;">04</span><h3 class="m3-h3" style="margin-top:0.5rem;">REAL RESULTS</h3><p style="font-size:0.9rem; color:var(--m3-text-sec); margin-top:0.4rem;">Work built to make a lasting impact.</p></div></div>
 			</div>
 		</div>
 	</section>

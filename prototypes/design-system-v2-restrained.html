@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="en" data-palette="royal-red-volt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>M3DIA STUDIO — Restrained 60-30-10 Design System &amp; Wireframes</title>
+  <meta name="description" content="Disciplined 60-30-10 color system for a creative studio &amp; creator hub: Deep Royal-Midnight surfaces (60%), Crisp White/Slate contrast (30%), and focused Studio Red + unified Electric Volt accents (10%)." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DISCIPLINED 60-30-10 COLOR ARCHITECTURE (CSS CUSTOM PROPERTIES)
+       Why this works:
+       - 60% Dark Royal-Midnight Surfaces: Royal Blue is baked into the dark
+         backgrounds & subtle borders instead of competing as loud badges.
+       - 30% Crisp White & Cool Slate: Clean typographic contrast + light band.
+       - 10% Focused Accents: Studio Red (#FF212E) for primary CTAs, paired with
+         ONE unified Electric Volt (#C8FF00 — exact midpoint of neon green &
+         neon yellow) used sparingly for creator micro-highlights.
+       ========================================================================== */
+    :root {
+      /* 60% — Dark Royal-Midnight Surface Scale (Royal Blue baked into depth) */
+      --bg-void: #060A14;                   /* Deepest Royal-Obsidian (Navbar, Footer) */
+      --bg-canvas: #0A1124;                 /* Primary Dark Royal-Midnight Canvas */
+      --bg-card: #101B38;                   /* Elevated Royal-Navy Card Surface */
+      --royal-glow: rgba(29, 78, 216, 0.28);/* Subtle ambient studio rim light */
+      --border-subtle: rgba(148, 169, 217, 0.14);
+      --border-royal: rgba(56, 107, 255, 0.34);
+
+      /* 30% — Neutral Contrast & Typography */
+      --bg-light-band: #F4F6FA;             /* Crisp Studio Light Contrast Section */
+      --text-primary: #FFFFFF;              /* Pure White Headlines */
+      --text-secondary: #A6B3CC;            /* Muted Royal-Silver Body Copy */
+      --text-muted: #6C7A99;                /* Metadata & Timestamps */
+      --text-on-light: #080E1E;             /* Deep Navy-Black on Light Sections */
+      --text-on-light-muted: #4A556E;
+
+      /* 10% — Focused Accent Pair (Default Preset: Studio Red + Unified Volt Spark) */
+      --accent-primary: #FF212E;            /* Studio Red — Primary CTA & Hero Punch */
+      --accent-primary-ink: #FFFFFF;
+      --accent-spark: #C8FF00;              /* Electric Volt (Neon Green+Yellow merged into ONE) */
+      --accent-spark-ink: #060A14;
+
+      /* Typography */
+      --font-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --text-h1: clamp(2.9rem, 6vw, 4.85rem);
+      --text-h2: clamp(2.1rem, 4vw, 3.15rem);
+      --text-h3: clamp(1.35rem, 2.2vw, 1.75rem);
+      --text-h4: 1.125rem;
+
+      --container-max: 1220px;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --transition-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Optional Tighter 2-Color Preset B: Royal Midnight + Electric Volt Only (Zero Red) */
+    html[data-palette="royal-volt-only"] {
+      --accent-primary: #C8FF00;
+      --accent-primary-ink: #060A14;
+      --accent-spark: #C8FF00;
+      --accent-spark-ink: #060A14;
+    }
+
+    /* Optional Tighter 2-Color Preset C: Royal Midnight + Studio Red Only (Zero Neon) */
+    html[data-palette="royal-red-only"] {
+      --accent-primary: #FF212E;
+      --accent-primary-ink: #FFFFFF;
+      --accent-spark: #5E8BFF;
+      --accent-spark-ink: #060A14;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ==========================================================================
+       2. TYPOGRAPHY & CONSISTENT EYEBROW SYSTEM
+       ========================================================================== */
+    .type-h1 {
+      font-family: var(--font-display);
+      font-size: var(--text-h1);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 0.95;
+      letter-spacing: -0.01em;
+    }
+
+    .type-h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-h2);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 0.98;
+      letter-spacing: -0.005em;
+    }
+
+    .type-h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-h3);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.06;
+    }
+
+    .type-h4 {
+      font-family: var(--font-sans);
+      font-size: var(--text-h4);
+      font-weight: 700;
+      line-height: 1.32;
+      letter-spacing: -0.012em;
+    }
+
+    /* Uniform Eyebrow: Always uses --accent-primary bar for visual discipline */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-secondary);
+      margin-bottom: 0.75rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 2px;
+      background: var(--accent-primary);
+      display: inline-block;
+    }
+
+    .meta-mono {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       3. STICKY PALETTE PRESET SWITCHER & RATIO BAR
+       ========================================================================== */
+    .guide-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6, 10, 20, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .guide-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 56px;
+      flex-wrap: wrap;
+      padding: 0.5rem 0;
+    }
+
+    .preset-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      background: var(--bg-canvas);
+      padding: 0.25rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .preset-btn {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 3px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .preset-btn.is-active {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      box-shadow: inset 0 0 0 1px var(--border-royal);
+    }
+
+    .sg-section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-void);
+    }
+
+    .sg-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.15rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* 60-30-10 Visual Proportion Meter */
+    .ratio-meter {
+      display: flex;
+      height: 44px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-royal);
+      margin-bottom: 2rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+
+    .ratio-60 {
+      flex: 60;
+      background: linear-gradient(90deg, #060A14 0%, #101B38 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      padding: 0 1rem;
+    }
+
+    .ratio-30 {
+      flex: 30;
+      background: #F4F6FA;
+      color: #080E1E;
+      display: flex;
+      align-items: center;
+      padding: 0 1rem;
+    }
+
+    .ratio-7 {
+      flex: 7;
+      background: var(--accent-primary);
+      color: var(--accent-primary-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ratio-3 {
+      flex: 3;
+      background: var(--accent-spark);
+      color: var(--accent-spark-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Core 5-Token Swatch Grid */
+    .swatch-grid-5 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 1rem;
+    }
+
+    .swatch-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      text-align: left;
+      cursor: pointer;
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .swatch-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-spark);
+    }
+
+    .swatch-chip {
+      height: 84px;
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       4. RESTRAINED UI COMPONENTS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      padding: 0.8rem 1.4rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: var(--accent-primary-ink);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.1);
+    }
+
+    .btn-secondary {
+      background: rgba(16, 27, 56, 0.65);
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-spark);
+      color: var(--accent-spark);
+    }
+
+    .btn-light-outline {
+      background: transparent;
+      color: var(--text-on-light);
+      border-color: rgba(8, 14, 30, 0.32);
+    }
+
+    .btn-light-outline:hover {
+      background: var(--text-on-light);
+      color: #FFFFFF;
+    }
+
+    .btn-sm {
+      padding: 0.55rem 0.95rem;
+      font-size: 0.73rem;
+    }
+
+    /* Uniform Neutral Pill + Tiny Volt Dot for Live/Free Items */
+    .tag-neutral {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.24rem 0.55rem;
+      border-radius: 3px;
+      background: rgba(6, 10, 20, 0.78);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .spark-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-spark);
+      display: inline-block;
+    }
+
+    .filter-tab {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .filter-tab:hover {
+      color: var(--text-primary);
+      border-color: var(--border-royal);
+    }
+
+    .filter-tab.is-active {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: var(--accent-primary-ink);
+    }
+
+    .studio-input {
+      width: 100%;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.72rem 0.9rem;
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .studio-input:focus {
+      border-color: var(--border-royal);
+    }
+
+    /* ==========================================================================
+       5. FULL PAGE WIREFRAMES (COHESIVE & DISCIPLINED)
+       ========================================================================== */
+    .wf-shell {
+      border: 1px solid var(--border-royal);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg-void);
+    }
+
+    .wf-label-bar {
+      background: #081022;
+      border-top: 1px dashed var(--border-subtle);
+      border-bottom: 1px dashed var(--border-subtle);
+      padding: 0.45rem 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .studio-navbar {
+      background: var(--bg-void);
+      padding: 0.9rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .studio-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+      flex-wrap: wrap;
+    }
+
+    .studio-nav-links a {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      padding-bottom: 0.2rem;
+      border-bottom: 2px solid transparent;
+    }
+
+    .studio-nav-links a:hover { color: var(--text-primary); }
+    .studio-nav-links a.is-active {
+      color: var(--text-primary);
+      border-bottom-color: var(--accent-primary);
+    }
+
+    .wf-hero {
+      padding: 4.25rem 2.25rem 3.5rem;
+      background:
+        radial-gradient(circle at 76% 38%, var(--royal-glow), transparent 50%),
+        linear-gradient(160deg, var(--bg-void) 0%, var(--bg-canvas) 65%, var(--bg-void) 100%);
+    }
+
+    .wf-split-2 {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .wf-media-frame {
+      background: linear-gradient(155deg, var(--bg-card) 0%, var(--bg-void) 100%);
+      border: 1px solid var(--border-royal);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .wf-light-band {
+      background: var(--bg-light-band);
+      color: var(--text-on-light);
+      padding: 4rem 2.25rem;
+    }
+
+    .wf-services-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 2.05fr;
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .wf-service-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+    }
+
+    /* All 4 Service Cards Share One Cohesive Dark-Royal Look */
+    .wf-service-card {
+      background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-void) 100%);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      min-height: 215px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .wf-service-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-spark);
+    }
+
+    .wf-dark-band {
+      background: var(--bg-canvas);
+      padding: 4rem 2.25rem;
+    }
+
+    .wf-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .wf-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .wf-card:hover {
+      border-color: var(--accent-spark);
+      transform: translateY(-2px);
+    }
+
+    .wf-card-thumb {
+      aspect-ratio: 16 / 10;
+      background:
+        radial-gradient(circle at 75% 25%, var(--royal-glow), transparent 58%),
+        linear-gradient(145deg, #0E1936 0%, var(--bg-void) 100%);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .wf-card-body {
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex: 1;
+    }
+
+    .wf-cta {
+      background:
+        radial-gradient(circle at 80% 50%, var(--royal-glow), transparent 55%),
+        linear-gradient(90deg, var(--bg-void) 0%, var(--bg-card) 55%, var(--bg-void) 100%);
+      padding: 4rem 2.25rem;
+      border-top: 1px solid var(--border-royal);
+      border-bottom: 1px solid var(--border-royal);
+    }
+
+    .wf-footer {
+      background: #040710;
+      padding: 3.5rem 2.25rem 2rem;
+    }
+
+    .wf-footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(4, 1fr);
+      gap: 2rem;
+      padding-bottom: 2.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .wf-footer-col h4 {
+      font-family: var(--font-display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.85rem;
+    }
+
+    .wf-footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .copy-toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--accent-spark);
+      color: var(--accent-spark-ink);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: var(--radius-sm);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition-fast);
+      z-index: 200;
+    }
+
+    .copy-toast.is-visible { opacity: 1; }
+
+    @media (max-width: 1024px) {
+      .wf-split-2, .wf-services-layout { grid-template-columns: 1fr; }
+      .wf-service-grid, .wf-footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 720px) {
+      .wf-grid-3, .wf-service-grid, .wf-footer-grid { grid-template-columns: 1fr; }
+      .wf-hero, .wf-light-band, .wf-dark-band, .wf-cta, .wf-footer { padding: 2.75rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Palette Discipline Switcher -->
+  <header class="guide-bar">
+    <div class="container guide-bar-inner">
+      <span class="meta-mono" style="color: #FFFFFF;">60-30-10 COLOR SYSTEM // COMPARE 3 RESTRAINED PRESETS:</span>
+      <div class="preset-switcher" role="group" aria-label="Choose restrained color preset">
+        <button type="button" class="preset-btn is-active" data-set="royal-red-volt">1. Royal + Red + 3% Volt (Recommended)</button>
+        <button type="button" class="preset-btn" data-set="royal-volt-only">2. Royal + Volt Only (2-Color)</button>
+        <button type="button" class="preset-btn" data-set="royal-red-only">3. Royal + Red Only (2-Color)</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Rationale Banner -->
+    <section class="sg-section">
+      <div class="container">
+        <span class="eyebrow">SIMPLIFIED 60-30-10 COLOR FORMULA</span>
+        <h1 class="type-h1" style="margin-bottom: 1rem;">
+          FEWER COLORS. <span style="color: var(--accent-primary);">BIGGER IMPACT.</span>
+        </h1>
+        <p style="color: var(--text-secondary); max-width: 68ch; font-size: 1.05rem; margin-bottom: 2rem;">
+          Instead of four bright accents competing on every card, we lock the system to a strict <strong>60–30–10 proportion</strong>:
+          <strong>Royal Blue</strong> becomes the dark surface atmosphere (60%), <strong>Crisp White &amp; Ice</strong> handle contrast &amp; readability (30%), and <strong>Neon Green + Neon Yellow merge into a single Electric Volt (`#C8FF00`)</strong> used only as a 3% micro-spark alongside <strong>Studio Red (`#FF212E`)</strong> CTAs (7%).
+        </p>
+
+        <!-- Visual 60-30-10 Ratio Bar -->
+        <div class="ratio-meter" aria-label="60-30-10 color balance bar">
+          <div class="ratio-60">60% Dark Royal-Midnight Surfaces</div>
+          <div class="ratio-30">30% Crisp White / Light</div>
+          <div class="ratio-7" title="7% Primary CTA">7%</div>
+          <div class="ratio-3" title="3% Volt Spark">3%</div>
+        </div>
+
+        <!-- Clean 5-Token Swatch System -->
+        <div class="swatch-grid-5" id="palette">
+          <button type="button" class="swatch-card" data-copy="var(--bg-void)">
+            <div class="swatch-chip" style="background: #060A14; color: #FFFFFF; border-bottom: 1px solid var(--border-subtle);"><span>#060A14</span><span>60% BASE</span></div>
+            <div style="padding: 0.9rem;"><div style="font-weight: 700;">Royal Obsidian</div><p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;">Primary dark canvas &amp; footer (`--bg-void`).</p></div>
+          </button>
+
+          <button type="button" class="swatch-card" data-copy="var(--bg-card)">
+            <div class="swatch-chip" style="background: #101B38; color: #FFFFFF; border-bottom: 1px solid var(--border-subtle);"><span>#101B38</span><span>ROYAL DEPTH</span></div>
+            <div style="padding: 0.9rem;"><div style="font-weight: 700;">Midnight Royal</div><p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;">Baked-in royal navy surface for cards (`--bg-card`).</p></div>
+          </button>
+
+          <button type="button" class="swatch-card" data-copy="var(--bg-light-band)">
+            <div class="swatch-chip" style="background: #F4F6FA; color: #080E1E;"><span>#F4F6FA</span><span>30% CONTRAST</span></div>
+            <div style="padding: 0.9rem;"><div style="font-weight: 700;">Crisp Studio Ice</div><p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;">Headlines &amp; alternating light section (`--bg-light-band`).</p></div>
+          </button>
+
+          <button type="button" class="swatch-card" data-copy="var(--accent-primary)">
+            <div class="swatch-chip" style="background: #FF212E; color: #FFFFFF;"><span>#FF212E</span><span>7% PRIMARY</span></div>
+            <div style="padding: 0.9rem;"><div style="font-weight: 700;">Studio Red</div><p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;">Reserved strictly for primary CTAs &amp; hero word.</p></div>
+          </button>
+
+          <button type="button" class="swatch-card" data-copy="var(--accent-spark)">
+            <div class="swatch-chip" style="background: #C8FF00; color: #060A14;"><span>#C8FF00</span><span>3% SPARK</span></div>
+            <div style="padding: 0.9rem;"><div style="font-weight: 700;">Electric Volt</div><p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;">Neon green + yellow merged into 1 micro-accent.</p></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Typography + Core UI Kit -->
+    <section class="sg-section" id="components">
+      <div class="container">
+        <div class="sg-header">
+          <div>
+            <span class="eyebrow">TYPOGRAPHY &amp; CORE UI</span>
+            <h2 class="type-h2">DISCIPLINED COMPONENT SYSTEM</h2>
+          </div>
+          <span class="meta-mono">Barlow Condensed 800 · Inter · JetBrains Mono</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+          <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+            <span class="meta-mono">TYPE SCALE SPECIMEN</span>
+            <div class="type-h2">H1/H2: CREATE. CAPTURE.</div>
+            <div class="type-h3">H3: TOOLS. RESOURCES.</div>
+            <div class="type-h4">H4: How to Plan a Video Shoot on a Budget</div>
+            <p style="font-size: 0.9rem; color: var(--text-secondary);">Body copy uses calm `#A6B3CC` royal-silver so headlines and single-color CTAs command immediate focus.</p>
+          </div>
+
+          <div style="background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
+            <div>
+              <span class="meta-mono" style="display: block; margin-bottom: 0.85rem;">BUTTONS, NEUTRAL BADGES &amp; INPUTS</span>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
+                <button type="button" class="btn btn-primary">OUR SERVICES ›</button>
+                <button type="button" class="btn btn-secondary">VIEW WORK ›</button>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem;">
+                <span class="tag-neutral"><span class="spark-dot"></span> FREE DOWNLOAD</span>
+                <span class="tag-neutral">WEB &amp; TECH</span>
+                <span class="tag-neutral">MUSIC PRODUCTION</span>
+              </div>
+            </div>
+            <input class="studio-input" type="text" placeholder="Clean royal-midnight input control..." />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Wireframes Showcase -->
+    <section class="sg-section" id="wireframes" style="border-bottom: none;">
+      <div class="container">
+        <div class="sg-header">
+          <div>
+            <span class="eyebrow">WORDPRESS FRONT-PAGE WIREFRAMES</span>
+            <h2 class="type-h2">SECTIONS A–F IN THE RESTRAINED PALETTE</h2>
+          </div>
+          <span class="meta-mono">Toggle the 3 presets in the top bar to compare live</span>
+        </div>
+
+        <div class="wf-shell">
+          <!-- Clean Studio Navbar (No multi-color clutter) -->
+          <div class="studio-navbar">
+            <div style="display: flex; align-items: center; gap: 0.6rem;">
+              <svg width="34" height="20" viewBox="0 0 38 24" fill="none" aria-hidden="true">
+                <path d="M3 21L11 3L19 21L27 3L35 21" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="35" cy="5" r="3" fill="var(--accent-spark)"/>
+              </svg>
+              <span style="font-weight: 800; font-size: 1rem; letter-spacing: -0.02em;">miley m<span style="color: var(--accent-primary);">3</span>dia</span>
+            </div>
+
+            <nav class="studio-nav-links">
+              <a href="#wf-hero" class="is-active">HOME</a>
+              <a href="#wf-services">SERVICES</a>
+              <a href="#wf-resources">RESOURCES</a>
+              <a href="#wf-blog">BLOG</a>
+              <a href="#wf-resources">CREATOR HUB</a>
+              <a href="#wf-cta">CONTACT</a>
+            </nav>
+
+            <a href="#wf-cta" class="btn btn-secondary btn-sm">GET A QUOTE ›</a>
+          </div>
+
+          <!-- a) Hero Section -->
+          <div class="wf-label-bar"><span>[A] HERO SECTION</span><span>front-page.php</span></div>
+          <div class="wf-hero" id="wf-hero">
+            <div class="wf-split-2">
+              <div>
+                <span class="eyebrow">CREATIVE STUDIO</span>
+                <h3 class="type-h1" style="margin-bottom: 1.1rem;">
+                  WE CREATE<br/>VISUALS THAT<br/>HIT <span style="color: var(--accent-primary);">DIFFERENT.</span>
+                </h3>
+                <p style="color: var(--text-secondary); max-width: 48ch; margin-bottom: 1.75rem;">
+                  Video production, web design, branding, music production and digital tools for creators, businesses and independent artists.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
+                  <a href="#wf-services" class="btn btn-primary">OUR SERVICES ›</a>
+                  <a href="#wf-resources" class="btn btn-secondary">VIEW WORK ›</a>
+                </div>
+              </div>
+
+              <div class="wf-media-frame">
+                <span class="tag-neutral" style="margin-bottom: 1rem;"><span class="spark-dot"></span> ROYAL RIM-LIT STUDIO VISUAL</span>
+                <div class="type-h3">[HERO FILMMAKER / CAMERA PORTRAIT]</div>
+                <span class="meta-mono" style="margin-top: 0.4rem;">Moody B&amp;W + subtle royal-blue studio backlight</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- b) Services Offered -->
+          <div class="wf-label-bar"><span>[B] SERVICES OFFERED — HIGH-CONTRAST LIGHT BAND</span><span>patterns/services.php</span></div>
+          <div class="wf-light-band" id="wf-services">
+            <div class="wf-services-layout">
+              <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem;">
+                <div>
+                  <span class="eyebrow" style="color: var(--text-on-light-muted);">WHAT WE DO</span>
+                  <h3 class="type-h2" style="margin-bottom: 0.75rem;">CREATE. CAPTURE. ELEVATE.</h3>
+                  <p style="color: var(--text-on-light-muted); font-size: 0.94rem;">
+                    A full-service creative studio built to help you bring ideas to life — from visuals and websites to sound, branding and beyond.
+                  </p>
+                </div>
+                <div><a href="#wf-cta" class="btn btn-light-outline">EXPLORE ALL SERVICES →</a></div>
+              </div>
+
+              <!-- Uniform Cohesive Dark-Royal Service Cards -->
+              <div class="wf-service-grid">
+                <article class="wf-service-card">
+                  <span class="meta-mono">01</span>
+                  <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                    <h4 class="type-h3" style="font-size: 1.15rem;">VIDEO<br/>PRODUCTION</h4>
+                    <span style="color: var(--accent-spark);">→</span>
+                  </div>
+                </article>
+                <article class="wf-service-card">
+                  <span class="meta-mono">02</span>
+                  <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                    <h4 class="type-h3" style="font-size: 1.15rem;">WEB<br/>DESIGN</h4>
+                    <span style="color: var(--accent-spark);">→</span>
+                  </div>
+                </article>
+                <article class="wf-service-card">
+                  <span class="meta-mono">03</span>
+                  <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                    <h4 class="type-h3" style="font-size: 1.15rem;">MUSIC<br/>PRODUCTION</h4>
+                    <span style="color: var(--accent-spark);">→</span>
+                  </div>
+                </article>
+                <article class="wf-service-card">
+                  <span class="meta-mono">04</span>
+                  <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+                    <h4 class="type-h3" style="font-size: 1.15rem;">BRANDING<br/>&amp; CONTENT</h4>
+                    <span style="color: var(--accent-spark);">→</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <!-- c) 3-Column Feature / Creator Resources Grid -->
+          <div class="wf-label-bar"><span>[C] 3-COLUMN CREATOR TOOLS &amp; RESOURCES GRID</span><span>CPT: creator_resource</span></div>
+          <div class="wf-dark-band" id="wf-resources">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
+              <div>
+                <span class="eyebrow">BUILT FOR CREATORS</span>
+                <h3 class="type-h2">TOOLS. RESOURCES. COMMUNITY.</h3>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;" id="wfTabs">
+                <button type="button" class="filter-tab is-active" data-f="all">ALL</button>
+                <button type="button" class="filter-tab" data-f="luts">PRESETS &amp; LUTS</button>
+                <button type="button" class="filter-tab" data-f="kits">TEMPLATES</button>
+                <button type="button" class="filter-tab" data-f="audio">AUDIO</button>
+              </div>
+            </div>
+
+            <div class="wf-grid-3" id="wfGrid">
+              <article class="wf-card" data-cat="luts">
+                <div class="wf-card-thumb">
+                  <span class="tag-neutral" style="align-self: flex-start;"><span class="spark-dot"></span> FREE DOWNLOAD</span>
+                  <span class="meta-mono">[16:10 LUT PACK PREVIEW]</span>
+                </div>
+                <div class="wf-card-body">
+                  <div>
+                    <h4 class="type-h4">Cinema Midnight LUT Pack</h4>
+                    <p style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 0.3rem;">12 royal-shadow &amp; film contrast LUTs for Premiere &amp; Resolve.</p>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; padding-top: 0.75rem; border-top: 1px solid var(--border-subtle);">
+                    <span class="meta-mono">FREE · .CUBE</span><span style="color: var(--accent-spark);">→</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="wf-card" data-cat="kits">
+                <div class="wf-card-thumb">
+                  <span class="tag-neutral" style="align-self: flex-start;"><span class="spark-dot"></span> TEMPLATE KIT</span>
+                  <span class="meta-mono">[16:10 REEL &amp; COVER KIT]</span>
+                </div>
+                <div class="wf-card-body">
+                  <div>
+                    <h4 class="type-h4">Social Reel &amp; Cover Art Kit</h4>
+                    <p style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 0.3rem;">Modular title frames, YouTube thumbnails, and single cover layouts.</p>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; padding-top: 0.75rem; border-top: 1px solid var(--border-subtle);">
+                    <span class="meta-mono">FIGMA / PSD</span><span style="color: var(--accent-spark);">→</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="wf-card" data-cat="audio">
+                <div class="wf-card-thumb">
+                  <span class="tag-neutral" style="align-self: flex-start;"><span class="spark-dot"></span> CREATOR HUB</span>
+                  <span class="meta-mono">[16:10 VOCAL MIX RACK]</span>
+                </div>
+                <div class="wf-card-body">
+                  <div>
+                    <h4 class="type-h4">Studio Vocal &amp; Bus Presets</h4>
+                    <p style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 0.3rem;">Clean vocal chains, drum bus punch racks, and transition SFX.</p>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; padding-top: 0.75rem; border-top: 1px solid var(--border-subtle);">
+                    <span class="meta-mono">ABLETON / LOGIC</span><span style="color: var(--accent-spark);">→</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- d) Blog / Article Card Grid -->
+          <div class="wf-label-bar"><span>[D] BLOG / ARTICLE CARD GRID</span><span>home.php</span></div>
+          <div class="wf-dark-band" id="wf-blog" style="background: var(--bg-void);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
+              <div>
+                <span class="eyebrow">LATEST FROM THE BLOG</span>
+                <h3 class="type-h2">IDEAS. TOOLS. INSIGHTS.</h3>
+              </div>
+              <a href="#wf-blog" class="btn btn-secondary btn-sm">VIEW ALL POSTS →</a>
+            </div>
+
+            <!-- Uniform Neutral Category Pills (Zero multi-color clutter) -->
+            <div class="wf-grid-3">
+              <article class="wf-card">
+                <div class="wf-card-thumb">
+                  <span class="meta-mono">[16:10 CAMERA RIG]</span>
+                  <span class="tag-neutral" style="align-self: flex-start;">CREATIVE BUSINESS</span>
+                </div>
+                <div class="wf-card-body">
+                  <h4 class="type-h4">How to Plan a Video Shoot on a Budget</h4>
+                  <div style="display: flex; justify-content: space-between;"><span class="meta-mono">OCT 24, 2026</span><span>→</span></div>
+                </div>
+              </article>
+
+              <article class="wf-card">
+                <div class="wf-card-thumb">
+                  <span class="meta-mono">[16:10 STUDIO LAPTOP]</span>
+                  <span class="tag-neutral" style="align-self: flex-start;">WEB &amp; TECH</span>
+                </div>
+                <div class="wf-card-body">
+                  <h4 class="type-h4">My Favorite AI &amp; Web Tools Right Now</h4>
+                  <div style="display: flex; justify-content: space-between;"><span class="meta-mono">OCT 21, 2026</span><span>→</span></div>
+                </div>
+              </article>
+
+              <article class="wf-card">
+                <div class="wf-card-thumb">
+                  <span class="meta-mono">[16:10 STUDIO MIC]</span>
+                  <span class="tag-neutral" style="align-self: flex-start;">MUSIC PRODUCTION</span>
+                </div>
+                <div class="wf-card-body">
+                  <h4 class="type-h4">Layering Textures in Music Production</h4>
+                  <div style="display: flex; justify-content: space-between;"><span class="meta-mono">OCT 18, 2026</span><span>→</span></div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- e) CTA Banner -->
+          <div class="wf-label-bar"><span>[E] CALL TO ACTION</span><span>patterns/cta.php</span></div>
+          <div class="wf-cta" id="wf-cta">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem;">
+              <div>
+                <span class="eyebrow">LET'S WORK TOGETHER</span>
+                <h3 class="type-h2" style="margin-bottom: 0.5rem;">BRING YOUR VISION TO LIFE.</h3>
+                <p style="color: var(--text-secondary); max-width: 50ch;">
+                  From one-off shoots and custom websites to long-term collaborations, we're here to help you create, capture and elevate your ideas.
+                </p>
+              </div>
+              <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 0.6rem;">
+                <button type="button" class="btn btn-primary">GET A QUOTE ›</button>
+                <span class="meta-mono" style="color: var(--text-secondary);">OR TALK WITH US →</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- f) Footer -->
+          <div class="wf-label-bar"><span>[F] 5-COLUMN STUDIO FOOTER</span><span>parts/footer.html</span></div>
+          <footer class="wf-footer">
+            <div class="wf-footer-grid">
+              <div>
+                <div style="font-weight: 800; font-size: 1.05rem; margin-bottom: 0.35rem;">miley m<span style="color: var(--accent-primary);">3</span>dia</div>
+                <div class="meta-mono" style="margin-bottom: 0.6rem;">CREATE. CAPTURE. ELEVATE.</div>
+                <p style="font-size: 0.82rem; color: var(--text-muted); max-width: 28ch;">
+                  Video production, web design, branding, music production and digital tools for creators.
+                </p>
+              </div>
+              <div class="wf-footer-col"><h4>QUICK LINKS</h4><ul><li>Home</li><li>Services</li><li>Portfolio</li><li>Creator Hub</li></ul></div>
+              <div class="wf-footer-col"><h4>SERVICES</h4><ul><li>Video Production</li><li>Web Design</li><li>Music Production</li><li>Branding</li></ul></div>
+              <div class="wf-footer-col"><h4>RESOURCES</h4><ul><li>Free Downloads</li><li>Templates</li><li>LUTs &amp; Presets</li><li>Guides</li></ul></div>
+              <div class="wf-footer-col"><h4>CONTACT</h4><ul style="margin-bottom: 0.85rem;"><li>hello@mileym3dia.com</li></ul><a href="#wf-cta" class="btn btn-secondary btn-sm">GET A QUOTE ›</a></div>
+            </div>
+            <div style="padding-top: 1.4rem; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;" class="meta-mono">
+              <span>© 2026 M3DIA STUDIO. ALL RIGHTS RESERVED.</span>
+              <span>CREATE · CAPTURE · ELEVATE</span>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="copy-toast" id="copyToast">Copied</div>
+
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const presetBtns = document.querySelectorAll('.preset-btn[data-set]');
+      presetBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          presetBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          html.setAttribute('data-palette', btn.getAttribute('data-set'));
+        });
+      });
+
+      const toast = document.getElementById('copyToast');
+      let t = null;
+      document.querySelectorAll('.swatch-card[data-copy]').forEach(function (card) {
+        card.addEventListener('click', function () {
+          const val = card.getAttribute('data-copy');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(val).catch(function () {});
+          }
+          toast.textContent = 'Copied ' + val;
+          toast.classList.add('is-visible');
+          clearTimeout(t);
+          t = setTimeout(function () { toast.classList.remove('is-visible'); }, 1800);
+        });
+      });
+
+      const wfTabs = document.querySelectorAll('#wfTabs .filter-tab');
+      const wfCards = document.querySelectorAll('#wfGrid .wf-card');
+      wfTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          wfTabs.forEach(function (x) { x.classList.remove('is-active'); });
+          tab.classList.add('is-active');
+          const f = tab.getAttribute('data-f');
+          wfCards.forEach(function (c) {
+            c.style.display = (f === 'all' || c.getAttribute('data-cat') === f) ? 'flex' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="noir">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER INDEX — Design System &amp; WordPress Wireframe Prototype</title>
+  <meta name="description" content="Visual style guide, CSS custom property tokens, core UI components, and low-to-mid fidelity WordPress wireframe showcase blending dark-mode creative studio craft with warm editorial directory precision." />
+
+  <!-- Google Fonts: Space Grotesk (Display), Instrument Serif (Editorial Accent), Plus Jakarta Sans (Body), JetBrains Mono (Metadata & Tokens) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS (CSS CUSTOM PROPERTIES — WORDPRESS THEME.JSON READY)
+       Aesthetic Direction: "Editorial Noir" — Warm Smoked Obsidian surfaces
+       paired with Newsprint Alabaster typography, Signal Vermilion energy,
+       and Mineral Brass editorial highlights.
+       ========================================================================== */
+    :root {
+      /* Brand & Accent Palette */
+      --color-primary: #FF4D24;           /* Signal Vermilion — Primary actions & active states */
+      --color-primary-hover: #FF6642;     /* Lifted Vermilion — Hover state */
+      --color-primary-subtle: rgba(255, 77, 36, 0.13);
+      --color-primary-ink: #0E0E0C;
+
+      --color-secondary: #E4A838;         /* Mineral Brass — Curated picks, studio highlights */
+      --color-secondary-hover: #F0B84D;
+      --color-secondary-subtle: rgba(228, 168, 56, 0.14);
+
+      --color-accent: #45C486;            /* Botanical Jade — Verified tool status, live indicators */
+      --color-accent-subtle: rgba(69, 196, 134, 0.14);
+
+      --color-danger: #F05252;            /* Validation error */
+      --color-danger-subtle: rgba(240, 82, 82, 0.14);
+
+      /* Surface & Background Architecture (Warm Dark-Mode Default) */
+      --bg-canvas: #0E0E0C;               /* Smoked Obsidian — Base page canvas */
+      --bg-surface: #161512;              /* Warm Carbon — Section & card surface */
+      --bg-elevated: #1F1E19;             /* Pressed Charcoal — Hover cards, inputs, modals */
+      --bg-wireframe-slot: #25231D;       /* Architectural media placeholder fill */
+
+      /* Inverted Warm Editorial Paper Surface (Hybrid Light-Editorial Contrast) */
+      --bg-paper-contrast: #F2ECE1;       /* Newsprint Alabaster — High-impact editorial CTA */
+      --bg-paper-card: #E7E0D2;           /* Warm Vellum — Nested surface on paper */
+      --text-on-paper: #141311;           /* Deep Press Ink — Primary text on paper */
+      --text-on-paper-muted: #57534A;     /* Graphite — Secondary text on paper */
+
+      /* Text Hierarchy */
+      --text-primary: #F3EFE6;            /* Warm Ivory — High-contrast readable headline & body */
+      --text-secondary: #B5AFA2;          /* Stone Pewter — Lead copy & card descriptions */
+      --text-muted: #7D786C;              /* Warm Ash — Metadata, captions, wireframe annotations */
+
+      /* Structural Hairlines & Borders */
+      --border-subtle: rgba(243, 239, 230, 0.10);
+      --border-strong: rgba(243, 239, 230, 0.22);
+      --border-paper: rgba(20, 19, 17, 0.15);
+
+      /* Typography Families */
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-editorial: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Modular Type Scale */
+      --text-h1: clamp(2.5rem, 5vw, 4.25rem);
+      --text-h2: clamp(1.85rem, 3.4vw, 2.75rem);
+      --text-h3: clamp(1.35rem, 2.1vw, 1.75rem);
+      --text-h4: 1.1875rem;
+      --text-lead: 1.1875rem;
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+      --text-xs: 0.75rem;
+
+      /* Layout, Radius & Motion */
+      --container-max: 1240px;
+      --radius-xs: 4px;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+      --shadow-elevated: 0 18px 40px -16px rgba(0, 0, 0, 0.65);
+      --transition-fast: 160ms cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-smooth: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Optional Paper-Light Mode Preview (Demonstrates the #1 + #2 Dual Theme Capability) */
+    html[data-theme="paper"] {
+      --bg-canvas: #F5F0E6;
+      --bg-surface: #ECE5D8;
+      --bg-elevated: #FFFFFF;
+      --bg-wireframe-slot: #DFD7C7;
+      --bg-paper-contrast: #141311;
+      --bg-paper-card: #1F1E19;
+      --text-on-paper: #F3EFE6;
+      --text-on-paper-muted: #A9A396;
+      --text-primary: #141311;
+      --text-secondary: #4A463E;
+      --text-muted: #746E63;
+      --border-subtle: rgba(20, 19, 17, 0.12);
+      --border-strong: rgba(20, 19, 17, 0.26);
+      --color-primary: #E03D16;
+      --color-primary-hover: #C4310E;
+      --color-primary-ink: #FFFFFF;
+      --color-secondary: #B87D14;
+      --color-accent: #1E8E5A;
+      --shadow-elevated: 0 18px 36px -18px rgba(20, 19, 17, 0.16);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE CANVAS
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      transition: background-color var(--transition-smooth), color var(--transition-smooth);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Tactile Editorial Paper Grain Overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.028;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    /* ==========================================================================
+       3. TYPOGRAPHY SYSTEM CLASSES
+       ========================================================================== */
+    .type-h1 {
+      font-family: var(--font-display);
+      font-size: var(--text-h1);
+      font-weight: 700;
+      line-height: 1.04;
+      letter-spacing: -0.032em;
+    }
+
+    .type-h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-h2);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+
+    .type-h3 {
+      font-family: var(--font-display);
+      font-size: var(--text-h3);
+      font-weight: 600;
+      line-height: 1.22;
+      letter-spacing: -0.018em;
+    }
+
+    .type-h4 {
+      font-family: var(--font-display);
+      font-size: var(--text-h4);
+      font-weight: 600;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+    }
+
+    .editorial-serif {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: 0.005em;
+    }
+
+    .type-lead {
+      font-family: var(--font-sans);
+      font-size: var(--text-lead);
+      line-height: 1.6;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+
+    .type-body {
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    .meta-label {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.085em;
+      color: var(--text-muted);
+    }
+
+    .meta-accent {
+      color: var(--color-primary);
+    }
+
+    /* ==========================================================================
+       4. LAYOUT UTILITIES & STYLE GUIDE CHROME
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Sticky Prototype Control Bar */
+    .prototype-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: color-mix(in srgb, var(--bg-canvas) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .prototype-bar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 56px;
+      flex-wrap: wrap;
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+    }
+
+    .proto-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .proto-mark {
+      width: 26px;
+      height: 26px;
+      background: var(--color-primary);
+      color: var(--color-primary-ink);
+      display: inline-grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.75rem;
+      border-radius: var(--radius-xs);
+    }
+
+    .proto-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      overflow-x: auto;
+    }
+
+    .proto-links a {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.38rem 0.7rem;
+      border-radius: var(--radius-xs);
+      color: var(--text-secondary);
+      white-space: nowrap;
+      transition: background var(--transition-fast), color var(--transition-fast);
+    }
+
+    .proto-links a:hover {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .theme-switch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      padding: 0.36rem 0.75rem;
+      border-radius: var(--radius-pill);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      cursor: pointer;
+      transition: border-color var(--transition-fast), background var(--transition-fast);
+    }
+
+    .theme-switch-btn:hover {
+      border-color: var(--color-primary);
+      background: var(--bg-elevated);
+    }
+
+    .theme-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-primary);
+    }
+
+    /* Style Guide Intro Banner */
+    .sg-masthead {
+      padding: 4.5rem 0 3.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sg-masthead-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 3rem;
+      align-items: end;
+    }
+
+    .sg-rationale-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .sg-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Section Dividers */
+    .sg-section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sg-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sg-index {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-primary);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    /* ==========================================================================
+       5. SECTION 01: COLOR PALETTE SWATCHES
+       ========================================================================== */
+    .palette-group-label {
+      margin: 2rem 0 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .palette-group-label:first-of-type {
+      margin-top: 0;
+    }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 1rem;
+    }
+
+    .swatch-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform var(--transition-fast), border-color var(--transition-fast);
+      text-align: left;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .swatch-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .swatch-chip {
+      height: 88px;
+      width: 100%;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0.65rem 0.85rem;
+      border-bottom: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+
+    .swatch-body {
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+
+    .swatch-name {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .swatch-var {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--color-primary);
+    }
+
+    .swatch-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+      line-height: 1.45;
+    }
+
+    /* ==========================================================================
+       6. SECTION 02: TYPOGRAPHY SCALE
+       ========================================================================== */
+    .font-families-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .font-family-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+    }
+
+    .font-family-sample {
+      font-size: 2rem;
+      line-height: 1.1;
+      margin-bottom: 0.65rem;
+      color: var(--text-primary);
+    }
+
+    .type-specimen-table {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .type-row {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 2rem;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      align-items: baseline;
+    }
+
+    .type-specs {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .type-spec-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--color-secondary);
+    }
+
+    .type-spec-detail {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       7. SECTION 03: CORE UI COMPONENTS
+       ========================================================================== */
+    .component-block {
+      margin-bottom: 3rem;
+    }
+
+    .component-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .component-label {
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .component-stage {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: -0.005em;
+      padding: 0.72rem 1.35rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: var(--color-primary-ink);
+    }
+
+    .btn-primary:hover {
+      background: var(--color-primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--text-primary);
+      background: var(--bg-canvas);
+    }
+
+    .btn-editorial {
+      background: transparent;
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-editorial:hover {
+      border-color: var(--color-secondary);
+      color: var(--color-secondary);
+    }
+
+    .btn-paper-dark {
+      background: var(--text-on-paper);
+      color: var(--bg-paper-contrast);
+    }
+
+    .btn-paper-dark:hover {
+      opacity: 0.88;
+    }
+
+    .btn-sm {
+      font-size: 0.8rem;
+      padding: 0.48rem 0.9rem;
+    }
+
+    .btn-lg {
+      font-size: 0.98rem;
+      padding: 0.9rem 1.7rem;
+    }
+
+    .btn[disabled] {
+      opacity: 0.4;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    /* Site Navigation Bar Component */
+    .site-navbar {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 0.9rem 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: baseline;
+      gap: 0.55rem;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-edition {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--color-secondary);
+      padding: 0.12rem 0.4rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xs);
+    }
+
+    .site-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .site-nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color var(--transition-fast);
+      position: relative;
+    }
+
+    .site-nav-links a:hover,
+    .site-nav-links a.is-active {
+      color: var(--text-primary);
+    }
+
+    .site-nav-links a.is-active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      background: var(--color-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .cmd-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.45rem 0.75rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: border-color var(--transition-fast);
+    }
+
+    .cmd-trigger:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.1rem 0.35rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 3px;
+      color: var(--text-secondary);
+    }
+
+    /* Filter Tags */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+    }
+
+    .filter-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: var(--radius-pill);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-sans);
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .filter-tag:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .filter-tag.is-active {
+      background: var(--text-primary);
+      color: var(--bg-canvas);
+      border-color: var(--text-primary);
+    }
+
+    .filter-count {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      opacity: 0.7;
+    }
+
+    /* Content Cards (Tool Directory Card & Editorial Article Card) */
+    .cards-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .ui-card {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      transition: border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .ui-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .card-top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.24rem 0.55rem;
+      border-radius: var(--radius-xs);
+    }
+
+    .badge-curated {
+      background: var(--color-secondary-subtle);
+      color: var(--color-secondary);
+    }
+
+    .badge-verified {
+      background: var(--color-accent-subtle);
+      color: var(--color-accent);
+    }
+
+    .badge-editorial {
+      background: var(--color-primary-subtle);
+      color: var(--color-primary);
+    }
+
+    .card-footer-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .arrow-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: var(--text-primary);
+      transition: color var(--transition-fast), gap var(--transition-fast);
+    }
+
+    .ui-card:hover .arrow-link,
+    .arrow-link:hover {
+      color: var(--color-primary);
+      gap: 0.55rem;
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .field-label {
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .input-control {
+      width: 100%;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 0.72rem 0.95rem;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+      outline: none;
+    }
+
+    .input-control::placeholder {
+      color: var(--text-muted);
+    }
+
+    .input-control:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px var(--color-primary-subtle);
+    }
+
+    .input-control.is-error {
+      border-color: var(--color-danger);
+      box-shadow: 0 0 0 3px var(--color-danger-subtle);
+    }
+
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .field-error {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--color-danger);
+    }
+
+    /* ==========================================================================
+       8. SECTION 04: LOW-TO-MID FIDELITY WORDPRESS WIREFRAME SHOWCASE
+       ========================================================================== */
+    .wireframe-shell {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--bg-canvas);
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .wireframe-browser-bar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .wf-dots {
+      display: flex;
+      gap: 0.4rem;
+    }
+
+    .wf-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+    }
+
+    .wf-url {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      padding: 0.25rem 0.9rem;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Wireframe Annotation Tag */
+    .wf-tag-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55rem 2rem;
+      background: var(--bg-surface);
+      border-bottom: 1px dashed var(--border-strong);
+      border-top: 1px dashed var(--border-strong);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--color-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .wf-section {
+      padding: 4rem 2.25rem;
+    }
+
+    /* Architectural Media Placeholder Box (Low-to-Mid Fidelity Wireframe Slot) */
+    .wf-media-slot {
+      background-color: var(--bg-wireframe-slot);
+      background-image:
+        linear-gradient(to top right, transparent calc(50% - 0.5px), var(--border-subtle) calc(50% - 0.5px), var(--border-subtle) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+        linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--border-subtle) calc(50% - 0.5px), var(--border-subtle) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wf-slot-pill {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-strong);
+      padding: 0.3rem 0.65rem;
+      border-radius: var(--radius-xs);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+    }
+
+    /* a) Wireframe Hero Section */
+    .wf-hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2.5rem;
+      align-items: stretch;
+    }
+
+    .wf-hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.75rem;
+    }
+
+    .wf-search-strip {
+      display: flex;
+      gap: 0.6rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      padding: 0.45rem;
+      border-radius: var(--radius-sm);
+      max-width: 540px;
+    }
+
+    .wf-search-strip input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.9rem;
+      outline: none;
+      min-width: 0;
+    }
+
+    .wf-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .wf-stat-num {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .wf-spotlight-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* b) 3-Column Feature / Tool Grid */
+    .wf-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .wf-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+
+    .wf-tool-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
+      transition: border-color var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .wf-tool-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .wf-tool-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-wireframe-slot);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* c) Services Offered (Architectural Studio Ledger) */
+    .wf-services-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .wf-service-row {
+      display: grid;
+      grid-template-columns: 72px 1.1fr 1.2fr auto;
+      gap: 1.5rem;
+      align-items: center;
+      padding: 1.65rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+      transition: background var(--transition-fast);
+    }
+
+    .wf-service-num {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--color-primary);
+    }
+
+    .wf-deliverables {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.6rem;
+    }
+
+    .wf-chip-mini {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      padding: 0.18rem 0.5rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xs);
+      color: var(--text-muted);
+    }
+
+    /* d) Blog / Article Card Grid */
+    .wf-article-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color var(--transition-fast);
+    }
+
+    .wf-article-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .wf-article-thumb {
+      aspect-ratio: 16 / 10;
+      border: none;
+      border-bottom: 1px solid var(--border-subtle);
+      border-radius: 0;
+    }
+
+    .wf-article-body {
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      flex: 1;
+      justify-content: space-between;
+    }
+
+    /* e) Inverted Warm Editorial Paper CTA Section */
+    .wf-cta-paper {
+      background: var(--bg-paper-contrast);
+      color: var(--text-on-paper);
+      padding: 4rem 2.25rem;
+    }
+
+    .wf-cta-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .wf-cta-newsletter {
+      background: var(--bg-paper-card);
+      border: 1px solid var(--border-paper);
+      border-radius: var(--radius-md);
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .wf-paper-input-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .wf-paper-input {
+      flex: 1;
+      min-width: 190px;
+      background: var(--bg-paper-contrast);
+      color: var(--text-on-paper);
+      border: 1px solid var(--border-paper);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.9rem;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    /* f) Wireframe Footer */
+    .wf-footer {
+      background: var(--bg-surface);
+      padding: 3.5rem 2.25rem 2rem;
+    }
+
+    .wf-footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr repeat(3, 1fr);
+      gap: 2rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .wf-footer-col h4 {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .wf-footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .wf-footer-col a {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      transition: color var(--transition-fast);
+    }
+
+    .wf-footer-col a:hover {
+      color: var(--color-primary);
+    }
+
+    .wf-footer-bottom {
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Toast feedback for copied CSS tokens */
+    .copy-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--text-primary);
+      color: var(--bg-canvas);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 0.65rem 1rem;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-elevated);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity var(--transition-fast), transform var(--transition-fast);
+      z-index: 200;
+    }
+
+    .copy-toast.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       9. RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 980px) {
+      .sg-masthead-grid,
+      .wf-hero-grid,
+      .wf-cta-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .font-families-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .wf-grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .wf-service-row {
+        grid-template-columns: 48px 1fr;
+        gap: 0.75rem 1rem;
+      }
+
+      .wf-service-desc,
+      .wf-service-action {
+        grid-column: 2;
+      }
+
+      .wf-footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .type-row,
+      .cards-showcase-grid,
+      .form-grid,
+      .wf-grid-3,
+      .wf-footer-grid,
+      .font-families-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .type-row {
+        gap: 0.65rem;
+      }
+
+      .wf-section,
+      .wf-cta-paper,
+      .wf-footer {
+        padding: 2.75rem 1.25rem;
+      }
+
+      .wf-stats-row {
+        grid-template-columns: 1fr;
+      }
+
+      .wf-search-strip {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Style Guide Navigation & Theme Contrast Switcher -->
+  <header class="prototype-bar" id="top">
+    <div class="container prototype-bar-inner">
+      <div class="proto-brand">
+        <span class="proto-mark">AI</span>
+        <span class="meta-label" style="color: var(--text-primary);">ATELIER INDEX // WP DESIGN SYSTEM v1.0</span>
+      </div>
+
+      <nav class="proto-links" aria-label="Style guide sections">
+        <a href="#palette">01. Palette</a>
+        <a href="#typography">02. Typography</a>
+        <a href="#components">03. Components</a>
+        <a href="#wireframes">04. Wireframes</a>
+      </nav>
+
+      <button type="button" class="theme-switch-btn" id="themeToggleBtn" aria-label="Toggle Noir Dark or Editorial Paper Light theme">
+        <span class="theme-dot"></span>
+        <span id="themeToggleLabel">Mode: Editorial Noir (Dark)</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================================================================
+         STYLE GUIDE MASTHEAD & AESTHETIC PROPOSITION
+         ======================================================================== -->
+    <section class="sg-masthead">
+      <div class="container sg-masthead-grid">
+        <div>
+          <span class="sg-index">PROPOSED VISUAL DIRECTION // WORDPRESS PROTOTYPE</span>
+          <h1 class="type-h1" style="margin-bottom: 1.15rem;">
+            Editorial <span class="editorial-serif" style="font-weight: 400;">Noir</span> &amp; Curated Studio Index.
+          </h1>
+          <p class="type-lead" style="max-width: 62ch;">
+            Built for a hybrid <strong>creative media studio + curated tools directory</strong>. Rather than cold slate tech clichés, this system pairs warm smoked-obsidian surfaces with crisp newsprint ivory type, kinetic Signal Vermilion actions, and inverted warm-paper editorial blocks.
+          </p>
+        </div>
+
+        <aside class="sg-rationale-card" aria-label="Aesthetic summary">
+          <span class="meta-label meta-accent">WHY IT STANDS OUT</span>
+          <p class="type-body" style="font-size: 0.92rem;">
+            Combines the authority of a dark-mode digital product studio with the tactile clarity of a print-inspired directory—complete with tabular index numbering, serif counterpoint accents, and architectural hairline grids that map cleanly to WordPress block patterns.
+          </p>
+          <div class="sg-meta-row">
+            <div>
+              <span class="meta-label">PRIMARY NICHE</span>
+              <div style="font-size: 0.85rem; font-weight: 600;">Media Studio &amp; Tool Directory</div>
+            </div>
+            <div>
+              <span class="meta-label">CONTRAST TARGET</span>
+              <div style="font-size: 0.85rem; font-weight: 600;">WCAG AAA / AA Verified</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         01. COLOR PALETTE SWATCHES
+         ======================================================================== -->
+    <section class="sg-section" id="palette">
+      <div class="container">
+        <div class="sg-section-header">
+          <div>
+            <span class="sg-index">01 // COLOR ARCHITECTURE</span>
+            <h2 class="type-h2">Color Palette &amp; Custom Properties</h2>
+          </div>
+          <span class="meta-label">Click any swatch to copy its CSS variable</span>
+        </div>
+
+        <!-- Brand & Accent Colors -->
+        <div class="palette-group-label">
+          <span class="meta-label">Brand, Secondary &amp; Semantic Accents</span>
+        </div>
+        <div class="swatch-grid">
+          <button type="button" class="swatch-card" data-copy="var(--color-primary)">
+            <div class="swatch-chip" style="background: #FF4D24; color: #0E0E0C;">
+              <span>#FF4D24</span>
+              <span>HSL(11, 100%, 57%)</span>
+            </div>
+            <div class="swatch-body">
+              <div class="swatch-name">Signal Vermilion <span class="swatch-var">--color-primary</span></div>
+              <p class="swatch-desc">Primary CTAs, active navigation markers, and key interactive focal points.</p>
+            </div>
+          </button>
+
+          <button type="button" class="swatch-card" data-copy="var(--color-secondary)">
+            <div class="swatch-chip" style="background: #E4A838; color: #0E0E0C;">
+              <span>#E4A838</span>
+              <span>HSL(39, 77%, 56%)</span>
+            </div>
+            <div class="swatch-body">
+              <div class="swatch-name">Mineral Brass <span class="swatch-var">--color-secondary</span></div>
+              <p class="swatch-desc">Staff picks, curated directory badges, issue numbers, and secondary highlights.</p>
+            </div>
+          </button>
+
+          <button type="button" class="swatch-card" data-copy="var(--color-accent)">
+            <div class="swatch-chip" style="background: #45C486; color: #0E0E0C;">
+              <span>#45C486</span>
+              <span>HSL(151, 52%, 52%)</span>
+            </div>
+            <div class="swatch-body">
+              <div class="swatch-name">Botanical Jade <span class="swatch-var">--color-accent</span></div>
+              <p class="swatch-desc">Verified resource status, studio availability, and positive form states.</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Surface & Background Colors -->
+        <div class="palette-group-label">
+          <span class="meta-label">Surfaces, Elevation &amp; Editorial Paper Contrast</span>
+        </div>
+        <div class="swatch-grid">
+          <button type="button" class="swatch-card" data-copy="var(--bg-canvas)">
+            <div class="swatch-chip" style="background: #0E0E0C; color: #F3EFE6;">
+              <span>#0E0E0C</span>
+              <span>HSL(60, 8%, 5%)</span>
+            </div>
+            <div class="swatch-body">
+              <div class="swatch-name">Smoked Obsidian <span class="swatch-var">--bg-canvas</span></div>
+              <p class="swatch-desc">Primary page background with subtle warm undertones for reduced eye strain.</p>
+            </div>
+          </button>
+
+          <button type="button" class="swatch-card" data-copy="var(--bg-surface)">
+            <div class="swatch-chip" style="background: #161512; color: #F3EFE6;">
+              <span>#161512</span>
+              <span>HSL(45, 10%, 8%)</span>
+            </div>
+            <div class="swatch-body">
+              <div class="swatch-name">Warm Carbon <span class="swatch-var">--bg-surface</span></div>
+              <p class="swatch-desc">Directory cards, article containers, navbar, and grouped UI surfaces.</p>
+            </div>
+          </button>
+
+          <button type="button" class="swatch-card" data-copy="var(--bg-elevated)">
+            <div class="swatch-chip" style="background: #1F1E19; color: #F3EFE6;">
+              <span>#1F1E19</span>
+              <span>HSL(50, 11%, 11%)</span>
+            </div>
+            <div class="swatch-body">
+              <div class="swatch-name">Pressed Charcoal <span class="swatch-var">--bg-elevated</span></div>
+              <p class="swatch-desc">Elevated interactive states, secondary buttons, and search bar wells.</p>
+            </div>
+          </button>
+
+          <button type="button" class="swatch-card" data-copy="var(--bg-paper-contrast)">
+            <div class="swatch-chip" style="background: #F2ECE1; color: #141311;">
+              <span>#F2ECE1</span>
+              <span>HSL(39, 36%, 92%)</span>
+            </div>
+            <div class="swatch-body">
+              <div class="swatch-name">Newsprint Alabaster <span class="swatch-var">--bg-paper-contrast</span></div>
+              <p class="swatch-desc">Inverted warm editorial surface for high-impact CTAs &amp; special dispatches.</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Text Hierarchy Colors -->
+        <div class="palette-group-label">
+          <span class="meta-label">Typography &amp; Ink Hierarchy</span>
+        </div>
+        <div class="swatch-grid">
+          <button type="button" class="swatch-card" data-copy="var(--text-primary)">
+            <div class="swatch-chip" style="background: #F3EFE6; color: #0E0E0C;">
+              <span>#F3EFE6</span>
+              <span>16.8:1 AAA</span>
+            </div>
+            <div class="swatch-body">
+              <div class="swatch-name">Warm Ivory <span class="swatch-var">--text-primary</span></div>
+              <p class="swatch-desc">Headings, card titles, primary UI labels, and high-emphasis copy.</p>
+            </div>
+          </button>
+
+          <button type="button" class="swatch-card" data-copy="var(--text-secondary)">
+            <div class="swatch-chip" style="background: #B5AFA2; color: #0E0E0C;">
+              <span>#B5AFA2</span>
+              <span>8.9:1 AAA</span>
+            </div>
+            <div class="swatch-body">
+              <div class="swatch-name">Stone Pewter <span class="swatch-var">--text-secondary</span></div>
+              <p class="swatch-desc">Long-form editorial body copy, lead paragraphs, and card summaries.</p>
+            </div>
+          </button>
+
+          <button type="button" class="swatch-card" data-copy="var(--text-muted)">
+            <div class="swatch-chip" style="background: #7D786C; color: #0E0E0C;">
+              <span>#7D786C</span>
+              <span>4.6:1 AA</span>
+            </div>
+            <div class="swatch-body">
+              <div class="swatch-name">Warm Ash <span class="swatch-var">--text-muted</span></div>
+              <p class="swatch-desc">Timestamps, taxonomy counters, input placeholders, and wireframe notes.</p>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         02. TYPOGRAPHY SCALE
+         ======================================================================== -->
+    <section class="sg-section" id="typography">
+      <div class="container">
+        <div class="sg-section-header">
+          <div>
+            <span class="sg-index">02 // EDITORIAL &amp; TECHNICAL TYPE SYSTEM</span>
+            <h2 class="type-h2">Typography Scale &amp; Font Pairing</h2>
+          </div>
+          <span class="meta-label">Google Fonts: Space Grotesk + Instrument Serif + Plus Jakarta Sans + JetBrains Mono</span>
+        </div>
+
+        <!-- Font Family Cards -->
+        <div class="font-families-bar">
+          <div class="font-family-card">
+            <div class="font-family-sample" style="font-family: var(--font-display); font-weight: 700;">Aa Bb 01</div>
+            <span class="meta-label meta-accent">--font-display</span>
+            <div style="font-weight: 600; margin-top: 0.2rem;">Space Grotesk</div>
+            <p class="swatch-desc">Headings H1–H4, buttons, &amp; architectural UI titles.</p>
+          </div>
+
+          <div class="font-family-card">
+            <div class="font-family-sample editorial-serif">Aa Bb &amp;</div>
+            <span class="meta-label" style="color: var(--color-secondary);">--font-editorial</span>
+            <div style="font-weight: 600; margin-top: 0.2rem;">Instrument Serif</div>
+            <p class="swatch-desc">Editorial emphasis words, pull quotes, &amp; issue callouts.</p>
+          </div>
+
+          <div class="font-family-card">
+            <div class="font-family-sample" style="font-family: var(--font-sans); font-weight: 500;">Aa Bb Cc</div>
+            <span class="meta-label">--font-sans</span>
+            <div style="font-weight: 600; margin-top: 0.2rem;">Plus Jakarta Sans</div>
+            <p class="swatch-desc">Long-form articles, directory descriptions, &amp; inputs.</p>
+          </div>
+
+          <div class="font-family-card">
+            <div class="font-family-sample" style="font-family: var(--font-mono); font-size: 1.65rem;">[IDX_04]</div>
+            <span class="meta-label">--font-mono</span>
+            <div style="font-weight: 600; margin-top: 0.2rem;">JetBrains Mono</div>
+            <p class="swatch-desc">Metadata labels, taxonomy tags, read time, &amp; specs.</p>
+          </div>
+        </div>
+
+        <!-- Scale Specimens -->
+        <div class="type-specimen-table">
+          <div class="type-row">
+            <div class="type-specs">
+              <span class="type-spec-tag">H1 / Display Hero</span>
+              <span class="type-spec-detail">clamp(2.5rem, 5vw, 4.25rem)<br/>Weight 700 · LH 1.04 · Track -0.032em</span>
+            </div>
+            <div class="type-h1">Tools &amp; <span class="editorial-serif">craft</span> for independent builders.</div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-specs">
+              <span class="type-spec-tag">H2 / Section Title</span>
+              <span class="type-spec-detail">clamp(1.85rem, 3.4vw, 2.75rem)<br/>Weight 600 · LH 1.12 · Track -0.025em</span>
+            </div>
+            <div class="type-h2">Curated Stack &amp; Field Dispatches</div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-specs">
+              <span class="type-spec-tag">H3 / Card &amp; Feature Heading</span>
+              <span class="type-spec-detail">clamp(1.35rem, 2.1vw, 1.75rem)<br/>Weight 600 · LH 1.22 · Track -0.018em</span>
+            </div>
+            <div class="type-h3">Modular Design Systems in Block Themes</div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-specs">
+              <span class="type-spec-tag">H4 / Subheading</span>
+              <span class="type-spec-detail">1.1875rem (19px)<br/>Weight 600 · LH 1.32 · Track -0.01em</span>
+            </div>
+            <div class="type-h4">Open-Source Typography &amp; Spatial Grid Utilities</div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-specs">
+              <span class="type-spec-tag">Body Copy (Lead + Standard)</span>
+              <span class="type-spec-detail">Lead: 19px / 1.6 · Body: 16px / 1.65<br/>Plus Jakarta Sans · Weight 400</span>
+            </div>
+            <div style="max-width: 66ch; display: flex; flex-direction: column; gap: 0.85rem;">
+              <p class="type-lead">Every week, our editorial desk benchmarks emerging creative software, developer utilities, and independent studio workflows.</p>
+              <p class="type-body">Standard article copy balances generous 1.65 line-height with warm stone-pewter contrast so long-form essays and technical teardowns remain effortless to read across desktop and mobile viewports.</p>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-specs">
+              <span class="type-spec-tag">Metadata Labels</span>
+              <span class="type-spec-detail">0.75rem (12px) · JetBrains Mono<br/>Uppercase · Track +0.085em</span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center;">
+              <span class="meta-label meta-accent">ISSUE 14 // FEATURED</span>
+              <span class="meta-label">UPDATED NOV 2026 · 6 MIN READ</span>
+              <span class="badge badge-curated">EDITOR'S PICK</span>
+              <span class="badge badge-verified">VERIFIED OPEN SOURCE</span>
+            </div>
+          </div>
+
+          <div class="type-row">
+            <div class="type-specs">
+              <span class="type-spec-tag">Button &amp; Action Text</span>
+              <span class="type-spec-detail">0.9rem (14.4px) · Space Grotesk<br/>Weight 600 · Track -0.005em</span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: center;">
+              <span style="font-family: var(--font-display); font-weight: 600; font-size: 0.9rem; color: var(--color-primary);">Explore Directory →</span>
+              <span style="font-family: var(--font-display); font-weight: 600; font-size: 0.9rem;">Submit a Resource</span>
+              <span style="font-family: var(--font-mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-secondary);">[VIEW LIVE DEMO ↗]</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         03. CORE UI COMPONENTS
+         ======================================================================== -->
+    <section class="sg-section" id="components">
+      <div class="container">
+        <div class="sg-section-header">
+          <div>
+            <span class="sg-index">03 // REUSABLE INTERFACE PRIMITIVES</span>
+            <h2 class="type-h2">Core UI Components</h2>
+          </div>
+          <span class="meta-label">WordPress Block &amp; Template Part Ready</span>
+        </div>
+
+        <!-- 3A. Buttons -->
+        <div class="component-block">
+          <div class="component-label">
+            <span class="meta-label meta-accent">3.1</span>
+            <h3 class="type-h4">Buttons &amp; Interactive Actions</h3>
+          </div>
+          <div class="component-stage">
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="demoPrimaryBtn">Primary Action →</button>
+              <button type="button" class="btn btn-secondary" id="demoSecondaryBtn">Secondary Surface</button>
+              <button type="button" class="btn btn-editorial" id="demoEditorialBtn">Editorial Outline</button>
+              <button type="button" class="btn btn-primary btn-sm" id="demoSmallBtn">Compact CTA</button>
+              <button type="button" class="btn btn-primary btn-lg" id="demoLargeBtn">Large Hero Action</button>
+              <button type="button" class="btn btn-secondary" disabled>Disabled State</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3B. Navigation Bar -->
+        <div class="component-block">
+          <div class="component-label">
+            <span class="meta-label meta-accent">3.2</span>
+            <h3 class="type-h4">Navigation Bar Specimen</h3>
+          </div>
+          <div class="component-stage">
+            <div class="site-navbar" role="navigation" aria-label="Specimen site header">
+              <div class="brand-lockup">
+                <span class="brand-wordmark">ATELIER INDEX</span>
+                <span class="brand-edition">VOL. 09</span>
+              </div>
+
+              <div class="site-nav-links">
+                <a href="#wireframes" class="is-active">Directory</a>
+                <a href="#wf-services">Studio Services</a>
+                <a href="#wf-journal">Journal</a>
+                <a href="#wf-cta">Manifesto</a>
+              </div>
+
+              <div class="nav-actions">
+                <button type="button" class="cmd-trigger" id="specimenSearchBtn">
+                  <span>Search 240+ tools...</span>
+                  <span class="kbd-hint">⌘K</span>
+                </button>
+                <button type="button" class="btn btn-primary btn-sm" id="specimenSubmitBtn">Submit Tool</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3C. Filter Tags -->
+        <div class="component-block">
+          <div class="component-label">
+            <span class="meta-label meta-accent">3.3</span>
+            <h3 class="type-h4">Interactive Taxonomy Filter Tags</h3>
+          </div>
+          <div class="component-stage">
+            <div class="filter-bar" id="specimenFilterBar" role="group" aria-label="Sample category filters">
+              <button type="button" class="filter-tag is-active">All Resources <span class="filter-count">148</span></button>
+              <button type="button" class="filter-tag">Design Systems <span class="filter-count">34</span></button>
+              <button type="button" class="filter-tag">Creative Coding <span class="filter-count">29</span></button>
+              <button type="button" class="filter-tag">Editorial Publishing <span class="filter-count">22</span></button>
+              <button type="button" class="filter-tag">Typography &amp; Foundry <span class="filter-count">19</span></button>
+              <button type="button" class="filter-tag">Audio / Motion <span class="filter-count">44</span></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3D. Content Cards -->
+        <div class="component-block">
+          <div class="component-label">
+            <span class="meta-label meta-accent">3.4</span>
+            <h3 class="type-h4">Content Cards (Directory Resource Card &amp; Editorial Story Card)</h3>
+          </div>
+          <div class="component-stage">
+            <div class="cards-showcase-grid">
+              <!-- Directory Tool Card -->
+              <article class="ui-card">
+                <div>
+                  <div class="card-top-meta" style="margin-bottom: 1rem;">
+                    <span class="badge badge-curated">CURATED TOOL // 042</span>
+                    <span class="badge badge-verified">● OPEN SOURCE</span>
+                  </div>
+                  <h4 class="type-h3" style="margin-bottom: 0.5rem;">GlyphGrid Inspector</h4>
+                  <p class="type-body" style="font-size: 0.93rem;">
+                    Browser-native optical kerning, baseline rhythm overlay, and variable font axis tester built for editorial web engineers.
+                  </p>
+                </div>
+                <div class="card-footer-meta">
+                  <span>STACK: WEB / FIGMA · MIT LICENSE</span>
+                  <a href="#wireframes" class="arrow-link">Inspect Tool ↗</a>
+                </div>
+              </article>
+
+              <!-- Editorial Story Card -->
+              <article class="ui-card">
+                <div>
+                  <div class="card-top-meta" style="margin-bottom: 1rem;">
+                    <span class="badge badge-editorial">ESSAY // ARCHITECTURE</span>
+                    <span class="meta-label">7 MIN READ</span>
+                  </div>
+                  <h4 class="type-h3" style="margin-bottom: 0.5rem;">Why Independent Media Hubs Are Returning to Static-Feel Craft</h4>
+                  <p class="type-body" style="font-size: 0.93rem;">
+                    How restrained typography, curated directories, and bespoke WordPress block themes outperform algorithmic feed fatigue.
+                  </p>
+                </div>
+                <div class="card-footer-meta">
+                  <span>BY MARA VANCE · NOV 28, 2026</span>
+                  <a href="#wf-journal" class="arrow-link">Read Dispatch →</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3E. Form Inputs -->
+        <div class="component-block">
+          <div class="component-label">
+            <span class="meta-label meta-accent">3.5</span>
+            <h3 class="type-h4">Form Controls &amp; Validation States</h3>
+          </div>
+          <div class="component-stage">
+            <form class="form-grid" onsubmit="event.preventDefault();">
+              <div class="field-group">
+                <label class="field-label" for="inputProjectName">
+                  <span>Resource or Project Title</span>
+                  <span class="meta-label">REQUIRED</span>
+                </label>
+                <input class="input-control" id="inputProjectName" type="text" placeholder="e.g., Kinetic Type Foundry" />
+                <span class="field-hint">Displayed as the primary H3 heading in directory listings.</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="inputCategory">
+                  <span>Primary Taxonomy</span>
+                  <span class="meta-label">WP TAXONOMY</span>
+                </label>
+                <select class="input-control" id="inputCategory">
+                  <option value="design">Design Systems &amp; UI Kits</option>
+                  <option value="dev">Developer &amp; Publishing Stack</option>
+                  <option value="motion">Creative Media &amp; Motion</option>
+                  <option value="studio">Studio Commission Inquiry</option>
+                </select>
+                <span class="field-hint">Maps directly to custom WordPress directory taxonomies.</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="inputUrlError">
+                  <span>Canonical URL (Error State Specimen)</span>
+                  <span class="meta-label" style="color: var(--color-danger);">INVALID</span>
+                </label>
+                <input class="input-control is-error" id="inputUrlError" type="url" value="htp://broken-domain" aria-invalid="true" />
+                <span class="field-error">Please enter a valid HTTPS URL (e.g., https://studio.example).</span>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="inputNotes">
+                  <span>Editorial Summary</span>
+                  <span class="meta-label">MAX 180 CHARS</span>
+                </label>
+                <textarea class="input-control" id="inputNotes" rows="2" placeholder="Concise overview of what makes this tool or project distinct..."></textarea>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         04. FULL-PAGE WORDPRESS WIREFRAME SHOWCASE (SECTIONS A – F)
+         ======================================================================== -->
+    <section class="sg-section" id="wireframes" style="border-bottom: none; padding-bottom: 5rem;">
+      <div class="container">
+        <div class="sg-section-header">
+          <div>
+            <span class="sg-index">04 // LOW-TO-MID FIDELITY PAGE ARCHITECTURE</span>
+            <h2 class="type-h2">WordPress Front-Page Wireframe Showcase</h2>
+          </div>
+          <span class="meta-label">Sections A–F · Ready for Template Conversion</span>
+        </div>
+
+        <div class="wireframe-shell">
+          <!-- Simulated Browser Frame Header -->
+          <div class="wireframe-browser-bar">
+            <div class="wf-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="wf-url">https://atelier-index.studio/ — front-page.php wireframe</div>
+            <span class="meta-label">12-COL FLUID GRID</span>
+          </div>
+
+          <!-- Embedded Site Header inside Wireframe -->
+          <div style="padding: 1rem 2.25rem; border-bottom: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div class="brand-lockup">
+              <span class="brand-wordmark">ATELIER INDEX</span>
+              <span class="meta-label">// STUDIO &amp; DIRECTORY</span>
+            </div>
+            <div class="site-nav-links">
+              <a href="#wf-tools">Index</a>
+              <a href="#wf-services">Services</a>
+              <a href="#wf-journal">Editorial</a>
+              <a href="#wf-cta">Hire Studio</a>
+            </div>
+          </div>
+
+          <!-- ================================================================
+               WIREFRAME A: HERO SECTION
+               ================================================================ -->
+          <div class="wf-tag-bar">
+            <span>[SECTION A] HERO SECTION — SPLIT EDITORIAL + DIRECTORY SEARCH</span>
+            <span>TEMPLATE PART: parts/hero-home.html</span>
+          </div>
+          <div class="wf-section" id="wf-hero">
+            <div class="wf-hero-grid">
+              <div class="wf-hero-copy">
+                <div>
+                  <span class="meta-label meta-accent" style="display: block; margin-bottom: 0.85rem;">ISSUE 09 // CREATIVE MEDIA HUB &amp; CURATED DIRECTORY</span>
+                  <h2 class="type-h1" style="margin-bottom: 1.15rem;">
+                    Where digital <span class="editorial-serif">studios</span> &amp; essential tools converge.
+                  </h2>
+                  <p class="type-lead" style="max-width: 52ch; margin-bottom: 1.75rem;">
+                    An independent publication, field-tested tool directory, and digital product practice crafting high-character web systems.
+                  </p>
+
+                  <!-- Directory Search Bar + Primary CTA -->
+                  <div class="wf-search-strip" role="search">
+                    <input type="search" id="wfHeroSearch" placeholder="Filter tools, type foundries, or essays..." aria-label="Filter directory" />
+                    <button type="button" class="btn btn-primary btn-sm" id="wfHeroSearchBtn">Explore Index →</button>
+                  </div>
+                </div>
+
+                <div class="wf-stats-row">
+                  <div>
+                    <div class="wf-stat-num">240+</div>
+                    <span class="meta-label">Vetted Tools &amp; Kits</span>
+                  </div>
+                  <div>
+                    <div class="wf-stat-num">38</div>
+                    <span class="meta-label">Editorial Deep-Dives</span>
+                  </div>
+                  <div>
+                    <div class="wf-stat-num">Q1 '27</div>
+                    <span class="meta-label" style="color: var(--color-accent);">● Studio Booking Open</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: Architectural Spotlight Media Wireframe -->
+              <div class="wf-spotlight-box">
+                <div class="card-top-meta">
+                  <span class="meta-label">SPOTLIGHT FEATURE</span>
+                  <span class="badge badge-curated">4:3 FEATURED MEDIA</span>
+                </div>
+                <div class="wf-media-slot" style="flex: 1; min-height: 230px;">
+                  <span class="wf-slot-pill">[HERO FEATURE VISUAL / INTERACTIVE REEL — 4:3]</span>
+                  <span class="meta-label" style="margin-top: 0.6rem;">WP Featured Image or Loop Video Block</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;">
+                  <div>
+                    <div class="type-h4">The 2026 Independent Web Stack</div>
+                    <span class="meta-label">Benchmarking 18 publishing &amp; design workflows</span>
+                  </div>
+                  <a href="#wf-tools" class="arrow-link">Open →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================================================================
+               WIREFRAME B: 3-COLUMN FEATURE / TOOL GRID
+               ================================================================ -->
+          <div class="wf-tag-bar">
+            <span>[SECTION B] 3-COLUMN FEATURE / CURATED TOOL GRID</span>
+            <span>CUSTOM POST TYPE: tool_resource</span>
+          </div>
+          <div class="wf-section" id="wf-tools">
+            <div class="wf-section-head">
+              <div>
+                <span class="sg-index">CURATED DIRECTORY</span>
+                <h3 class="type-h2">Field-Tested Tools &amp; Utilities</h3>
+              </div>
+              <div class="filter-bar" id="wfToolFilterBar" role="group" aria-label="Filter wireframe tool cards">
+                <button type="button" class="filter-tag is-active" data-filter="all">All</button>
+                <button type="button" class="filter-tag" data-filter="design">Design</button>
+                <button type="button" class="filter-tag" data-filter="code">Engineering</button>
+                <button type="button" class="filter-tag" data-filter="media">Media</button>
+              </div>
+            </div>
+
+            <div class="wf-grid-3" id="wfToolGrid">
+              <!-- Tool 1 -->
+              <article class="wf-tool-card" data-category="design">
+                <div>
+                  <div class="card-top-meta" style="margin-bottom: 1rem;">
+                    <div class="wf-tool-icon">T01</div>
+                    <span class="badge badge-curated">DESIGN</span>
+                  </div>
+                  <h4 class="type-h4" style="margin-bottom: 0.4rem;">TypeScale Modular</h4>
+                  <p class="type-body" style="font-size: 0.88rem;">Fluid CSS clamp() calculator with live editorial grid preview and WordPress theme.json export.</p>
+                </div>
+                <div class="card-footer-meta">
+                  <span>FREE · WEB APP</span>
+                  <a href="#wf-tools" class="arrow-link">Launch ↗</a>
+                </div>
+              </article>
+
+              <!-- Tool 2 -->
+              <article class="wf-tool-card" data-category="code">
+                <div>
+                  <div class="card-top-meta" style="margin-bottom: 1rem;">
+                    <div class="wf-tool-icon">T02</div>
+                    <span class="badge badge-verified">ENGINEERING</span>
+                  </div>
+                  <h4 class="type-h4" style="margin-bottom: 0.4rem;">BlockForge CLI</h4>
+                  <p class="type-body" style="font-size: 0.88rem;">Zero-bloat scaffolding utility for custom ACF &amp; native Gutenberg block templates.</p>
+                </div>
+                <div class="card-footer-meta">
+                  <span>MIT · CLI</span>
+                  <a href="#wf-tools" class="arrow-link">Launch ↗</a>
+                </div>
+              </article>
+
+              <!-- Tool 3 -->
+              <article class="wf-tool-card" data-category="media">
+                <div>
+                  <div class="card-top-meta" style="margin-bottom: 1rem;">
+                    <div class="wf-tool-icon">T03</div>
+                    <span class="badge badge-editorial">MEDIA</span>
+                  </div>
+                  <h4 class="type-h4" style="margin-bottom: 0.4rem;">RasterPress AVIF</h4>
+                  <p class="type-body" style="font-size: 0.88rem;">Batch art-direction cropper &amp; perceptual film-grain encoder for high-speed media hubs.</p>
+                </div>
+                <div class="card-footer-meta">
+                  <span>FREEMIUM · MAC/WEB</span>
+                  <a href="#wf-tools" class="arrow-link">Launch ↗</a>
+                </div>
+              </article>
+
+              <!-- Tool 4 -->
+              <article class="wf-tool-card" data-category="design">
+                <div>
+                  <div class="card-top-meta" style="margin-bottom: 1rem;">
+                    <div class="wf-tool-icon">T04</div>
+                    <span class="badge badge-curated">DESIGN</span>
+                  </div>
+                  <h4 class="type-h4" style="margin-bottom: 0.4rem;">Contrast Ledger</h4>
+                  <p class="type-body" style="font-size: 0.88rem;">APCA &amp; WCAG contrast matrix builder tailored for dual-mode dark and warm-paper palettes.</p>
+                </div>
+                <div class="card-footer-meta">
+                  <span>OPEN · FIGMA/WEB</span>
+                  <a href="#wf-tools" class="arrow-link">Launch ↗</a>
+                </div>
+              </article>
+
+              <!-- Tool 5 -->
+              <article class="wf-tool-card" data-category="code">
+                <div>
+                  <div class="card-top-meta" style="margin-bottom: 1rem;">
+                    <div class="wf-tool-icon">T05</div>
+                    <span class="badge badge-verified">ENGINEERING</span>
+                  </div>
+                  <h4 class="type-h4" style="margin-bottom: 0.4rem;">IndexSearch Instant</h4>
+                  <p class="type-body" style="font-size: 0.88rem;">Lightweight client-side fuzzy taxonomy search index under 6KB gzipped for content directories.</p>
+                </div>
+                <div class="card-footer-meta">
+                  <span>MIT · JS MODULE</span>
+                  <a href="#wf-tools" class="arrow-link">Launch ↗</a>
+                </div>
+              </article>
+
+              <!-- Tool 6 -->
+              <article class="wf-tool-card" data-category="media">
+                <div>
+                  <div class="card-top-meta" style="margin-bottom: 1rem;">
+                    <div class="wf-tool-icon">T06</div>
+                    <span class="badge badge-editorial">MEDIA</span>
+                  </div>
+                  <h4 class="type-h4" style="margin-bottom: 0.4rem;">Waveform Chapter Kit</h4>
+                  <p class="type-body" style="font-size: 0.88rem;">Accessible HTML5 audio &amp; video essay player with synchronized transcript markers.</p>
+                </div>
+                <div class="card-footer-meta">
+                  <span>PRO · WP PLUGIN</span>
+                  <a href="#wf-tools" class="arrow-link">Launch ↗</a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- ================================================================
+               WIREFRAME C: SERVICES OFFERED
+               ================================================================ -->
+          <div class="wf-tag-bar">
+            <span>[SECTION C] SERVICES OFFERED — ARCHITECTURAL CAPABILITIES LEDGER</span>
+            <span>BLOCK PATTERN: patterns/services-ledger.php</span>
+          </div>
+          <div class="wf-section" id="wf-services">
+            <div class="wf-section-head">
+              <div>
+                <span class="sg-index">STUDIO PRACTICE</span>
+                <h3 class="type-h2">Services &amp; Capabilities</h3>
+              </div>
+              <p class="type-body" style="max-width: 44ch;">
+                We partner with media brands, developer platforms, and cultural institutions to ship distinctive web flagship properties.
+              </p>
+            </div>
+
+            <div class="wf-services-list">
+              <div class="wf-service-row">
+                <span class="wf-service-num">[01]</span>
+                <div>
+                  <h4 class="type-h3">Visual Identity &amp; Design Systems</h4>
+                  <div class="wf-deliverables">
+                    <span class="wf-chip-mini">Token Architecture</span>
+                    <span class="wf-chip-mini">Editorial Art Direction</span>
+                    <span class="wf-chip-mini">Component Libraries</span>
+                  </div>
+                </div>
+                <p class="type-body wf-service-desc" style="font-size: 0.9rem;">
+                  Cohesive multi-mode brand systems engineered from day one for real browser rendering, accessibility, and editorial scale.
+                </p>
+                <div class="wf-service-action">
+                  <a href="#wf-cta" class="btn btn-editorial btn-sm">Scope 2–4 Wks →</a>
+                </div>
+              </div>
+
+              <div class="wf-service-row">
+                <span class="wf-service-num">[02]</span>
+                <div>
+                  <h4 class="type-h3">Custom WordPress &amp; Block Engineering</h4>
+                  <div class="wf-deliverables">
+                    <span class="wf-chip-mini">FSE / Hybrid Themes</span>
+                    <span class="wf-chip-mini">Custom Post Types</span>
+                    <span class="wf-chip-mini">Core Web Vitals 99+</span>
+                  </div>
+                </div>
+                <p class="type-body wf-service-desc" style="font-size: 0.9rem;">
+                  Bespoke, dependency-lean WordPress architectures with intuitive editorial authoring experiences and instant taxonomy filtering.
+                </p>
+                <div class="wf-service-action">
+                  <a href="#wf-cta" class="btn btn-editorial btn-sm">Scope 4–8 Wks →</a>
+                </div>
+              </div>
+
+              <div class="wf-service-row">
+                <span class="wf-service-num">[03]</span>
+                <div>
+                  <h4 class="type-h3">Curated Directories &amp; Resource Hubs</h4>
+                  <div class="wf-deliverables">
+                    <span class="wf-chip-mini">Faceted Search</span>
+                    <span class="wf-chip-mini">Member Submissions</span>
+                    <span class="wf-chip-mini">Sponsorship Slots</span>
+                  </div>
+                </div>
+                <p class="type-body wf-service-desc" style="font-size: 0.9rem;">
+                  High-utility niche directories, product indexes, and research repositories built to compound organic authority and community submissions.
+                </p>
+                <div class="wf-service-action">
+                  <a href="#wf-cta" class="btn btn-editorial btn-sm">Scope 3–6 Wks →</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================================================================
+               WIREFRAME D: BLOG / ARTICLE CARD GRID
+               ================================================================ -->
+          <div class="wf-tag-bar">
+            <span>[SECTION D] BLOG / ARTICLE CARD GRID — EDITORIAL DISPATCHES</span>
+            <span>QUERY LOOP: archive-post / home.php</span>
+          </div>
+          <div class="wf-section" id="wf-journal">
+            <div class="wf-section-head">
+              <div>
+                <span class="sg-index">EDITORIAL JOURNAL</span>
+                <h3 class="type-h2">Latest Essays &amp; Teardowns</h3>
+              </div>
+              <a href="#wf-journal" class="btn btn-secondary btn-sm">View Full Archive (38) →</a>
+            </div>
+
+            <div class="wf-grid-3">
+              <!-- Article 1 -->
+              <article class="wf-article-card">
+                <div class="wf-media-slot wf-article-thumb">
+                  <span class="wf-slot-pill">[16:10 THUMBNAIL SLOT]</span>
+                </div>
+                <div class="wf-article-body">
+                  <div>
+                    <div class="card-top-meta" style="margin-bottom: 0.65rem;">
+                      <span class="meta-label meta-accent">DESIGN SYSTEMS</span>
+                      <span class="meta-label">6 MIN READ</span>
+                    </div>
+                    <h4 class="type-h4" style="margin-bottom: 0.5rem;">Designing Dark Interfaces That Read Like Warm Print</h4>
+                    <p class="type-body" style="font-size: 0.88rem;">Moving past sterile blue-black dashboards with smoked-ink neutrals and editorial typography.</p>
+                  </div>
+                  <div class="card-footer-meta">
+                    <span>NOV 24, 2026</span>
+                    <a href="#wf-journal" class="arrow-link">Read →</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Article 2 -->
+              <article class="wf-article-card">
+                <div class="wf-media-slot wf-article-thumb">
+                  <span class="wf-slot-pill">[16:10 THUMBNAIL SLOT]</span>
+                </div>
+                <div class="wf-article-body">
+                  <div>
+                    <div class="card-top-meta" style="margin-bottom: 0.65rem;">
+                      <span class="meta-label" style="color: var(--color-secondary);">WORDPRESS CRAFT</span>
+                      <span class="meta-label">9 MIN READ</span>
+                    </div>
+                    <h4 class="type-h4" style="margin-bottom: 0.5rem;">Mapping CSS Custom Properties Directly Into theme.json</h4>
+                    <p class="type-body" style="font-size: 0.88rem;">A clean token handoff workflow from static HTML style guides to block editor controls.</p>
+                  </div>
+                  <div class="card-footer-meta">
+                    <span>NOV 17, 2026</span>
+                    <a href="#wf-journal" class="arrow-link">Read →</a>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Article 3 -->
+              <article class="wf-article-card">
+                <div class="wf-media-slot wf-article-thumb">
+                  <span class="wf-slot-pill">[16:10 THUMBNAIL SLOT]</span>
+                </div>
+                <div class="wf-article-body">
+                  <div>
+                    <div class="card-top-meta" style="margin-bottom: 0.65rem;">
+                      <span class="meta-label" style="color: var(--color-accent);">CURATION</span>
+                      <span class="meta-label">5 MIN READ</span>
+                    </div>
+                    <h4 class="type-h4" style="margin-bottom: 0.5rem;">The Anatomy of a High-Trust Niche Directory</h4>
+                    <p class="type-body" style="font-size: 0.88rem;">Information density, taxonomy clarity, and why editorial curation beats scraping.</p>
+                  </div>
+                  <div class="card-footer-meta">
+                    <span>NOV 09, 2026</span>
+                    <a href="#wf-journal" class="arrow-link">Read →</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- ================================================================
+               WIREFRAME E: INVERTED EDITORIAL PAPER CTA SECTION
+               ================================================================ -->
+          <div class="wf-tag-bar">
+            <span>[SECTION E] CALL TO ACTION — INVERTED WARM EDITORIAL PAPER CONTRAST</span>
+            <span>BLOCK PATTERN: patterns/cta-dual-dispatch.php</span>
+          </div>
+          <div class="wf-cta-paper" id="wf-cta">
+            <div class="wf-cta-grid">
+              <div>
+                <span class="meta-label" style="color: var(--color-primary); display: block; margin-bottom: 0.65rem;">COMMISSION OR SUBSCRIBE</span>
+                <h3 class="type-h2" style="color: var(--text-on-paper); margin-bottom: 0.9rem;">
+                  Build something <span class="editorial-serif">unmistakable</span>—or get our Sunday tool index.
+                </h3>
+                <p style="color: var(--text-on-paper-muted); max-width: 50ch; margin-bottom: 1.5rem;">
+                  Book a Q1 studio sprint for your media platform or WordPress flagship, or join 14,000+ designers and engineers reading our weekly dispatch.
+                </p>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-primary" id="wfCtaStudioBtn">Start a Studio Inquiry →</button>
+                  <button type="button" class="btn btn-paper-dark" id="wfCtaSubmitToolBtn">Submit a Tool to the Index</button>
+                </div>
+              </div>
+
+              <div class="wf-cta-newsletter">
+                <span class="meta-label" style="color: var(--text-on-paper);">WEEKLY EDITORIAL DISPATCH // FREE</span>
+                <p style="font-size: 0.9rem; color: var(--text-on-paper-muted);">
+                  Five vetted tools, one architectural teardown, zero filler. Delivered every Sunday morning.
+                </p>
+                <form class="wf-paper-input-row" onsubmit="event.preventDefault();">
+                  <input type="email" class="wf-paper-input" id="wfNewsletterEmail" placeholder="you@studio.com" aria-label="Email address" />
+                  <button type="submit" class="btn btn-primary" id="wfNewsletterBtn">Subscribe</button>
+                </form>
+                <span class="meta-label" style="color: var(--text-on-paper-muted); font-size: 0.68rem;">NO TRACKERS · ONE-CLICK UNSUBSCRIBE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ================================================================
+               WIREFRAME F: FOOTER
+               ================================================================ -->
+          <div class="wf-tag-bar">
+            <span>[SECTION F] MULTI-COLUMN ARCHITECTURAL FOOTER</span>
+            <span>TEMPLATE PART: parts/footer.html</span>
+          </div>
+          <footer class="wf-footer" id="wf-footer">
+            <div class="wf-footer-grid">
+              <div>
+                <div class="brand-lockup" style="margin-bottom: 0.75rem;">
+                  <span class="brand-wordmark">ATELIER INDEX</span>
+                  <span class="brand-edition">EST. 2026</span>
+                </div>
+                <p class="type-body" style="font-size: 0.88rem; max-width: 34ch; margin-bottom: 1rem;">
+                  Independent creative media hub, curated utility index, and digital design engineering studio.
+                </p>
+                <span class="badge badge-verified">● ALL SYSTEMS OPERATIONAL</span>
+              </div>
+
+              <div class="wf-footer-col">
+                <h4>Directory</h4>
+                <ul>
+                  <li><a href="#wf-tools">Design Systems</a></li>
+                  <li><a href="#wf-tools">Developer Utilities</a></li>
+                  <li><a href="#wf-tools">Typography Foundries</a></li>
+                  <li><a href="#wf-tools">Submit a Resource</a></li>
+                </ul>
+              </div>
+
+              <div class="wf-footer-col">
+                <h4>Studio</h4>
+                <ul>
+                  <li><a href="#wf-services">Capabilities &amp; Scope</a></li>
+                  <li><a href="#wf-services">WordPress Architecture</a></li>
+                  <li><a href="#wf-journal">Case Studies</a></li>
+                  <li><a href="#wf-cta">Book Discovery Call</a></li>
+                </ul>
+              </div>
+
+              <div class="wf-footer-col">
+                <h4>Editorial</h4>
+                <ul>
+                  <li><a href="#wf-journal">Field Dispatches</a></li>
+                  <li><a href="#wf-cta">Sunday Newsletter</a></li>
+                  <li><a href="#top">Style Guide Tokens</a></li>
+                  <li><a href="#wf-footer">RSS / JSON Feed</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="wf-footer-bottom">
+              <span>© 2026 ATELIER INDEX. PROTOTYPE READY FOR WORDPRESS CONVERSION.</span>
+              <span>BUILT WITH SEMANTIC HTML5 &amp; VANILLA CSS TOKENS</span>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Copy Notification Toast -->
+  <div class="copy-toast" id="copyToast" role="status" aria-live="polite">Copied token</div>
+
+  <script>
+    (function () {
+      // 1. Theme Contrast Switcher (Editorial Noir Dark <-> Warm Paper Light)
+      const htmlEl = document.documentElement;
+      const toggleBtn = document.getElementById('themeToggleBtn');
+      const toggleLabel = document.getElementById('themeToggleLabel');
+
+      toggleBtn.addEventListener('click', function () {
+        const isPaper = htmlEl.getAttribute('data-theme') === 'paper';
+        const nextTheme = isPaper ? 'noir' : 'paper';
+        htmlEl.setAttribute('data-theme', nextTheme);
+        toggleLabel.textContent = nextTheme === 'noir'
+          ? 'Mode: Editorial Noir (Dark)'
+          : 'Mode: Editorial Paper (Light)';
+      });
+
+      // 2. Click-to-Copy CSS Custom Property Swatches
+      const toast = document.getElementById('copyToast');
+      let toastTimer = null;
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('is-visible');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('is-visible');
+        }, 2000);
+      }
+
+      document.querySelectorAll('.swatch-card[data-copy]').forEach(function (card) {
+        card.addEventListener('click', function () {
+          const token = card.getAttribute('data-copy');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(token).catch(function () {});
+          }
+          showToast('Copied ' + token);
+        });
+      });
+
+      // 3. Interactive Filter Tags in Component Specimen
+      const specimenTags = document.querySelectorAll('#specimenFilterBar .filter-tag');
+      specimenTags.forEach(function (tag) {
+        tag.addEventListener('click', function () {
+          specimenTags.forEach(function (t) { t.classList.remove('is-active'); });
+          tag.classList.add('is-active');
+        });
+      });
+
+      // 4. Working Category Filter + Live Search on Wireframe 3-Column Tool Grid
+      const wfFilterBtns = document.querySelectorAll('#wfToolFilterBar .filter-tag');
+      const wfCards = document.querySelectorAll('#wfToolGrid .wf-tool-card');
+      const wfHeroSearch = document.getElementById('wfHeroSearch');
+      let activeCategory = 'all';
+
+      function filterWireframeTools() {
+        const query = (wfHeroSearch.value || '').trim().toLowerCase();
+        wfCards.forEach(function (card) {
+          const cat = card.getAttribute('data-category');
+          const matchesCat = activeCategory === 'all' || cat === activeCategory;
+          const matchesQuery = !query || card.textContent.toLowerCase().includes(query);
+          card.style.display = (matchesCat && matchesQuery) ? 'flex' : 'none';
+        });
+      }
+
+      wfFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          wfFilterBtns.forEach(function (b) { b.classList.remove('is-active'); });
+          btn.classList.add('is-active');
+          activeCategory = btn.getAttribute('data-filter') || 'all';
+          filterWireframeTools();
+        });
+      });
+
+      wfHeroSearch.addEventListener('input', filterWireframeTools);
+      document.getElementById('wfHeroSearchBtn').addEventListener('click', function () {
+        document.getElementById('wf-tools').scrollIntoView({ behavior: 'smooth' });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,677 @@
+/*
+Theme Name: MILEYM3DIA Studio & Creator Hub
+Theme URI: https://mileym3dia.com
+Author: MILEYM3DIA
+Author URI: https://mileym3dia.com
+Description: Custom multi-page dark cinema & street-studio WordPress theme featuring per-page signature color accents (M3 Red, Electric Purple, Neon Green, Acid Volt, Royal Blue), integrated graphic banners, 35mm film sprocket HUD dividers, Editorial White breakouts, and a dynamic HTML/CSS M3 Banner Engine for new pages.
+Version: 1.0.0
+Requires at least: 6.2
+Tested up to: 6.7
+Requires PHP: 7.4
+License: GPL v2 or later
+Text Domain: mileym3dia
+*/
+
+:root {
+  /* Base Obsidian Surfaces */
+  --m3-obsidian: #050507;
+  --m3-surface: #0B0B10;
+  --m3-elevated: #12121C;
+  --m3-white: #FFFFFF;
+
+  /* Brand Multi-Page Signature Palette */
+  --m3-red: #EE242B;
+  --m3-purple: #9D2BFF;
+  --m3-green: #00FF66;
+  --m3-volt: #CCEA08;
+  --m3-blue: #027DEE;
+  --m3-orange: #FF7A00;
+  --m3-amber: #E6A700;
+
+  /* Active Page Accent (Overridden dynamically per page in header.php) */
+  --page-accent: #EE242B;
+  --page-accent-ink: #FFFFFF;
+
+  /* Ink & Borders */
+  --text-white: #FFFFFF;
+  --text-secondary: #A4A4B5;
+  --text-muted: #6C6C80;
+  --text-black: #08080B;
+  --border-dark: #1E1E2C;
+  --border-strong: #323246;
+
+  /* Typography */
+  --font-display: 'Syne', 'Arial Black', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --container-max: 1220px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --transition: 170ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--m3-obsidian);
+  color: var(--text-white);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.m3-container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ==========================================================================
+   TYPOGRAPHY
+   ========================================================================== */
+.type-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.35rem, 5vw, 4.15rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.96;
+  letter-spacing: -0.03em;
+}
+
+.type-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.4vw, 2.65rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.03;
+  letter-spacing: -0.025em;
+}
+
+.type-h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.9vw, 1.45rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.12;
+}
+
+.type-h4 {
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.32;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--page-accent);
+  margin-bottom: 0.65rem;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 20px;
+  height: 3px;
+  background: var(--page-accent);
+  display: inline-block;
+}
+
+.mono-tag {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   HEADER & NAVIGATION
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(5, 5, 7, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 72px;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-logo-img {
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+}
+
+.brand-wordmark {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.brand-wordmark .accent-m3 {
+  color: var(--page-accent);
+}
+
+.primary-nav ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.primary-nav a {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--text-secondary);
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid transparent;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.primary-nav a:hover,
+.primary-nav .current-menu-item > a,
+.primary-nav a.is-active {
+  color: var(--text-white);
+  border-bottom-color: var(--page-accent);
+}
+
+.mobile-menu-toggle {
+  display: none;
+  background: var(--m3-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   BUTTONS & BADGES
+   ========================================================================== */
+.btn-m3 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  padding: 0.8rem 1.4rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.btn-accent {
+  background: var(--page-accent);
+  color: var(--page-accent-ink);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--page-accent) 28%, transparent);
+}
+
+.btn-accent:hover {
+  filter: brightness(1.1);
+}
+
+.btn-ghost {
+  background: var(--m3-surface);
+  color: var(--text-white);
+  border-color: var(--border-strong);
+}
+
+.btn-ghost:hover {
+  border-color: var(--page-accent);
+  color: var(--page-accent);
+}
+
+.btn-sm {
+  padding: 0.52rem 0.95rem;
+  font-size: 0.72rem;
+}
+
+.m3-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.24rem 0.55rem;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--page-accent) 16%, transparent);
+  color: var(--page-accent);
+  border: 1px solid color-mix(in srgb, var(--page-accent) 38%, transparent);
+}
+
+/* ==========================================================================
+   UPLOADED GRAPHIC BANNERS & DYNAMIC HTML/CSS M3 BANNER ENGINE
+   ========================================================================== */
+.m3-graphic-banner-wrap {
+  width: 100%;
+  background: var(--m3-obsidian);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.m3-graphic-banner {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* Live HTML/CSS Recreated M3 Banner Engine (for Creator Hub, Blog, About & New Pages) */
+.m3-banner-engine {
+  position: relative;
+  background:
+    radial-gradient(circle at 26% 45%, color-mix(in srgb, var(--page-accent) 28%, transparent), transparent 46%),
+    radial-gradient(circle at 74% 55%, color-mix(in srgb, var(--page-accent) 20%, transparent), transparent 44%),
+    linear-gradient(90deg, #040406 0%, #090910 50%, #040406 100%);
+  border-bottom: 1px solid var(--border-dark);
+  padding: 3rem 0;
+  overflow: hidden;
+}
+
+.m3-banner-engine-grid {
+  display: grid;
+  grid-template-columns: 54px 1fr 245px;
+  gap: 2rem;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.m3-engine-watermark {
+  position: absolute;
+  right: 260px;
+  bottom: -24px;
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 10vw, 8.5rem);
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1;
+  color: var(--page-accent);
+  opacity: 0.18;
+  transform: rotate(-7deg);
+  pointer-events: none;
+  user-select: none;
+}
+
+.m3-hud-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.09);
+  padding-right: 0.85rem;
+  text-align: center;
+}
+
+.m3-barcode-v {
+  width: 24px;
+  height: 30px;
+  background: repeating-linear-gradient(0deg, #fff, #fff 1px, transparent 1px, transparent 3px, #fff 3px, #fff 4px, transparent 4px, transparent 6px);
+  opacity: 0.8;
+}
+
+.m3-hud-right-box {
+  background: rgba(5, 5, 7, 0.84);
+  border: 1px solid color-mix(in srgb, var(--page-accent) 55%, transparent);
+  padding: 1.15rem;
+}
+
+/* ==========================================================================
+   35MM FILM SPROCKET SEAM & GEAR BAR
+   ========================================================================== */
+.sprocket-seam {
+  background: #020204;
+  border-top: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--border-dark);
+  padding: 0.6rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  overflow: hidden;
+}
+
+.sprocket-holes {
+  display: flex;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.sprocket-holes span {
+  width: 12px;
+  height: 8px;
+  background: #000000;
+  border: 1px solid #2E2E3E;
+  border-radius: 2px;
+}
+
+.gear-partner-strip {
+  background: #07070B;
+  border-bottom: 1px solid var(--border-dark);
+  padding: 1rem 0;
+}
+
+.gear-partner-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.gear-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.62);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   SECTIONS, CARDS, FILTER TABS & FORMS
+   ========================================================================== */
+.m3-section {
+  padding: 4.5rem 0;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.editorial-white-band {
+  background: var(--m3-white);
+  color: var(--text-black);
+  padding: 4.5rem 0;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.service-dark-tile {
+  background: linear-gradient(180deg, #161622 0%, #050507 100%);
+  color: var(--text-white);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-sm);
+  min-height: 210px;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.service-dark-tile:hover {
+  transform: translateY(-4px);
+  border-color: var(--page-accent);
+}
+
+.m3-card {
+  background: var(--m3-surface);
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.m3-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--page-accent);
+}
+
+.m3-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-dark);
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.filter-btn {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.5rem 0.95rem;
+  border-radius: var(--radius-sm);
+  background: var(--m3-surface);
+  border: 1px solid var(--border-dark);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.filter-btn:hover,
+.filter-btn.is-active {
+  background: var(--page-accent);
+  border-color: var(--page-accent);
+  color: var(--page-accent-ink);
+}
+
+/* Forms */
+.m3-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1.15rem;
+}
+
+.m3-field label {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.m3-input {
+  width: 100%;
+  background: var(--m3-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 1rem;
+  color: var(--text-white);
+  outline: none;
+  transition: border-color var(--transition);
+}
+
+.m3-input:focus {
+  border-color: var(--page-accent);
+}
+
+/* Entry Prose */
+.entry-content {
+  max-width: 72ch;
+  color: var(--text-secondary);
+}
+.entry-content h2, .entry-content h3 {
+  color: var(--text-white);
+  font-family: var(--font-display);
+  margin: 2rem 0 0.75rem;
+}
+.entry-content p {
+  margin-bottom: 1.25rem;
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.site-footer {
+  background: #030305;
+  border-top: 1px solid var(--border-dark);
+  padding: 4rem 0 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(4, 1fr);
+  gap: 2rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.footer-col h4 {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-white);
+  margin-bottom: 1rem;
+}
+
+.footer-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.footer-col a {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  transition: color var(--transition);
+}
+
+.footer-col a:hover {
+  color: var(--page-accent);
+}
+
+.footer-bottom {
+  padding-top: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 980px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .grid-2 { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  .m3-banner-engine-grid { grid-template-columns: 1fr; }
+  .m3-hud-left { display: none; }
+}
+
+@media (max-width: 760px) {
+  .mobile-menu-toggle { display: inline-flex; }
+  .primary-nav {
+    display: none;
+    width: 100%;
+    padding: 1rem 0;
+    border-top: 1px solid var(--border-dark);
+  }
+  .primary-nav.is-open { display: block; }
+  .primary-nav ul { flex-direction: column; align-items: flex-start; gap: 0.85rem; }
+  .site-header-inner { flex-wrap: wrap; padding: 0.75rem 0; }
+  .grid-4, .grid-3, .footer-grid { grid-template-columns: 1fr; }
+}

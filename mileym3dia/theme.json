@@ -1,0 +1,56 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "840px",
+      "wideSize": "1220px"
+    },
+    "color": {
+      "defaultPalette": false,
+      "palette": [
+        { "slug": "obsidian", "color": "#050507", "name": "Obsidian Pitch Black" },
+        { "slug": "surface", "color": "#0B0B10", "name": "Studio Carbon Surface" },
+        { "slug": "editorial-white", "color": "#FFFFFF", "name": "Editorial White" },
+        { "slug": "m3-red", "color": "#EE242B", "name": "M3 Studio Red (Home)" },
+        { "slug": "m3-cyan", "color": "#00D4FF", "name": "Anamorphic Cyan (About)" },
+        { "slug": "m3-purple", "color": "#9D2BFF", "name": "Electric Purple (Portfolio)" },
+        { "slug": "m3-green", "color": "#00FF66", "name": "Signal Neon Green (Creator Hub)" },
+        { "slug": "m3-volt", "color": "#CCEA08", "name": "Acid Volt (Resources)" },
+        { "slug": "m3-blue", "color": "#027DEE", "name": "Cobalt Royal Blue (Services)" },
+        { "slug": "m3-orange", "color": "#FF7A00", "name": "Signal Orange (Blog)" }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "fontFamily": "'Syne', -apple-system, BlinkMacSystemFont, sans-serif",
+          "slug": "display",
+          "name": "Syne Display"
+        },
+        {
+          "fontFamily": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+          "slug": "sans",
+          "name": "Inter Body"
+        },
+        {
+          "fontFamily": "'JetBrains Mono', monospace",
+          "slug": "mono",
+          "name": "JetBrains Mono HUD"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "#050507",
+      "text": "#FFFFFF"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--sans)",
+      "fontSize": "1rem",
+      "lineHeight": "1.65"
+    }
+  }
+}

@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MILEYM3DIA — Official M3 Cinema HUD &amp; Pillar-Coded Design System</title>
+  <meta name="description" content="Official MILEYM3DIA visual style guide and WordPress wireframe showcase featuring the Dripping M3 logo, 35mm film sprocket HUD, Editorial White breakouts, and Pillar-Coded accents (#FF2825 Studio Red, #0088FF Creator Hub Blue, #00DF59 Insights Neon Green)." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Permanent+Marker&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. M3 CINEMA GRAPHICS & PILLAR-CODED COLOR TOKENS (THEME.JSON READY)
+       Rule: "One Bold Accent Per Brand Pillar" on #060608 Obsidian + #FFFFFF White
+       - M3 Studio (Services, Portfolio, CTA)  -> #FF2825 (M3 Red)
+       - Creator Hub (Tools, Presets, Kits)    -> #0088FF (Hub Electric Blue)
+       - Insights (Blog, Tutorials, Status)    -> #00DF59 (Signal Neon Green)
+       ========================================================================== */
+    :root {
+      /* Base Surfaces */
+      --bg-obsidian: #060608;
+      --bg-surface: #0C0C12;
+      --bg-elevated: #13131C;
+      --bg-editorial-white: #FFFFFF;
+
+      /* Pillar-Coded Brand Accents */
+      --m3-red: #FF2825;                    /* Pillar 01: M3 Studio & Primary CTAs */
+      --m3-red-glow: rgba(255, 40, 37, 0.32);
+
+      --hub-blue: #0088FF;                  /* Pillar 02: Creator Hub & Digital Tools */
+      --hub-blue-glow: rgba(0, 136, 255, 0.28);
+
+      --insights-green: #00DF59;            /* Pillar 03: Editorial Insights & Live Status */
+      --insights-green-glow: rgba(0, 223, 89, 0.26);
+
+      --film-amber: #E6A700;                /* 35mm Kodak 500T 7219 Sprocket Edge Code Only */
+
+      /* Ink & Borders */
+      --text-white: #FFFFFF;
+      --text-secondary: #A0A0B0;
+      --text-muted: #666676;
+      --text-black: #08080B;
+
+      --border-dark: #22222E;
+      --border-strong: #343446;
+
+      /* Typography */
+      --font-syne: 'Syne', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-street: 'Permanent Marker', cursive;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      --text-h1: clamp(2.5rem, 5.4vw, 4.4rem);
+      --text-h2: clamp(1.85rem, 3.6vw, 2.85rem);
+      --text-h3: clamp(1.25rem, 2vw, 1.6rem);
+      --text-h4: 1.1rem;
+
+      --container-max: 1220px;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --transition: 170ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--bg-obsidian);
+      color: var(--text-white);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Typography Classes */
+    .type-h1 {
+      font-family: var(--font-syne);
+      font-size: var(--text-h1);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+    }
+
+    .type-h2 {
+      font-family: var(--font-syne);
+      font-size: var(--text-h2);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+    }
+
+    .type-h3 {
+      font-family: var(--font-syne);
+      font-size: var(--text-h3);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    .type-h4 {
+      font-family: var(--font-sans);
+      font-size: var(--text-h4);
+      font-weight: 700;
+      line-height: 1.32;
+    }
+
+    .street-accent {
+      font-family: var(--font-street);
+      color: var(--m3-red);
+      display: inline-block;
+      transform: rotate(-1.5deg);
+      letter-spacing: 0.02em;
+    }
+
+    .mono-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      margin-bottom: 0.65rem;
+    }
+
+    .eyebrow-bar {
+      width: 18px;
+      height: 3px;
+      display: inline-block;
+      background: var(--m3-red);
+    }
+
+    /* Film Sprocket Track Divider */
+    .sprocket-track {
+      background: #030305;
+      border-top: 1px solid var(--border-dark);
+      border-bottom: 1px solid var(--border-dark);
+      padding: 0.55rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      overflow: hidden;
+    }
+
+    .sprocket-holes {
+      display: flex;
+      gap: 0.45rem;
+      flex-shrink: 0;
+    }
+
+    .sprocket-holes span {
+      width: 12px;
+      height: 8px;
+      background: #000000;
+      border: 1px solid #333344;
+      border-radius: 2px;
+    }
+
+    /* Sticky Top Guide Header */
+    .guide-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6, 6, 8, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-dark);
+      padding: 0.65rem 0;
+    }
+
+    .pillar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.28rem 0.65rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .pill-studio { background: rgba(255, 40, 37, 0.16); color: var(--m3-red); border: 1px solid rgba(255, 40, 37, 0.4); }
+    .pill-hub { background: rgba(0, 136, 255, 0.16); color: var(--hub-blue); border: 1px solid rgba(0, 136, 255, 0.4); }
+    .pill-insights { background: rgba(0, 223, 89, 0.16); color: var(--insights-green); border: 1px solid rgba(0, 223, 89, 0.4); }
+
+    .sg-section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .sg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.15rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    /* Swatches */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 1rem;
+    }
+
+    .swatch-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 0.95rem;
+      text-align: left;
+      cursor: pointer;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .swatch-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+    }
+
+    .swatch-bar {
+      height: 56px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.75rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      padding: 0.78rem 1.35rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .btn-red { background: var(--m3-red); color: #FFFFFF; box-shadow: 0 0 18px rgba(255, 40, 37, 0.3); }
+    .btn-red:hover { filter: brightness(1.1); }
+
+    .btn-blue { background: var(--hub-blue); color: #FFFFFF; box-shadow: 0 0 18px rgba(0, 136, 255, 0.28); }
+    .btn-green { background: var(--insights-green); color: #060608; }
+
+    .btn-ghost {
+      background: var(--bg-surface);
+      color: #FFFFFF;
+      border-color: var(--border-strong);
+    }
+    .btn-ghost:hover { border-color: #FFFFFF; }
+
+    /* Wireframe Frame */
+    .wf-shell {
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--bg-obsidian);
+    }
+
+    .studio-nav {
+      padding: 1rem 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      border-bottom: 1px solid var(--border-dark);
+      background: #08080C;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a:hover { color: #FFFFFF; }
+
+    /* Tactical HUD Boxes */
+    .hud-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+      margin-top: 2rem;
+    }
+
+    .hud-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .barcode-bars {
+      width: 52px;
+      height: 22px;
+      opacity: 0.75;
+      background: repeating-linear-gradient(90deg, #fff, #fff 1px, transparent 1px, transparent 3px, #fff 3px, #fff 5px, transparent 5px, transparent 7px);
+    }
+
+    /* Editorial White Breakout Band */
+    .editorial-white-band {
+      background: var(--bg-editorial-white);
+      color: var(--text-black);
+      padding: 4rem 2.25rem;
+    }
+
+    .service-cards-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.9rem;
+      margin-top: 1.75rem;
+    }
+
+    .service-tile {
+      background: linear-gradient(180deg, #161620 0%, #060608 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-sm);
+      min-height: 195px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border-dark);
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .service-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--m3-red);
+    }
+
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+    }
+
+    .pillar-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .pillar-card.hub-card:hover { border-color: var(--hub-blue); transform: translateY(-3px); }
+    .pillar-card.blog-card:hover { border-color: var(--insights-green); transform: translateY(-3px); }
+
+    @media (max-width: 960px) {
+      .service-cards-4 { grid-template-columns: repeat(2, 1fr); }
+      .cards-3, .hud-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .service-cards-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Header with Official Dripping M3 Logo + Pillar Legend -->
+  <header class="guide-header">
+    <div class="container" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;">
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <svg width="38" height="38" viewBox="0 0 100 100" fill="none" aria-label="Official Dripping M3 Logo">
+          <rect width="100" height="100" rx="20" fill="#0C0C12" stroke="#22222E" stroke-width="3"/>
+          <path d="M18 28H32L46 54L60 28H74V72H61V45L50 64H42L31 45V72H18V28Z" fill="#FFFFFF"/>
+          <circle cx="53" cy="67" r="4.2" fill="#FF2825"/>
+          <path d="M54 36C54 30.5 59 26 66 26C74 26 80 30 80 37C80 42 76 46 70 48C77 50.5 82 56 82 63C82 72 74 77 64 77C58 77 53 74.5 50 71L57 63C59 65 61 66.5 64 66.5C68 66.5 71 64 71 60C71 55.5 67 53 62 53H58V44H62C66 44 69 41.5 69 38C69 34.5 66 33 63 33C60 33 57.5 34.5 56 36.5L54 36Z" fill="#FF2825" stroke="#0C0C12" stroke-width="2.5"/>
+          <path d="M62 76V87C62 88.5 60.5 90 59 90C57.5 90 56 88.5 56 87V75" fill="#FF2825"/>
+          <path d="M69 76V93C69 95 67.5 96.5 66 96.5C64.5 96.5 63 95 63 93V76" fill="#FF2825"/>
+        </svg>
+        <div>
+          <div style="font-family: var(--font-syne); font-weight: 800; font-size: 1.05rem; letter-spacing: -0.02em;">MILEY<span style="color: var(--m3-red);">M3</span>DIA</div>
+          <span class="mono-tag" style="font-size: 0.62rem;">CINEMA GRAPHICS &amp; PILLAR COLOR SYSTEM</span>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+        <a href="#wf-studio" class="pillar-pill pill-studio">● M3 Studio (#FF2825)</a>
+        <a href="#wf-hub" class="pillar-pill pill-hub">● Creator Hub (#0088FF)</a>
+        <a href="#wf-insights" class="pillar-pill pill-insights">● Insights (#00DF59)</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01. COLOR SYSTEM BY PILLAR -->
+    <section class="sg-section" id="palette">
+      <div class="container">
+        <div class="sg-head">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-bar"></span> 01 // PILLAR-CODED COLOR ARCHITECTURE</span>
+            <h1 class="type-h2">BOLD WITHOUT CHAOS: 1 ACCENT PER ZONE</h1>
+          </div>
+          <span class="mono-tag">Obsidian #060608 + Editorial White #FFFFFF + 3 Zone Accents</span>
+        </div>
+
+        <div class="swatch-grid">
+          <div class="swatch-card">
+            <div class="swatch-bar" style="background: #060608; border: 1px solid #333;"></div>
+            <div style="font-weight: 700; font-size: 0.9rem;">Obsidian Dark</div>
+            <div class="mono-tag" style="margin-top: 0.2rem;">#060608 · --bg-obsidian</div>
+          </div>
+
+          <div class="swatch-card">
+            <div class="swatch-bar" style="background: #FF2825; box-shadow: 0 0 16px var(--m3-red-glow);"></div>
+            <div style="font-weight: 700; font-size: 0.9rem;">M3 Red (Studio Zone)</div>
+            <div class="mono-tag" style="color: var(--m3-red); margin-top: 0.2rem;">#FF2825 · --m3-red</div>
+          </div>
+
+          <div class="swatch-card">
+            <div class="swatch-bar" style="background: #0088FF; box-shadow: 0 0 16px var(--hub-blue-glow);"></div>
+            <div style="font-weight: 700; font-size: 0.9rem;">Hub Blue (Creator Hub)</div>
+            <div class="mono-tag" style="color: var(--hub-blue); margin-top: 0.2rem;">#0088FF · --hub-blue</div>
+          </div>
+
+          <div class="swatch-card">
+            <div class="swatch-bar" style="background: #00DF59; box-shadow: 0 0 16px var(--insights-green-glow);"></div>
+            <div style="font-weight: 700; font-size: 0.9rem;">Neon Green (Insights)</div>
+            <div class="mono-tag" style="color: var(--insights-green); margin-top: 0.2rem;">#00DF59 · --insights-green</div>
+          </div>
+
+          <div class="swatch-card">
+            <div class="swatch-bar" style="background: #FFFFFF;"></div>
+            <div style="font-weight: 700; font-size: 0.9rem;">Editorial White</div>
+            <div class="mono-tag" style="margin-top: 0.2rem;">#FFFFFF · Breakout Bands</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 & 03. TYPOGRAPHY LOCKUP + TACTICAL CINEMA UI KIT -->
+    <section class="sg-section" id="components">
+      <div class="container">
+        <div class="sg-head">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-bar"></span> 02 &amp; 03 // TYPE LOCKUP &amp; TACTICAL ASSETS</span>
+            <h2 class="type-h2">SYNE 800 + STREET MARKER + 35MM FILM HUD</h2>
+          </div>
+          <span class="mono-tag">Syne ExtraBold · Permanent Marker · Inter · JetBrains Mono</span>
+        </div>
+
+        <div style="background: var(--bg-surface); border: 1px solid var(--border-dark); border-radius: var(--radius-md); padding: 1.75rem; margin-bottom: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+            <span class="mono-tag" style="color: var(--m3-red);">// HERO TYPOGRAPHY SPECIMEN</span>
+            <span class="mono-tag" style="color: #FFFFFF;">● REC 00:24:19:02</span>
+          </div>
+          <div class="type-h1">
+            WE CREATE VISUALS THAT<br/>
+            <span class="street-accent">hit different.</span>
+          </div>
+          <p style="color: var(--text-secondary); max-width: 58ch; margin-top: 1rem;">
+            Upgrading from soft cursive to a bold street-marker brush (`Permanent Marker`) keeps the raw graffiti/crown energy next to geometric `Syne` 800.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem;">
+            <button type="button" class="btn btn-red">M3 STUDIO CTA ›</button>
+            <button type="button" class="btn btn-blue">CREATOR HUB CTA ›</button>
+            <button type="button" class="btn btn-green">INSIGHTS / READ ›</button>
+            <button type="button" class="btn btn-ghost">VIEW SHOWREEL ›</button>
+          </div>
+        </div>
+
+        <!-- 35mm Film Sprocket Strip Component -->
+        <div class="sprocket-track" style="border-radius: var(--radius-sm);">
+          <div class="sprocket-holes"><span></span><span></span><span></span></div>
+          <span>EASTMAN 500T &bull; <strong style="color: var(--film-amber);">7219</strong> &bull; M3-STUDIO &bull; 24.00 FPS &bull; LATENT <strong style="color: var(--m3-red);">#1024</strong></span>
+          <div class="sprocket-holes"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. FULL WORDPRESS WIREFRAME SHOWCASE (SECTIONS A–F) -->
+    <section class="sg-section" id="wireframes" style="border-bottom: none;">
+      <div class="container">
+        <div class="sg-head">
+          <div>
+            <span class="eyebrow"><span class="eyebrow-bar"></span> 04 // FULL PAGE BLUEPRINT</span>
+            <h2 class="type-h2">MILEYM3DIA WORDPRESS WIREFRAMES (A–F)</h2>
+          </div>
+          <span class="mono-tag">Watch each section shift cleanly between Studio Red, Editorial White, Hub Blue &amp; Insights Green</span>
+        </div>
+
+        <div class="wf-shell">
+          <!-- Top Navbar -->
+          <div class="studio-nav">
+            <div style="display: flex; align-items: center; gap: 0.65rem;">
+              <svg width="34" height="34" viewBox="0 0 100 100" fill="none">
+                <rect width="100" height="100" rx="20" fill="#13131C"/>
+                <path d="M18 28H32L46 54L60 28H74V72H61V45L50 64H42L31 45V72H18V28Z" fill="#FFFFFF"/>
+                <path d="M54 36C54 30.5 59 26 66 26C74 26 80 30 80 37C80 42 76 46 70 48C77 50.5 82 56 82 63C82 72 74 77 64 77C58 77 53 74.5 50 71L57 63C59 65 61 66.5 64 66.5C68 66.5 71 64 71 60C71 55.5 67 53 62 53H58V44H62C66 44 69 41.5 69 38C69 34.5 66 33 63 33C60 33 57.5 34.5 56 36.5L54 36Z" fill="#FF2825"/>
+              </svg>
+              <span style="font-family: var(--font-syne); font-weight: 800; font-size: 1rem;">MILEY<span style="color: var(--m3-red);">M3</span>DIA</span>
+            </div>
+
+            <nav class="nav-links">
+              <a href="#wf-studio" style="color: #FFFFFF;">STUDIO</a>
+              <a href="#wf-services">SERVICES</a>
+              <a href="#wf-hub" style="color: var(--hub-blue);">CREATOR HUB</a>
+              <a href="#wf-insights" style="color: var(--insights-green);">INSIGHTS</a>
+              <a href="#wf-cta">CONTACT</a>
+            </nav>
+
+            <a href="#wf-cta" class="btn btn-red" style="padding: 0.52rem 0.95rem; font-size: 0.72rem;">GET A QUOTE ›</a>
+          </div>
+
+          <!-- A) HERO SECTION (ZONE 1: M3 STUDIO RED) -->
+          <div style="padding: 4rem 2.25rem 3rem; background: radial-gradient(circle at 80% 35%, rgba(255,40,37,0.14), transparent 48%), var(--bg-obsidian);" id="wf-studio">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 2.5rem; align-items: center;">
+              <div>
+                <span class="eyebrow" style="color: var(--m3-red);"><span class="eyebrow-bar"></span> M3 CREATIVE STUDIO</span>
+                <h3 class="type-h1" style="margin-bottom: 1rem;">
+                  WE CREATE VISUALS THAT <span class="street-accent">hit different.</span>
+                </h3>
+                <p style="color: var(--text-secondary); max-width: 48ch; margin-bottom: 1.75rem;">
+                  Video production, web design, branding, music production and digital tools for creators, businesses and independent artists.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
+                  <a href="#wf-services" class="btn btn-red">OUR SERVICES ›</a>
+                  <a href="#wf-hub" class="btn btn-ghost">CREATOR HUB ›</a>
+                </div>
+              </div>
+
+              <div style="background: var(--bg-surface); border: 1px solid var(--border-strong); border-radius: var(--radius-md); min-height: 250px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span class="mono-tag" style="color: var(--m3-red);">● REC 00:24:19:02</span>
+                  <span class="mono-tag">[16MM ANAMORPHIC REEL]</span>
+                </div>
+                <div style="text-align: center; padding: 1.5rem 0;">
+                  <!-- Custom Hand-Drawn Street Graffiti Crown SVG -->
+                  <svg width="64" height="44" viewBox="0 0 84 58" fill="none" style="margin-bottom: 0.5rem; filter: drop-shadow(0 0 10px rgba(255,40,37,0.5));">
+                    <path d="M10 46L16 14L32 30L42 8L53 30L68 14L74 46H10Z" stroke="#FF2825" stroke-width="3.2" stroke-linejoin="round"/>
+                    <path d="M13 53H71" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                  </svg>
+                  <div class="type-h3">[DIRECTOR / CAMERA RIG HERO VISUAL]</div>
+                </div>
+                <div style="display: flex; justify-content: space-between;" class="mono-tag">
+                  <span>ISO 800 · 24.00 FPS</span>
+                  <span>SHUTTER 180°</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tactical Cinema HUD Row -->
+            <div class="hud-grid">
+              <div class="hud-box">
+                <div><div class="mono-tag">STREET CROWN TAG</div><div style="font-weight: 700; font-size: 0.82rem;">ORIGINAL M3 IDENTITY</div></div>
+                <span style="color: var(--m3-red); font-weight: 800;">M3</span>
+              </div>
+              <div class="hud-box">
+                <div><div class="mono-tag">SLATE METADATA</div><div style="font-family: var(--font-mono); font-weight: 700; font-size: 0.8rem;">[ SCENE 03 | TAKE 02 | 16MM ]</div></div>
+              </div>
+              <div class="hud-box">
+                <div><div class="mono-tag">SPEC BARCODE</div><div class="mono-tag" style="color: #FFF;">M3-SPEC-84920</div></div>
+                <div class="barcode-bars"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 35mm Sprocket Seam -->
+          <div class="sprocket-track">
+            <div class="sprocket-holes"><span></span><span></span><span></span></div>
+            <span>EASTMAN 500T &bull; <strong style="color: var(--film-amber);">7219</strong> &bull; M3-STUDIO &bull; 24.00 FPS &bull; LATENT <strong style="color: var(--m3-red);">#1024</strong></span>
+            <div class="sprocket-holes"><span></span><span></span><span></span></div>
+          </div>
+
+          <!-- B) EDITORIAL WHITE BREAKOUT: SERVICES OFFERED -->
+          <div class="editorial-white-band" id="wf-services">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem;">
+              <div>
+                <span class="eyebrow"><span class="eyebrow-bar"></span> WHAT WE DO</span>
+                <h3 class="type-h2">CREATE. CAPTURE. ELEVATE.</h3>
+              </div>
+              <a href="#wf-cta" style="font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; border-bottom: 2px solid #08080B; padding-bottom: 2px;">EXPLORE ALL SERVICES →</a>
+            </div>
+
+            <div class="service-cards-4">
+              <article class="service-tile">
+                <span class="mono-tag">01 // FILM</span>
+                <div style="display: flex; justify-content: space-between; align-items: flex-end;"><h4 class="type-h3" style="font-size: 1rem;">VIDEO<br/>PRODUCTION</h4><span style="color: var(--m3-red);">→</span></div>
+              </article>
+              <article class="service-tile">
+                <span class="mono-tag">02 // DIGITAL</span>
+                <div style="display: flex; justify-content: space-between; align-items: flex-end;"><h4 class="type-h3" style="font-size: 1rem;">WEB<br/>DESIGN</h4><span style="color: var(--m3-red);">→</span></div>
+              </article>
+              <article class="service-tile">
+                <span class="mono-tag">03 // SOUND</span>
+                <div style="display: flex; justify-content: space-between; align-items: flex-end;"><h4 class="type-h3" style="font-size: 1rem;">MUSIC<br/>SCORE</h4><span style="color: var(--m3-red);">→</span></div>
+              </article>
+              <article class="service-tile">
+                <span class="mono-tag">04 // IDENTITY</span>
+                <div style="display: flex; justify-content: space-between; align-items: flex-end;"><h4 class="type-h3" style="font-size: 1rem;">BRANDING<br/>&amp; CONTENT</h4><span style="color: var(--m3-red);">→</span></div>
+              </article>
+            </div>
+          </div>
+
+          <!-- C) 3-COLUMN CREATOR HUB GRID (ZONE 2: HUB ELECTRIC BLUE #0088FF) -->
+          <div style="padding: 4rem 2.25rem; background: radial-gradient(circle at 85% 20%, rgba(0,136,255,0.12), transparent 45%), var(--bg-obsidian); border-bottom: 1px solid var(--border-dark);" id="wf-hub">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
+              <div>
+                <span class="eyebrow" style="color: var(--hub-blue);"><span class="eyebrow-bar" style="background: var(--hub-blue);"></span> CREATOR HUB // ZONE 02</span>
+                <h3 class="type-h2">TOOLS. PRESETS. COMMUNITY.</h3>
+              </div>
+              <a href="#wf-hub" class="btn btn-blue" style="padding: 0.55rem 1rem; font-size: 0.74rem;">ENTER CREATOR HUB ›</a>
+            </div>
+
+            <div class="cards-3">
+              <article class="pillar-card hub-card">
+                <div>
+                  <span class="pillar-pill pill-hub" style="margin-bottom: 0.85rem;">FREE LUT PACK</span>
+                  <h4 class="type-h4">500T Cinema Color LUTs</h4>
+                  <p style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 0.35rem;">12 film-emulation grading LUTs built for Premiere Pro, Resolve &amp; FCP.</p>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding-top: 0.75rem; border-top: 1px solid var(--border-dark);" class="mono-tag">
+                  <span>.CUBE · INSTANT DL</span><span style="color: var(--hub-blue);">↓</span>
+                </div>
+              </article>
+
+              <article class="pillar-card hub-card">
+                <div>
+                  <span class="pillar-pill pill-hub" style="margin-bottom: 0.85rem;">MOTION ASSETS</span>
+                  <h4 class="type-h4">35mm Sprocket &amp; HUD Overlays</h4>
+                  <p style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 0.35rem;">4K grain scans, slate burns, REC viewfinders, and barcode mattes.</p>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding-top: 0.75rem; border-top: 1px solid var(--border-dark);" class="mono-tag">
+                  <span>PRORES 4444</span><span style="color: var(--hub-blue);">↓</span>
+                </div>
+              </article>
+
+              <article class="pillar-card hub-card">
+                <div>
+                  <span class="pillar-pill pill-hub" style="margin-bottom: 0.85rem;">AUDIO RACK</span>
+                  <h4 class="type-h4">Vocal Chain &amp; Riser SFX Kit</h4>
+                  <p style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 0.35rem;">Cinema trailer hits, analog vocal chains, and transition textures.</p>
+                </div>
+                <div style="display: flex; justify-content: space-between; padding-top: 0.75rem; border-top: 1px solid var(--border-dark);" class="mono-tag">
+                  <span>24-BIT WAV</span><span style="color: var(--hub-blue);">↓</span>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- D) 3-COLUMN INSIGHTS / BLOG GRID (ZONE 3: NEON GREEN #00DF59) -->
+          <div style="padding: 4rem 2.25rem; background: radial-gradient(circle at 15% 25%, rgba(0,223,89,0.10), transparent 45%), #08080C; border-bottom: 1px solid var(--border-dark);" id="wf-insights">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem;">
+              <div>
+                <span class="eyebrow" style="color: var(--insights-green);"><span class="eyebrow-bar" style="background: var(--insights-green);"></span> INSIGHTS &amp; DISPATCHES // ZONE 03</span>
+                <h3 class="type-h2">IDEAS. BREAKDOWNS. FIELD NOTES.</h3>
+              </div>
+              <a href="#wf-insights" class="btn btn-ghost" style="padding: 0.55rem 1rem; font-size: 0.74rem;">ALL INSIGHTS →</a>
+            </div>
+
+            <div class="cards-3">
+              <article class="pillar-card blog-card">
+                <div>
+                  <span class="pillar-pill pill-insights" style="margin-bottom: 0.85rem;">PRODUCTION</span>
+                  <h4 class="type-h4">How to Plan a Multi-Cam Shoot on an Indie Budget</h4>
+                </div>
+                <div style="display: flex; justify-content: space-between;" class="mono-tag"><span>OCT 24, 2026</span><span style="color: var(--insights-green);">→</span></div>
+              </article>
+
+              <article class="pillar-card blog-card">
+                <div>
+                  <span class="pillar-pill pill-insights" style="margin-bottom: 0.85rem;">WEB &amp; TECH</span>
+                  <h4 class="type-h4">Our Studio AI &amp; WordPress Production Stack</h4>
+                </div>
+                <div style="display: flex; justify-content: space-between;" class="mono-tag"><span>OCT 21, 2026</span><span style="color: var(--insights-green);">→</span></div>
+              </article>
+
+              <article class="pillar-card blog-card">
+                <div>
+                  <span class="pillar-pill pill-insights" style="margin-bottom: 0.85rem;">SOUND DESIGN</span>
+                  <h4 class="type-h4">Layering Analog Textures for Commercial Reels</h4>
+                </div>
+                <div style="display: flex; justify-content: space-between;" class="mono-tag"><span>OCT 18, 2026</span><span style="color: var(--insights-green);">→</span></div>
+              </article>
+            </div>
+          </div>
+
+          <!-- E) CTA + F) FOOTER -->
+          <div style="padding: 3.75rem 2.25rem; background: linear-gradient(90deg, #060608 0%, #17090B 60%, #060608 100%); border-bottom: 1px solid var(--border-dark); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;" id="wf-cta">
+            <div>
+              <span class="eyebrow" style="color: var(--m3-red);"><span class="eyebrow-bar"></span> LET'S WORK TOGETHER</span>
+              <h3 class="type-h2">BRING YOUR VISION TO LIFE.</h3>
+            </div>
+            <button type="button" class="btn btn-red">GET A QUOTE ›</button>
+          </div>
+
+          <footer style="padding: 2.5rem 2.25rem; background: #040406; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <span class="mono-tag">© 2026 MILEYM3DIA — OFFICIAL M3 CINEMA GRAPHICS SYSTEM</span>
+            <span class="mono-tag" style="color: var(--insights-green);">● 36 TEMPLATES &amp; MULTISITE READY</span>
+          </footer>
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

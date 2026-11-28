@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MILEYM3DIA — Multi-Page Color-Per-Page System &amp; M3 Banner Generator</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Syne:wght@700;800&display=swap" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .items-center { align-items: center; }
+    .items-end { align-items: flex-end; }
+    .justify-between { justify-content: space-between; }
+    .grid { display: grid; }
+    .grid-cols-1 { grid-template-columns: 1fr; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-6 { gap: 1.5rem; }
+    .p-4 { padding: 1rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+    .pb-4 { padding-bottom: 1rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2\.5 { margin-top: 0.625rem; }
+    .space-y-2 > * + * { margin-top: 0.5rem; }
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+    .w-full { width: 100%; }
+    .w-8 { width: 2rem; } .h-8 { height: 2rem; }
+    .w-9 { width: 2.25rem; } .h-9 { height: 2.25rem; }
+    .w-2\.5 { width: 0.625rem; } .h-2\.5 { height: 0.625rem; }
+    .block { display: block; }
+    .inline-block { display: inline-block; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-full { border-radius: 9999px; }
+    .overflow-hidden { overflow: hidden; }
+    .object-cover { object-fit: cover; }
+    .font-mono { font-family: var(--f-mono); }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .text-xs { font-size: 0.75rem; }
+    .text-sm { font-size: 0.875rem; }
+    .text-base { font-size: 1rem; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-tight { letter-spacing: -0.02em; }
+    .tracking-wider { letter-spacing: 0.06em; }
+    .text-white { color: #FFFFFF; }
+    @media (min-width: 640px) { .sm\:text-base { font-size: 1rem; } .sm\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 768px) { .md\:p-10 { padding: 2.5rem; } .md\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, 1fr); }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+    }
+  </style>
+  <style>
+    /* Scoped on body.m3-multipage so host :root variables stay untouched */
+    body.m3-multipage {
+      --m3-obsidian: #050507;
+      --m3-surface: #0B0B10;
+      --m3-elevated: #12121C;
+      --m3-white: #FFFFFF;
+      --m3-sec: #A4A4B5;
+      --m3-muted: #6C6C80;
+      --m3-border: #1E1E2C;
+      --m3-border-strong: #323246;
+
+      /* Active Page Signature Accent (Dynamically switches per page!) */
+      --page-accent: #EE242B;
+      --page-accent-ink: #FFFFFF;
+
+      --f-display: 'Syne', 'Arial Black', Impact, -apple-system, BlinkMacSystemFont, sans-serif;
+      --f-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --f-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      background: var(--m3-obsidian);
+      color: var(--m3-white);
+      font-family: var(--f-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 1.25rem; }
+
+    .h1-m3 {
+      font-family: var(--f-display);
+      font-size: clamp(2.1rem, 4.4vw, 3.6rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 0.96;
+      letter-spacing: -0.025em;
+    }
+
+    .h2-m3 {
+      font-family: var(--f-display);
+      font-size: clamp(1.55rem, 2.8vw, 2.3rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+    }
+
+    .mono-xs {
+      font-family: var(--f-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--m3-muted);
+    }
+
+    .btn-page {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      padding: 0.72rem 1.25rem;
+      border-radius: 4px;
+      background: var(--page-accent);
+      color: var(--page-accent-ink);
+      border: 1px solid var(--page-accent);
+      cursor: pointer;
+      transition: filter 150ms ease;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      padding: 0.72rem 1.25rem;
+      border-radius: 4px;
+      background: var(--m3-surface);
+      color: #FFFFFF;
+      border: 1px solid var(--m3-border-strong);
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       RECREATED LIVE HTML/CSS M3 BANNER ENGINE (FOR ANY NEW WORDPRESS PAGE!)
+       Matches the exact anatomy of your uploaded banners:
+       - Left Tactical HUD: Wireframe Globe + CREATE CAPTURE ELEVATE + Crosshair + MM3 Barcode
+       - Center: Grunge radial glow + stacked uppercase impact headline + subtitle
+       - Background: Giant tilted M3 brush mark in --banner-color
+       - Top-Right: MILEYM3DIA framed badge with colored '3'
+       - Right: Tactical corner-bracket callout box
+       ========================================================================== */
+    .m3-banner-engine {
+      --banner-color: #00FF66;
+      position: relative;
+      background:
+        radial-gradient(circle at 28% 45%, color-mix(in srgb, var(--banner-color) 30%, transparent), transparent 45%),
+        radial-gradient(circle at 72% 55%, color-mix(in srgb, var(--banner-color) 22%, transparent), transparent 42%),
+        linear-gradient(90deg, #040406 0%, #09090F 50%, #040406 100%);
+      border-top: 1px solid var(--m3-border);
+      border-bottom: 1px solid var(--m3-border);
+      min-height: 215px;
+      padding: 1.35rem 1.5rem;
+      display: grid;
+      grid-template-columns: 48px 1fr 225px;
+      gap: 1.5rem;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .m3-engine-watermark {
+      position: absolute;
+      right: 235px;
+      bottom: -18px;
+      font-family: 'Arial Black', Impact, sans-serif;
+      font-size: 6.8rem;
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1;
+      color: var(--banner-color);
+      opacity: 0.20;
+      transform: rotate(-7deg);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .m3-hud-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      padding-right: 0.75rem;
+      text-align: center;
+    }
+
+    .m3-barcode-v {
+      width: 24px;
+      height: 28px;
+      background: repeating-linear-gradient(0deg, #fff, #fff 1px, transparent 1px, transparent 3px, #fff 3px, #fff 4px, transparent 4px, transparent 6px);
+      opacity: 0.8;
+    }
+
+    .m3-hud-right-box {
+      position: relative;
+      z-index: 10;
+      background: rgba(5, 5, 7, 0.82);
+      border: 1px solid color-mix(in srgb, var(--banner-color) 55%, transparent);
+      padding: 1rem;
+    }
+
+    .page-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.48rem 0.85rem;
+      border-radius: 6px;
+      font-family: var(--f-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: var(--m3-surface);
+      border: 1px solid var(--m3-border);
+      color: var(--m3-sec);
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+
+    .page-tab.is-active {
+      color: #FFFFFF;
+      border-color: var(--page-accent);
+      box-shadow: 0 0 16px color-mix(in srgb, var(--page-accent) 30%, transparent);
+    }
+
+    @media (max-width: 860px) {
+      .m3-banner-engine { grid-template-columns: 1fr; }
+      .m3-hud-left { display: none; }
+      .m3-engine-watermark { right: 12px; font-size: 5rem; }
+    }
+  </style>
+</head>
+<body class="m3-multipage">
+
+  <!-- Sticky Multi-Page Simulator Header -->
+  <header style="position: sticky; top: 0; z-index: 50; background: rgba(5,5,7,0.95); border-bottom: 1px solid var(--m3-border); padding: 0.65rem 0;">
+    <div class="wrap flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <img src="./assets/m3-logo-512.png" alt="Official M3 Logo" class="w-9 h-9 rounded-lg" />
+        <div>
+          <span class="font-extrabold text-base uppercase tracking-tight">MILEY<span style="color:var(--page-accent);">M3</span>DIA</span>
+          <span class="block font-mono text-xs uppercase" style="color:var(--m3-muted);">MULTI-PAGE COLOR &amp; BANNER ENGINE (V5)</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5" id="simTabs">
+        <button type="button" class="page-tab is-active" data-page="home"><span class="w-2.5 h-2.5 rounded-full" style="background:#EE242B;"></span> Home</button>
+        <button type="button" class="page-tab" data-page="portfolio"><span class="w-2.5 h-2.5 rounded-full" style="background:#9D2BFF;"></span> Portfolio</button>
+        <button type="button" class="page-tab" data-page="hub"><span class="w-2.5 h-2.5 rounded-full" style="background:#00FF66;"></span> Creator Hub</button>
+        <button type="button" class="page-tab" data-page="resources"><span class="w-2.5 h-2.5 rounded-full" style="background:#CCEA08;"></span> Resources</button>
+        <button type="button" class="page-tab" data-page="services"><span class="w-2.5 h-2.5 rounded-full" style="background:#027DEE;"></span> Services</button>
+        <button type="button" class="page-tab" data-page="blog"><span class="w-2.5 h-2.5 rounded-full" style="background:#FF7A00;"></span> Blog (Dynamic)</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01. HOW THIS MULTI-PAGE SYSTEM WORKS -->
+    <section class="py-10" style="border-bottom: 1px solid var(--m3-border);">
+      <div class="wrap grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7">
+          <span class="mono-xs" style="color: var(--page-accent);">// MULTI-PAGE ARCHITECTURE BLUEPRINT</span>
+          <h1 class="h2-m3 mt-1 mb-2">EVERY PAGE OWNS ITS OWN COLOR &amp; M3 BANNER</h1>
+          <p class="text-sm sm:text-base" style="color: var(--m3-sec);">
+            Because your WordPress site has multiple pages, you <strong>can</strong> use Red, Original Purple, Neon Green, Acid Volt, and Royal Blue without clashing—each page sets a single CSS variable (<code>--page-accent</code>) so only <strong>one bold color</strong> appears at a time!
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 p-4 rounded-lg text-xs space-y-2" style="background: var(--m3-surface); border: 1px solid var(--m3-border);">
+          <div class="font-mono font-bold text-white uppercase">What is this file &amp; what happens next?</div>
+          <p style="color: var(--m3-sec);">
+            This file is your <strong>Master WordPress Theme Blueprint</strong>. You don't have to hire someone else to code it—as soon as you approve this, <strong>I can generate all your WordPress PHP theme files directly from this blueprint</strong> (including the automatic HTML/CSS M3 Banner Engine for new pages!).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. INTERACTIVE LIVE MULTI-PAGE SIMULATOR -->
+    <section class="py-10" style="border-bottom: 1px solid var(--m3-border);">
+      <div class="wrap">
+        <div class="flex flex-wrap justify-between items-end gap-2 mb-4">
+          <div>
+            <span class="mono-xs" style="color: var(--page-accent);">// CLICK THE 6 PAGE TABS IN THE TOP BAR</span>
+            <h2 class="h2-m3 mt-0.5" id="simHeading">CURRENTLY VIEWING: HOME PAGE (M3 RED #EE242B)</h2>
+          </div>
+          <span class="mono-xs" id="simBadge">BANNER SOURCE: ORIGINAL UPLOADED RED BANNER</span>
+        </div>
+
+        <!-- Simulated Browser Page Viewport -->
+        <div class="rounded-xl overflow-hidden" style="border: 1px solid var(--page-accent); background: var(--m3-obsidian);">
+          <!-- Site Nav Inside Simulated Page -->
+          <div class="px-5 py-3.5 flex flex-wrap items-center justify-between gap-4" style="background: #050507; border-bottom: 1px solid var(--m3-border);">
+            <div class="flex items-center gap-2.5">
+              <img src="./assets/m3-logo-512.png" alt="M3 Logo" class="w-8 h-8 rounded" />
+              <span class="font-extrabold text-sm uppercase">MILEY<span style="color:var(--page-accent);">M3</span>DIA</span>
+            </div>
+            <div class="flex flex-wrap gap-4 text-xs font-bold uppercase tracking-wider" style="color: var(--m3-sec);" id="innerNav">
+              <span data-nav="home" style="color:#FFF; border-bottom:2px solid var(--page-accent); padding-bottom:2px;">HOME</span>
+              <span data-nav="portfolio">PORTFOLIO</span>
+              <span data-nav="hub">CREATOR HUB</span>
+              <span data-nav="resources">RESOURCES</span>
+              <span data-nav="services">SERVICES</span>
+              <span data-nav="blog">BLOG</span>
+            </div>
+            <span class="btn-page" style="padding:0.42rem 0.85rem; font-size:0.7rem;">GET A QUOTE ›</span>
+          </div>
+
+          <!-- Slot A: Real Uploaded Image Banner (Home, Portfolio Purple, Resources Volt, Services Blue) -->
+          <img id="simImgBanner" src="./assets/banner-1-red.jpg" alt="Page Hero Banner" class="w-full block object-cover" />
+
+          <!-- Slot B: Recreated Live HTML/CSS M3 Banner Engine (Creator Hub Neon Green, Blog, & Any Future Page!) -->
+          <div id="simCssBanner" class="m3-banner-engine" style="display: none; --banner-color: #00FF66;">
+            <div class="m3-hud-left">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+              <div style="font-size:7px; letter-spacing:0.14em;" class="font-mono leading-tight text-white">CREATE<br/>CAPTURE<br/>ELEVATE</div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.3"><circle cx="12" cy="12" r="6"/><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+              <div class="font-mono font-bold text-xs text-white">MM3</div>
+              <div class="m3-barcode-v"></div>
+            </div>
+
+            <div class="relative z-10 space-y-2">
+              <div class="inline-block px-2.5 py-0.5 font-mono text-xs font-bold tracking-wider" style="border: 1px solid var(--page-accent);">
+                MILEYM<span style="color:var(--page-accent);">3</span>DIA
+              </div>
+              <div id="cssBannerTitle" class="h1-m3">
+                CREATOR HUB.<br/>
+                <span style="color:var(--page-accent);">CONNECT &amp; LEVEL UP.</span>
+              </div>
+              <div id="cssBannerSub" class="font-mono text-xs uppercase tracking-wider" style="color: var(--m3-sec);">
+                EXCLUSIVE DOWNLOADS &bull; TUTORIALS &bull; COMMUNITY FEEDBACK &bull; VIP DROPS
+              </div>
+            </div>
+
+            <div class="m3-engine-watermark">M3</div>
+
+            <div class="m3-hud-right-box">
+              <div class="font-mono text-xs uppercase font-bold text-white" id="cssBoxLine1">MEMBERSHIP PERKS</div>
+              <div class="font-mono text-xs uppercase font-bold mt-0.5" style="color: var(--page-accent);" id="cssBoxLine2">50+ FREE ASSETS.</div>
+              <div class="font-mono text-xs mt-1" style="color: var(--m3-sec);" id="cssBoxLine3">EARLY ACCESS DROPS</div>
+            </div>
+          </div>
+
+          <!-- Dynamic Page Body Content Matched to --page-accent -->
+          <div class="p-6 md:p-10 space-y-6">
+            <div class="flex flex-wrap justify-between items-end gap-4 pb-4" style="border-bottom: 1px solid var(--m3-border);">
+              <div>
+                <div class="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider mb-1" style="color: var(--page-accent);">
+                  <span style="width:18px; height:3px; background:var(--page-accent); display:inline-block;"></span>
+                  <span id="bodyEyebrow">FEATURED ON THIS PAGE</span>
+                </div>
+                <h3 class="h2-m3" id="bodyTitle">WE CREATE VISUALS THAT HIT DIFFERENT.</h3>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" class="btn-page" id="bodyPrimaryBtn">OUR SERVICES ›</button>
+                <button type="button" class="btn-ghost">LEARN MORE ›</button>
+              </div>
+            </div>
+
+            <!-- 3-Column Page Cards Automatically Styled by --page-accent -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="bodyCards">
+              <!-- Populated dynamically per page -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. COMPLETE MULTI-PAGE COLOR DIRECTORY & RECREATED BANNER SHOWCASE -->
+    <section class="py-10">
+      <div class="wrap space-y-6">
+        <div>
+          <span class="mono-xs" style="color: #00FF66;">// REUSABLE WORDPRESS BANNER GENERATOR</span>
+          <h2 class="h2-m3 mt-1">HOW NEW PAGES GET YOUR M3 BANNER STYLE AUTOMATICALLY</h2>
+          <p class="text-sm mt-1" style="color: var(--m3-sec); max-width: 68ch;">
+            Your 4 uploaded banners power <strong>Home (Red)</strong>, <strong>Portfolio (Original Purple)</strong>, <strong>Resources (Volt)</strong>, and <strong>Services/Contact (Royal Blue)</strong>. For <strong>Creator Hub (Neon Green `#00FF66`)</strong>, <strong>Blog</strong>, <strong>About</strong>, and any future WordPress page, this reusable HTML/CSS template recreates your exact M3 banner style automatically:
+          </p>
+        </div>
+
+        <!-- Always-Visible Neon Green Recreated Banner Specimen -->
+        <div class="rounded-xl overflow-hidden" style="border: 1px solid #00FF66;">
+          <div class="m3-banner-engine" style="--banner-color: #00FF66;">
+            <div class="m3-hud-left">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.3"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+              <div style="font-size:7px; letter-spacing:0.14em;" class="font-mono leading-tight text-white">CREATE<br/>CAPTURE<br/>ELEVATE</div>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="1.3"><circle cx="12" cy="12" r="6"/><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+              <div class="font-mono font-bold text-xs text-white">MM3</div>
+              <div class="m3-barcode-v"></div>
+            </div>
+
+            <div class="relative z-10 space-y-2">
+              <div class="inline-block px-2.5 py-0.5 font-mono text-xs font-bold tracking-wider" style="border: 1px solid #00FF66;">
+                MILEYM<span style="color:#00FF66;">3</span>DIA
+              </div>
+              <div class="h1-m3">
+                CREATOR HUB.<br/>
+                <span style="color:#00FF66;">NEON GREEN EDITION.</span>
+              </div>
+              <div class="font-mono text-xs uppercase tracking-wider" style="color: var(--m3-sec);">
+                RECREATED IN PURE HTML/CSS &bull; EDITABLE IN WORDPRESS &bull; ZERO PHOTOSHOP NEEDED
+              </div>
+            </div>
+
+            <div class="m3-engine-watermark">M3</div>
+
+            <div class="m3-hud-right-box" style="--banner-color:#00FF66;">
+              <div class="font-mono text-xs uppercase font-bold text-white">CREATOR COMMUNITY</div>
+              <div class="font-mono text-xs uppercase font-bold mt-0.5" style="color: #00FF66;">FREE LUTS &amp; TOOLS.</div>
+              <div class="font-mono text-xs mt-1" style="color: var(--m3-sec);">CODE: M3CREATOR</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Complete 6-Page Color Map Table -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-2">
+          <div class="p-4 rounded-lg" style="background:var(--m3-surface); border-left:4px solid #EE242B;">
+            <div class="font-mono text-xs font-bold" style="color:#EE242B;">01. HOME PAGE — #EE242B RED</div>
+            <div class="text-sm font-bold mt-1">Original Red Banner 1</div>
+            <p class="text-xs mt-0.5" style="color:var(--m3-sec);">Matches your dripping M3 logo &amp; flagship showreel.</p>
+          </div>
+          <div class="p-4 rounded-lg" style="background:var(--m3-surface); border-left:4px solid #9D2BFF;">
+            <div class="font-mono text-xs font-bold" style="color:#B259FF;">02. PORTFOLIO — #9D2BFF PURPLE</div>
+            <div class="text-sm font-bold mt-1">Original Purple Banner 2</div>
+            <p class="text-xs mt-0.5" style="color:var(--m3-sec);">"VISUALS THAT SPEAK." — keeps your original purple intact!</p>
+          </div>
+          <div class="p-4 rounded-lg" style="background:var(--m3-surface); border-left:4px solid #00FF66;">
+            <div class="font-mono text-xs font-bold" style="color:#00FF66;">03. CREATOR HUB — #00FF66 NEON GREEN</div>
+            <div class="text-sm font-bold mt-1">Recreated HTML/CSS M3 Banner</div>
+            <p class="text-xs mt-0.5" style="color:var(--m3-sec);">Community, VIP uploads, presets &amp; member downloads.</p>
+          </div>
+          <div class="p-4 rounded-lg" style="background:var(--m3-surface); border-left:4px solid #CCEA08;">
+            <div class="font-mono text-xs font-bold" style="color:#CCEA08;">04. RESOURCES — #CCEA08 ACID VOLT</div>
+            <div class="text-sm font-bold mt-1">Original Volt Banner 3</div>
+            <p class="text-xs mt-0.5" style="color:var(--m3-sec);">"BIG IDEAS. BOLD CONTENT." + M3FIRST10 promo kits.</p>
+          </div>
+          <div class="p-4 rounded-lg" style="background:var(--m3-surface); border-left:4px solid #027DEE;">
+            <div class="font-mono text-xs font-bold" style="color:#027DEE;">05. SERVICES &amp; CONTACT — #027DEE BLUE</div>
+            <div class="text-sm font-bold mt-1">Original Royal Blue Banner 4</div>
+            <p class="text-xs mt-0.5" style="color:var(--m3-sec);">"YOUR VISION. OUR CREATION." + booking &amp; quote form.</p>
+          </div>
+          <div class="p-4 rounded-lg" style="background:var(--m3-surface); border-left:4px solid #FF7A00;">
+            <div class="font-mono text-xs font-bold" style="color:#FF7A00;">06. BLOG / ABOUT / NEW PAGES</div>
+            <div class="text-sm font-bold mt-1">Dynamic M3 Banner Engine</div>
+            <p class="text-xs mt-0.5" style="color:var(--m3-sec);">Pick any custom hex in WordPress &amp; banner updates live!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const pageConfig = {
+        home: {
+          accent: '#EE242B', ink: '#FFFFFF',
+          heading: 'CURRENTLY VIEWING: HOME PAGE (M3 RED #EE242B)',
+          badge: 'BANNER: ORIGINAL UPLOADED RED BANNER 1',
+          type: 'img', src: './assets/banner-1-red.jpg',
+          eyebrow: 'M3 FLAGSHIP STUDIO',
+          bodyTitle: 'WE CREATE VISUALS THAT HIT DIFFERENT.',
+          cta: 'OUR SERVICES ›',
+          cards: [
+            ['01 // FILM', 'Commercial & Music Videos', '4K cinema production, directing & color grading.'],
+            ['02 // WEB', 'Custom WordPress Flagships', 'High-impact dark studio sites & creator hubs.'],
+            ['03 // SOUND', 'Music & Audio Production', 'Original beats, mixing, mastering & sound design.']
+          ]
+        },
+        portfolio: {
+          accent: '#9D2BFF', ink: '#FFFFFF',
+          heading: 'CURRENTLY VIEWING: PORTFOLIO PAGE (ORIGINAL PURPLE #9D2BFF)',
+          badge: 'BANNER: ORIGINAL UPLOADED PURPLE BANNER 2',
+          type: 'img', src: './assets/banner-2-purple.jpg',
+          eyebrow: 'SELECTED CASE STUDIES',
+          bodyTitle: 'VISUALS THAT SPEAK. BRANDING THAT STICKS.',
+          cta: 'BOOK A SHOOT ›',
+          cards: [
+            ['MUSIC VIDEO', 'Nightfall Street Cinema Visual', 'Anamorphic lens package + custom purple neon grade.'],
+            ['BRAND IDENTITY', 'Crown Streetwear Capsule', 'Logo lockup, hoodie graphics & lookbook direction.'],
+            ['WEB REDESIGN', 'Independent Artist Hub', 'Custom WordPress build with streaming & merch.']
+          ]
+        },
+        hub: {
+          accent: '#00FF66', ink: '#050507',
+          heading: 'CURRENTLY VIEWING: CREATOR HUB (NEON GREEN #00FF66)',
+          badge: 'BANNER: RECREATED LIVE HTML/CSS M3 BANNER ENGINE',
+          type: 'css',
+          bannerHtmlTitle: 'CREATOR HUB.<br/><span style="color:var(--page-accent);">CONNECT &amp; LEVEL UP.</span>',
+          bannerSub: 'EXCLUSIVE DOWNLOADS • TUTORIALS • COMMUNITY FEEDBACK • VIP DROPS',
+          box1: 'MEMBERSHIP PERKS', box2: '50+ FREE ASSETS.', box3: 'EARLY ACCESS DROPS',
+          eyebrow: 'WELCOME TO THE HUB',
+          bodyTitle: 'CONNECT. LEARN. SHARE. GROW.',
+          cta: 'JOIN THE HUB FREE ›',
+          cards: [
+            ['VIP DOWNLOADS', 'Members-Only LUT & SFX Vault', 'Instant access to studio grading LUTs & transition packs.'],
+            ['COMMUNITY', 'Creator Feedback & Collab Rooms', 'Share cuts, get mix notes, and team up with artists.'],
+            ['WORKSHOPS', 'Behind-The-Scenes Breakdowns', 'Lighting diagrams, camera rigs & WordPress teardowns.']
+          ]
+        },
+        resources: {
+          accent: '#CCEA08', ink: '#050507',
+          heading: 'CURRENTLY VIEWING: RESOURCES PAGE (ACID VOLT #CCEA08)',
+          badge: 'BANNER: ORIGINAL UPLOADED VOLT BANNER 3',
+          type: 'img', src: './assets/banner-3-volt.jpg',
+          eyebrow: 'FREE DOWNLOADS & KITS',
+          bodyTitle: 'BIG IDEAS. BOLD CONTENT. REAL IMPACT.',
+          cta: 'CLAIM 10% OFF (M3FIRST10) ›',
+          cards: [
+            ['FREE LUT PACK', '500T Cinema Color LUTs', '12 film-stock color grading .CUBE LUTs.'],
+            ['TEMPLATE KIT', 'Social Reel & Cover Art Templates', 'Vertical title safe-zones & release covers.'],
+            ['CHECKLIST', 'Pre-Production Shoot Blueprint', 'Shot list, call sheet & budget planner template.']
+          ]
+        },
+        services: {
+          accent: '#027DEE', ink: '#FFFFFF',
+          heading: 'CURRENTLY VIEWING: SERVICES & CONTACT (ROYAL BLUE #027DEE)',
+          badge: 'BANNER: ORIGINAL UPLOADED BLUE BANNER 4',
+          type: 'img', src: './assets/banner-4-blue.jpg',
+          eyebrow: 'CAPABILITIES & BOOKING',
+          bodyTitle: 'YOUR VISION. OUR CREATION.',
+          cta: 'REQUEST CUSTOM QUOTE ›',
+          cards: [
+            ['PACKAGE 01', 'Full Video Production', 'Concept, shoot, edit, color grade & sound mix.'],
+            ['PACKAGE 02', 'Website + Brand System', 'Custom WordPress theme, logo system & launch.'],
+            ['PACKAGE 03', 'Monthly Creator Retainer', 'Ongoing reels, social visuals & content strategy.']
+          ]
+        },
+        blog: {
+          accent: '#FF7A00', ink: '#050507',
+          heading: 'CURRENTLY VIEWING: BLOG / INSIGHTS (DYNAMIC BANNER DEMO #FF7A00)',
+          badge: 'BANNER: AUTO-GENERATED HTML/CSS M3 BANNER FOR NEW PAGES',
+          type: 'css',
+          bannerHtmlTitle: 'IDEAS &amp; INSIGHTS.<br/><span style="color:var(--page-accent);">REAL TALK FOR CREATORS.</span>',
+          bannerSub: 'PRODUCTION GUIDES • GEAR BENCHMARKS • AI & WEB WORKFLOWS',
+          box1: 'EDITORIAL DESK', box2: '38+ FIELD GUIDES.', box3: 'UPDATED WEEKLY',
+          eyebrow: 'LATEST ARTICLES',
+          bodyTitle: 'IDEAS. TOOLS. INSIGHTS.',
+          cta: 'SUBSCRIBE TO DISPATCH ›',
+          cards: [
+            ['PRODUCTION', 'How to Plan a Video Shoot on a Budget', 'Getting cinema lighting & clean audio without overspending.'],
+            ['WEB & TECH', 'My Favorite AI & Web Tools Right Now', 'The exact software stack powering MILEYM3DIA.'],
+            ['AUDIO', 'Layering Analog Textures in Music', 'Depth, width & drum bus saturation techniques.']
+          ]
+        }
+      };
+
+      const body = document.body;
+      const simHeading = document.getElementById('simHeading');
+      const simBadge = document.getElementById('simBadge');
+      const imgBanner = document.getElementById('simImgBanner');
+      const cssBanner = document.getElementById('simCssBanner');
+      const cssTitle = document.getElementById('cssBannerTitle');
+      const cssSub = document.getElementById('cssBannerSub');
+      const box1 = document.getElementById('cssBoxLine1');
+      const box2 = document.getElementById('cssBoxLine2');
+      const box3 = document.getElementById('cssBoxLine3');
+      const eyebrow = document.getElementById('bodyEyebrow');
+      const bodyTitle = document.getElementById('bodyTitle');
+      const primaryBtn = document.getElementById('bodyPrimaryBtn');
+      const cardsWrap = document.getElementById('bodyCards');
+      const tabs = document.querySelectorAll('#simTabs .page-tab');
+      const navItems = document.querySelectorAll('#innerNav span');
+
+      function renderPage(key) {
+        const d = pageConfig[key];
+        body.style.setProperty('--page-accent', d.accent);
+        body.style.setProperty('--page-accent-ink', d.ink);
+        simHeading.textContent = d.heading;
+        simBadge.textContent = d.badge;
+
+        if (d.type === 'img') {
+          imgBanner.src = d.src;
+          imgBanner.style.display = 'block';
+          cssBanner.style.display = 'none';
+        } else {
+          imgBanner.style.display = 'none';
+          cssBanner.style.display = 'grid';
+          cssBanner.style.setProperty('--banner-color', d.accent);
+          cssTitle.innerHTML = d.bannerHtmlTitle;
+          cssSub.textContent = d.bannerSub;
+          box1.textContent = d.box1;
+          box2.textContent = d.box2;
+          box3.textContent = d.box3;
+        }
+
+        eyebrow.textContent = d.eyebrow;
+        bodyTitle.textContent = d.bodyTitle;
+        primaryBtn.textContent = d.cta;
+
+        cardsWrap.innerHTML = d.cards.map(function (c) {
+          return '<article class="p-4 rounded-lg flex flex-col justify-between gap-4" style="background:var(--m3-surface); border:1px solid var(--m3-border);">' +
+            '<div><span class="px-2 py-0.5 rounded font-mono text-xs font-bold" style="background:color-mix(in srgb, var(--page-accent) 18%, transparent); color:var(--page-accent);">' + c[0] + '</span>' +
+            '<div class="font-bold mt-2.5">' + c[1] + '</div>' +
+            '<p class="text-xs mt-1" style="color:var(--m3-sec);">' + c[2] + '</p></div>' +
+            '<div class="flex justify-between pt-2 mono-xs" style="border-top:1px solid var(--m3-border);"><span>MILEYM3DIA</span><span style="color:var(--page-accent);">→</span></div>' +
+          '</article>';
+        }).join('');
+
+        navItems.forEach(function (n) {
+          if (n.getAttribute('data-nav') === key) {
+            n.style.color = '#FFFFFF';
+            n.style.borderBottom = '2px solid var(--page-accent)';
+            n.style.paddingBottom = '2px';
+          } else {
+            n.style.color = '';
+            n.style.borderBottom = 'none';
+          }
+        });
+      }
+
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          tabs.forEach(function (x) { x.classList.remove('is-active'); });
+          t.classList.add('is-active');
+          renderPage(t.getAttribute('data-page'));
+        });
+      });
+
+      renderPage('home');
+    })();
+  </script>
+</body>
+</html>

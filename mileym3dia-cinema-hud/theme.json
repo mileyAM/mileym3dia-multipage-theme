@@ -1,0 +1,53 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "820px",
+      "wideSize": "1180px"
+    },
+    "color": {
+      "defaultPalette": false,
+      "palette": [
+        { "slug": "obsidian", "color": "#060608", "name": "Obsidian Dark (#060608)" },
+        { "slug": "surface", "color": "#0C0C12", "name": "HUD Surface (#0C0C12)" },
+        { "slug": "m3-red", "color": "#FF2825", "name": "M3 Studio Red (#FF2825)" },
+        { "slug": "m3-blue", "color": "#0088FF", "name": "Creator Hub Blue (#0088FF)" },
+        { "slug": "m3-green", "color": "#00DF59", "name": "Insights Green (#00DF59)" },
+        { "slug": "editorial-white", "color": "#FFFFFF", "name": "Editorial White (#FFFFFF)" },
+        { "slug": "film-amber", "color": "#E6A700", "name": "Kodak 500T Amber (#E6A700)" }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "fontFamily": "'Syne', -apple-system, BlinkMacSystemFont, sans-serif",
+          "slug": "display",
+          "name": "Syne Display"
+        },
+        {
+          "fontFamily": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+          "slug": "sans",
+          "name": "Inter Sans"
+        },
+        {
+          "fontFamily": "'JetBrains Mono', monospace",
+          "slug": "mono",
+          "name": "JetBrains Mono HUD"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "#060608",
+      "text": "#FFFFFF"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--sans)",
+      "fontSize": "1rem",
+      "lineHeight": "1.6"
+    }
+  }
+}

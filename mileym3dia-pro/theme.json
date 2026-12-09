@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "820px",
+      "wideSize": "1220px"
+    },
+    "color": {
+      "defaultPalette": false,
+      "palette": [
+        { "slug": "obsidian", "color": "#050507", "name": "Banner Pitch Black" },
+        { "slug": "surface", "color": "#0B0B10", "name": "Studio Surface" },
+        { "slug": "m3-red", "color": "#EE242B", "name": "Official M3 Red" },
+        { "slug": "m3-volt", "color": "#CCEA08", "name": "Banner Acid Volt" },
+        { "slug": "m3-blue", "color": "#027DEE", "name": "Banner Cobalt Blue" },
+        { "slug": "editorial-white", "color": "#FFFFFF", "name": "Editorial White" }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "fontFamily": "'Barlow Condensed', 'Arial Narrow', sans-serif",
+          "slug": "display",
+          "name": "Barlow Condensed"
+        },
+        {
+          "fontFamily": "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
+          "slug": "sans",
+          "name": "Plus Jakarta Sans"
+        },
+        {
+          "fontFamily": "'JetBrains Mono', monospace",
+          "slug": "mono",
+          "name": "JetBrains Mono"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "#050507",
+      "text": "#FFFFFF"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--sans)",
+      "fontSize": "1rem",
+      "lineHeight": "1.62"
+    }
+  }
+}

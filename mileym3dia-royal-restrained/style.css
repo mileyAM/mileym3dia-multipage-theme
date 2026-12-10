@@ -446,18 +446,6 @@ html[data-palette="light-ice-royal"] .rs-brand-mark--auto-plate {
   flex-shrink: 0;
 }
 
-.rs-palette-select {
-  background: var(--bg-card);
-  border: 1px solid var(--border-royal);
-  border-radius: var(--radius-sm);
-  padding: 0.4rem 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  color: var(--text-primary);
-  cursor: pointer;
-}
-
 .rs-nav-toggle {
   display: none;
   align-items: center;

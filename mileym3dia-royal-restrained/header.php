@@ -13,9 +13,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-$m3_palette       = m3_royal_active_palette();
-$m3_show_pal_bar  = (bool) get_theme_mod( 'm3_royal_show_palette_bar', true );
-$m3_cta_label     = get_theme_mod( 'm3_royal_header_cta', 'Get a Quote ›' );
+$m3_palette   = m3_royal_active_palette();
+$m3_cta_label = get_theme_mod( 'm3_royal_header_cta', 'Get a Quote ›' );
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?> data-palette="<?php echo esc_attr( $m3_palette ); ?>">
@@ -49,18 +48,6 @@ $m3_cta_label     = get_theme_mod( 'm3_royal_header_cta', 'Get a Quote ›' );
 		</nav>
 
 		<div class="rs-header-actions">
-			<?php if ( $m3_show_pal_bar ) : ?>
-				<label class="screen-reader-text" for="rs-palette-switcher"><?php esc_html_e( 'Color Palette', 'mileym3dia-royal-restrained' ); ?></label>
-				<select id="rs-palette-switcher" class="rs-palette-select" data-rs-palette-select>
-					<option value="royal-red-volt" <?php selected( $m3_palette, 'royal-red-volt' ); ?>><?php esc_html_e( 'Royal + Red + Volt', 'mileym3dia-royal-restrained' ); ?></option>
-					<option value="royal-volt-only" <?php selected( $m3_palette, 'royal-volt-only' ); ?>><?php esc_html_e( 'Royal + Volt', 'mileym3dia-royal-restrained' ); ?></option>
-					<option value="royal-red-only" <?php selected( $m3_palette, 'royal-red-only' ); ?>><?php esc_html_e( 'Royal + Red', 'mileym3dia-royal-restrained' ); ?></option>
-					<option value="obsidian-dark" <?php selected( $m3_palette, 'obsidian-dark' ); ?>><?php esc_html_e( 'Pitch Obsidian', 'mileym3dia-royal-restrained' ); ?></option>
-					<option value="light-ice-red" <?php selected( $m3_palette, 'light-ice-red' ); ?>><?php esc_html_e( 'Light Ice + Red', 'mileym3dia-royal-restrained' ); ?></option>
-					<option value="light-ice-royal" <?php selected( $m3_palette, 'light-ice-royal' ); ?>><?php esc_html_e( 'Light Ice + Royal', 'mileym3dia-royal-restrained' ); ?></option>
-				</select>
-			<?php endif; ?>
-
 			<a class="btn btn-secondary btn-sm" href="<?php echo esc_url( m3_royal_page_url( 'contact' ) ); ?>">
 				<?php echo esc_html( $m3_cta_label ); ?>
 			</a>

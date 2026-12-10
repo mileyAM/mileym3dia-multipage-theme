@@ -83,16 +83,6 @@ function m3_royal_customize_register( $wp_customize ) {
 		)
 	);
 
-	$wp_customize->add_setting( 'm3_royal_show_palette_bar', array( 'default' => true, 'sanitize_callback' => 'm3_royal_sanitize_checkbox' ) );
-	$wp_customize->add_control(
-		'm3_royal_show_palette_bar',
-		array(
-			'label'   => __( 'Show Palette Switcher in Header', 'mileym3dia-royal-restrained' ),
-			'section' => 'm3_royal_palette_section',
-			'type'    => 'checkbox',
-		)
-	);
-
 	$wp_customize->add_setting( 'm3_royal_custom_primary', array( 'default' => '', 'sanitize_callback' => 'sanitize_hex_color' ) );
 	$wp_customize->add_control(
 		new WP_Customize_Color_Control(

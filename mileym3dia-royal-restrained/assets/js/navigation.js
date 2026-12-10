@@ -1,45 +1,13 @@
 /**
- * MILEYM3DIA Royal Studio — Palette Switcher, Mobile Navigation & Category Filters
+ * MILEYM3DIA Royal Studio — Mobile Navigation, Light-Mode Logo Sync & Category Filters
  */
 (function () {
   'use strict';
 
-  var htmlEl = document.documentElement;
-  var paletteSelect = document.querySelector('[data-rs-palette-select]');
-
-  function syncLogoForPalette(pal) {
-    var isLight = pal.indexOf('light-') === 0;
+  var pal = document.documentElement.getAttribute('data-palette') || '';
+  if (pal.indexOf('light-') === 0) {
     document.querySelectorAll('img[data-dark-src][data-light-src]').forEach(function (img) {
-      img.src = isLight ? img.getAttribute('data-light-src') : img.getAttribute('data-dark-src');
-    });
-  }
-
-  function applyPalette(pal, persist) {
-    htmlEl.setAttribute('data-palette', pal);
-    if (paletteSelect && paletteSelect.value !== pal) {
-      paletteSelect.value = pal;
-    }
-    syncLogoForPalette(pal);
-    if (persist) {
-      try {
-        localStorage.setItem('m3_royal_palette', pal);
-      } catch (e) {}
-    }
-  }
-
-  // Only restore localStorage palette if no explicit ?palette= query param is present
-  if (window.location.search.indexOf('palette=') === -1) {
-    try {
-      var saved = localStorage.getItem('m3_royal_palette');
-      if (saved) {
-        applyPalette(saved, false);
-      }
-    } catch (e) {}
-  }
-
-  if (paletteSelect) {
-    paletteSelect.addEventListener('change', function () {
-      applyPalette(paletteSelect.value, true);
+      img.src = img.getAttribute('data-light-src');
     });
   }
 

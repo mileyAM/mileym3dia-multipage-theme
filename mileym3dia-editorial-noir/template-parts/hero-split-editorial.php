@@ -55,12 +55,12 @@ $m3_booking = get_theme_mod( 'm3_noir_booking_status', 'Studio Booking Open' );
 
 			<div class="en-stats-row">
 				<div>
-					<div class="en-stat-num">240+</div>
-					<span class="meta-label"><?php esc_html_e( 'Vetted Tools & Kits', 'mileym3dia-editorial-noir' ); ?></span>
+					<div class="en-stat-num"><?php echo esc_html( get_theme_mod( 'm3_noir_hero_stat1_val', 'Film · Web · Sound' ) ); ?></div>
+					<span class="meta-label"><?php echo esc_html( get_theme_mod( 'm3_noir_hero_stat1_lbl', 'Full-Service Production' ) ); ?></span>
 				</div>
 				<div>
-					<div class="en-stat-num">38</div>
-					<span class="meta-label"><?php esc_html_e( 'Editorial Deep-Dives', 'mileym3dia-editorial-noir' ); ?></span>
+					<div class="en-stat-num"><?php echo esc_html( get_theme_mod( 'm3_noir_hero_stat2_val', 'Custom WP' ) ); ?></div>
+					<span class="meta-label"><?php echo esc_html( get_theme_mod( 'm3_noir_hero_stat2_lbl', 'Fast, Responsive Builds' ) ); ?></span>
 				</div>
 				<div>
 					<div class="en-stat-num"><?php echo esc_html( gmdate( 'Y' ) ); ?></div>
@@ -69,7 +69,7 @@ $m3_booking = get_theme_mod( 'm3_noir_booking_status', 'Studio Booking Open' );
 			</div>
 		</div>
 
-		<aside class="en-spotlight-card" aria-label="<?php esc_attr_e( 'Featured Studio Reel', 'mileym3dia-editorial-noir' ); ?>">
+		<aside class="en-spotlight-card" aria-label="<?php esc_attr_e( 'Featured Studio Work', 'mileym3dia-editorial-noir' ); ?>">
 			<div class="en-card-top-meta" style="margin-bottom: 0;">
 				<span class="meta-label"><?php esc_html_e( 'Spotlight Feature', 'mileym3dia-editorial-noir' ); ?></span>
 				<span class="badge badge-curated"><?php esc_html_e( 'Featured Work', 'mileym3dia-editorial-noir' ); ?></span>
@@ -85,8 +85,8 @@ $m3_booking = get_theme_mod( 'm3_noir_booking_status', 'Studio Booking Open' );
 
 			<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem;">
 				<div>
-					<div class="type-h4"><?php esc_html_e( 'The Independent Studio & Web Stack', 'mileym3dia-editorial-noir' ); ?></div>
-					<span class="meta-label"><?php esc_html_e( 'Cinematography, bespoke WordPress & sound', 'mileym3dia-editorial-noir' ); ?></span>
+					<div class="type-h4"><?php echo esc_html( get_theme_mod( 'm3_noir_hero_spotlight_title', 'Commercial Film, Web Design & Original Sound' ) ); ?></div>
+					<span class="meta-label"><?php echo esc_html( get_theme_mod( 'm3_noir_hero_spotlight_sub', 'Explore recent client projects and studio releases' ) ); ?></span>
 				</div>
 				<a class="en-arrow-link" href="<?php echo esc_url( m3_noir_page_url( 'portfolio' ) ); ?>">
 					<?php esc_html_e( 'Open →', 'mileym3dia-editorial-noir' ); ?>

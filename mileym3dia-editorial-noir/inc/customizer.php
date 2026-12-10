@@ -2,9 +2,8 @@
 /**
  * MILEYM3DIA Editorial Noir — WordPress Customizer Configuration
  *
- * Exposes Multi-Hero Layout switching (Full-Bleed Cinema, Split Editorial,
- * Centered Widescreen Stage), Logo sizing & light-mode variant, Default Noir/Paper
- * theme mode, and Studio Contact details in Appearance -> Customize.
+ * Every studio text block, location, contact detail, service item, budget/price tier,
+ * hero metric, and CTA copy is editable directly in Appearance -> Customize.
  *
  * @package mileym3dia-editorial-noir
  */
@@ -47,52 +46,36 @@ function m3_noir_customize_register( $wp_customize ) {
 		'm3_noir_panel',
 		array(
 			'title'       => __( 'MILEYM3DIA Editorial Noir', 'mileym3dia-editorial-noir' ),
-			'description' => __( 'Configure hero layout variants, logo display, Noir/Paper contrast mode, and studio contact details.', 'mileym3dia-editorial-noir' ),
+			'description' => __( 'Edit logo display, hero layouts, services, pricing/budget options, location, and studio copy.', 'mileym3dia-editorial-noir' ),
 			'priority'    => 28,
 		)
 	);
 
-	// 1. Logo & Brand Display Controls (augments native Site Identity -> Logo).
+	// =========================================================================
+	// 1. Logo & Header Controls
+	// =========================================================================
 	$wp_customize->add_section(
 		'm3_noir_brand_section',
 		array(
 			'title'       => __( 'Logo & Header Controls', 'mileym3dia-editorial-noir' ),
-			'description' => __( 'Replace the M3 logo anytime under Site Identity -> Logo, and adjust its sizing or optional light-mode mark here.', 'mileym3dia-editorial-noir' ),
+			'description' => __( 'Swap the M3 logo anytime under Site Identity -> Logo, and adjust sizing or contrast mode here.', 'mileym3dia-editorial-noir' ),
 			'panel'       => 'm3_noir_panel',
 			'priority'    => 10,
 		)
 	);
 
-	$wp_customize->add_setting(
-		'm3_noir_logo_height',
-		array(
-			'default'           => 38,
-			'sanitize_callback' => 'absint',
-		)
-	);
-
+	$wp_customize->add_setting( 'm3_noir_logo_height', array( 'default' => 38, 'sanitize_callback' => 'absint' ) );
 	$wp_customize->add_control(
 		'm3_noir_logo_height',
 		array(
 			'label'       => __( 'Logo Height (px)', 'mileym3dia-editorial-noir' ),
 			'section'     => 'm3_noir_brand_section',
 			'type'        => 'number',
-			'input_attrs' => array(
-				'min'  => 24,
-				'max'  => 68,
-				'step' => 1,
-			),
+			'input_attrs' => array( 'min' => 24, 'max' => 68, 'step' => 1 ),
 		)
 	);
 
-	$wp_customize->add_setting(
-		'm3_noir_show_wordmark',
-		array(
-			'default'           => false,
-			'sanitize_callback' => 'm3_noir_sanitize_checkbox',
-		)
-	);
-
+	$wp_customize->add_setting( 'm3_noir_show_wordmark', array( 'default' => false, 'sanitize_callback' => 'm3_noir_sanitize_checkbox' ) );
 	$wp_customize->add_control(
 		'm3_noir_show_wordmark',
 		array(
@@ -102,72 +85,44 @@ function m3_noir_customize_register( $wp_customize ) {
 		)
 	);
 
-	$wp_customize->add_setting(
-		'm3_noir_light_logo',
-		array(
-			'default'           => '',
-			'sanitize_callback' => 'esc_url_raw',
-		)
-	);
-
+	$wp_customize->add_setting( 'm3_noir_light_logo', array( 'default' => '', 'sanitize_callback' => 'esc_url_raw' ) );
 	$wp_customize->add_control(
 		new WP_Customize_Image_Control(
 			$wp_customize,
 			'm3_noir_light_logo',
 			array(
 				'label'       => __( 'Optional Paper-Light Mode Logo', 'mileym3dia-editorial-noir' ),
-				'description' => __( 'Optional dark-ink logo for Paper Light mode. When empty, the M3 mark automatically renders on a Smoked Obsidian badge plate in Paper mode.', 'mileym3dia-editorial-noir' ),
+				'description' => __( 'Optional dark-ink logo for Paper Light mode. When empty, the M3 mark renders on a dark badge plate in Paper mode.', 'mileym3dia-editorial-noir' ),
 				'section'     => 'm3_noir_brand_section',
 			)
 		)
 	);
 
-	$wp_customize->add_setting(
-		'm3_noir_default_mode',
-		array(
-			'default'           => 'noir',
-			'sanitize_callback' => 'm3_noir_sanitize_select',
-		)
-	);
-
+	$wp_customize->add_setting( 'm3_noir_default_mode', array( 'default' => 'noir', 'sanitize_callback' => 'm3_noir_sanitize_select' ) );
 	$wp_customize->add_control(
 		'm3_noir_default_mode',
 		array(
-			'label'   => __( 'Default Color Contrast Mode', 'mileym3dia-editorial-noir' ),
+			'label'   => __( 'Default Color Mode', 'mileym3dia-editorial-noir' ),
 			'section' => 'm3_noir_brand_section',
 			'type'    => 'select',
 			'choices' => array(
-				'noir'  => __( 'Editorial Noir (Warm Smoked Obsidian Dark)', 'mileym3dia-editorial-noir' ),
-				'paper' => __( 'Editorial Paper (Newsprint Alabaster Light)', 'mileym3dia-editorial-noir' ),
+				'noir'  => __( 'Editorial Noir (Dark)', 'mileym3dia-editorial-noir' ),
+				'paper' => __( 'Editorial Paper (Light)', 'mileym3dia-editorial-noir' ),
 			),
 		)
 	);
 
-	$wp_customize->add_setting(
-		'm3_noir_show_mode_toggle',
-		array(
-			'default'           => true,
-			'sanitize_callback' => 'm3_noir_sanitize_checkbox',
-		)
-	);
-
+	$wp_customize->add_setting( 'm3_noir_show_mode_toggle', array( 'default' => true, 'sanitize_callback' => 'm3_noir_sanitize_checkbox' ) );
 	$wp_customize->add_control(
 		'm3_noir_show_mode_toggle',
 		array(
-			'label'   => __( 'Show Noir / Paper Contrast Switcher in Header', 'mileym3dia-editorial-noir' ),
+			'label'   => __( 'Show Noir / Paper Switcher in Header', 'mileym3dia-editorial-noir' ),
 			'section' => 'm3_noir_brand_section',
 			'type'    => 'checkbox',
 		)
 	);
 
-	$wp_customize->add_setting(
-		'm3_noir_header_cta',
-		array(
-			'default'           => 'Start Inquiry →',
-			'sanitize_callback' => 'sanitize_text_field',
-		)
-	);
-
+	$wp_customize->add_setting( 'm3_noir_header_cta', array( 'default' => 'Start Inquiry →', 'sanitize_callback' => 'sanitize_text_field' ) );
 	$wp_customize->add_control(
 		'm3_noir_header_cta',
 		array(
@@ -177,25 +132,20 @@ function m3_noir_customize_register( $wp_customize ) {
 		)
 	);
 
-	// 2. Multi-Hero Configuration Section.
+	// =========================================================================
+	// 2. Multi-Hero Configuration & Metrics
+	// =========================================================================
 	$wp_customize->add_section(
 		'm3_noir_hero_section',
 		array(
-			'title'       => __( 'Multi-Hero Configuration', 'mileym3dia-editorial-noir' ),
-			'description' => __( 'Switch your homepage hero layout anytime between Full-Bleed Cinema, Split Editorial + Search, or Centered Widescreen Stage.', 'mileym3dia-editorial-noir' ),
+			'title'       => __( 'Multi-Hero Layout & Copy', 'mileym3dia-editorial-noir' ),
+			'description' => __( 'Switch between Full-Bleed Cinema, Split Editorial + Search, or Centered Stage, and customize all hero headlines and stats.', 'mileym3dia-editorial-noir' ),
 			'panel'       => 'm3_noir_panel',
 			'priority'    => 20,
 		)
 	);
 
-	$wp_customize->add_setting(
-		'm3_noir_hero_variant',
-		array(
-			'default'           => 'full-bleed',
-			'sanitize_callback' => 'm3_noir_sanitize_select',
-		)
-	);
-
+	$wp_customize->add_setting( 'm3_noir_hero_variant', array( 'default' => 'full-bleed', 'sanitize_callback' => 'm3_noir_sanitize_select' ) );
 	$wp_customize->add_control(
 		'm3_noir_hero_variant',
 		array(
@@ -204,144 +154,231 @@ function m3_noir_customize_register( $wp_customize ) {
 			'type'    => 'select',
 			'choices' => array(
 				'full-bleed'      => __( '1. Full-Bleed Cinema Hero (100vw Edge-to-Edge)', 'mileym3dia-editorial-noir' ),
-				'split-editorial' => __( '2. Split Editorial + Directory Search Hero', 'mileym3dia-editorial-noir' ),
+				'split-editorial' => __( '2. Split Editorial + Search Hero', 'mileym3dia-editorial-noir' ),
 				'editorial-stage' => __( '3. Centered Editorial Masthead + 21:9 Stage', 'mileym3dia-editorial-noir' ),
 			),
 		)
 	);
 
-	$wp_customize->add_setting(
-		'm3_noir_hero_image',
-		array(
-			'default'           => '',
-			'sanitize_callback' => 'esc_url_raw',
-		)
-	);
-
+	$wp_customize->add_setting( 'm3_noir_hero_image', array( 'default' => '', 'sanitize_callback' => 'esc_url_raw' ) );
 	$wp_customize->add_control(
 		new WP_Customize_Image_Control(
 			$wp_customize,
 			'm3_noir_hero_image',
 			array(
-				'label'       => __( 'Hero Visual / Full-Bleed Backdrop', 'mileym3dia-editorial-noir' ),
-				'description' => __( 'Leave blank to use the built-in Editorial Noir studio photography.', 'mileym3dia-editorial-noir' ),
-				'section'     => 'm3_noir_hero_section',
+				'label'   => __( 'Hero Visual / Full-Bleed Backdrop', 'mileym3dia-editorial-noir' ),
+				'section' => 'm3_noir_hero_section',
 			)
 		)
 	);
 
-	$hero_copy_fields = array(
-		'm3_noir_hero_eyebrow'     => array(
-			'label'   => __( 'Hero Eyebrow Label', 'mileym3dia-editorial-noir' ),
-			'default' => 'CREATIVE MEDIA STUDIO & CURATED INDEX',
-		),
-		'm3_noir_hero_title_start' => array(
-			'label'   => __( 'Hero Headline (Opening)', 'mileym3dia-editorial-noir' ),
-			'default' => 'Where creative',
-		),
-		'm3_noir_hero_title_serif' => array(
-			'label'   => __( 'Hero Headline (Italic Serif Word)', 'mileym3dia-editorial-noir' ),
-			'default' => 'studios',
-		),
-		'm3_noir_hero_title_end'   => array(
-			'label'   => __( 'Hero Headline (Closing)', 'mileym3dia-editorial-noir' ),
-			'default' => '& essential tools converge.',
-		),
-		'm3_noir_hero_summary'     => array(
-			'label'   => __( 'Hero Lead Paragraph', 'mileym3dia-editorial-noir' ),
-			'default' => 'MILEYM3DIA crafts cinema-grade video productions, custom WordPress platforms, original sound design, and field-tested digital utilities for independent builders.',
-		),
-		'm3_noir_booking_status'   => array(
-			'label'   => __( 'Live Studio Availability Badge', 'mileym3dia-editorial-noir' ),
-			'default' => 'Studio Booking Open',
-		),
+	$hero_fields = array(
+		'm3_noir_hero_eyebrow'         => array( 'Hero Eyebrow Label', 'CREATIVE MEDIA STUDIO & RESOURCE HUB' ),
+		'm3_noir_hero_title_start'     => array( 'Hero Headline (Opening)', 'Where creative' ),
+		'm3_noir_hero_title_serif'     => array( 'Hero Headline (Italic Serif Word)', 'studios' ),
+		'm3_noir_hero_title_end'       => array( 'Hero Headline (Closing)', '& essential tools converge.' ),
+		'm3_noir_hero_summary'         => array( 'Hero Lead Paragraph', 'MILEYM3DIA produces commercial video, custom WordPress websites, original music, and practical creative tools.' ),
+		'm3_noir_booking_status'       => array( 'Booking Status Badge', 'Studio Booking Open' ),
+		'm3_noir_hero_stat1_val'       => array( 'Hero Highlight 1 (Value)', 'Film · Web · Sound' ),
+		'm3_noir_hero_stat1_lbl'       => array( 'Hero Highlight 1 (Label)', 'Full-Service Production' ),
+		'm3_noir_hero_stat2_val'       => array( 'Hero Highlight 2 (Value)', 'Custom WP' ),
+		'm3_noir_hero_stat2_lbl'       => array( 'Hero Highlight 2 (Label)', 'Fast, Responsive Builds' ),
+		'm3_noir_hero_stat3_val'       => array( 'Hero Highlight 3 (Value)', 'Creator Hub' ),
+		'm3_noir_hero_stat3_lbl'       => array( 'Hero Highlight 3 (Label)', 'LUTs, Kits & Templates' ),
+		'm3_noir_hero_spotlight_title' => array( 'Split/Stage Feature Caption Title', 'Commercial Film, Web Design & Original Sound' ),
+		'm3_noir_hero_spotlight_sub'   => array( 'Split/Stage Feature Caption Subtitle', 'Explore recent client projects and studio releases' ),
 	);
 
-	foreach ( $hero_copy_fields as $field_id => $cfg ) {
-		$wp_customize->add_setting(
-			$field_id,
-			array(
-				'default'           => $cfg['default'],
-				'sanitize_callback' => 'sanitize_text_field',
-			)
-		);
-
+	foreach ( $hero_fields as $fid => $finfo ) {
+		$wp_customize->add_setting( $fid, array( 'default' => $finfo[1], 'sanitize_callback' => 'sanitize_text_field' ) );
 		$wp_customize->add_control(
-			$field_id,
+			$fid,
 			array(
-				'label'   => $cfg['label'],
+				'label'   => $finfo[0],
 				'section' => 'm3_noir_hero_section',
 				'type'    => 'text',
 			)
 		);
 	}
 
-	// 3. Studio Contact & Socials Section.
+	// =========================================================================
+	// 3. Services & Pricing / Timelines (Editable in WP Admin)
+	// =========================================================================
 	$wp_customize->add_section(
-		'm3_noir_contact_section',
+		'm3_noir_services_section',
 		array(
-			'title'    => __( 'Studio Contact & Dispatch', 'mileym3dia-editorial-noir' ),
-			'panel'    => 'm3_noir_panel',
-			'priority' => 30,
+			'title'       => __( 'Services, Pricing & Timelines', 'mileym3dia-editorial-noir' ),
+			'description' => __( 'Edit service titles, deliverables (comma-separated), descriptions, and your own pricing or turnaround labels.', 'mileym3dia-editorial-noir' ),
+			'panel'       => 'm3_noir_panel',
+			'priority'    => 25,
 		)
 	);
 
-	$contact_fields = array(
-		'm3_noir_email'    => array(
-			'label'    => __( 'Studio Inquiry Email', 'mileym3dia-editorial-noir' ),
-			'default'  => 'hello@mileym3dia.com',
-			'sanitize' => 'sanitize_email',
-		),
-		'm3_noir_location' => array(
-			'label'   => __( 'Studio Location Line', 'mileym3dia-editorial-noir' ),
-			'default' => 'Los Angeles, CA · Remote Worldwide',
-		),
-		'm3_noir_hours'    => array(
-			'label'   => __( 'Response Window', 'mileym3dia-editorial-noir' ),
-			'default' => 'Mon–Fri · Replies within 1 business day',
-		),
+	$svc_headers = array(
+		'm3_noir_services_eyebrow' => array( 'Services Eyebrow', 'What We Do' ),
+		'm3_noir_services_title'   => array( 'Services Heading', 'Services & Capabilities' ),
+		'm3_noir_services_intro'   => array( 'Services Intro Text', 'We partner with brands, artists, and creators to deliver video production, custom websites, and original sound.' ),
 	);
 
-	foreach ( $contact_fields as $cid => $ccfg ) {
-		$wp_customize->add_setting(
-			$cid,
-			array(
-				'default'           => $ccfg['default'],
-				'sanitize_callback' => isset( $ccfg['sanitize'] ) ? $ccfg['sanitize'] : 'sanitize_text_field',
-			)
-		);
-
+	foreach ( $svc_headers as $shid => $shinfo ) {
+		$wp_customize->add_setting( $shid, array( 'default' => $shinfo[1], 'sanitize_callback' => 'sanitize_text_field' ) );
 		$wp_customize->add_control(
-			$cid,
+			$shid,
 			array(
-				'label'   => $ccfg['label'],
-				'section' => 'm3_noir_contact_section',
+				'label'   => $shinfo[0],
+				'section' => 'm3_noir_services_section',
 				'type'    => 'text',
 			)
 		);
 	}
+
+	$service_defaults = array(
+		1 => array(
+			'title' => 'Visual Identity & Design Systems',
+			'tags'  => 'Logo Systems, Color & Type, Brand Guidelines',
+			'desc'  => 'Cohesive brand identities built for clarity across print, social, and web.',
+			'cta'   => 'Get a Quote →',
+		),
+		2 => array(
+			'title' => 'Custom WordPress Web Design',
+			'tags'  => 'Bespoke Themes, Mobile-First UX, Fast Performance',
+			'desc'  => 'Clean, easy-to-manage WordPress websites engineered without bloated page builders.',
+			'cta'   => 'Get a Quote →',
+		),
+		3 => array(
+			'title' => 'Commercial Video & Original Sound',
+			'tags'  => '4K Video Production, Color Grading, Original Music & Mix',
+			'desc'  => 'On-location shooting, editing, custom music scoring, and sound design under one roof.',
+			'cta'   => 'Get a Quote →',
+		),
+		4 => array(
+			'title' => 'Resource Hubs & Digital Storefronts',
+			'tags'  => 'Searchable Libraries, Digital Downloads, Member Access',
+			'desc'  => 'Custom directories, creator tool hubs, and digital product storefronts built on WordPress.',
+			'cta'   => 'Get a Quote →',
+		),
+	);
+
+	foreach ( $service_defaults as $idx => $sdef ) {
+		$wp_customize->add_setting( "m3_noir_svc_{$idx}_title", array( 'default' => $sdef['title'], 'sanitize_callback' => 'sanitize_text_field' ) );
+		$wp_customize->add_control( "m3_noir_svc_{$idx}_title", array( 'label' => "Service {$idx}: Title", 'section' => 'm3_noir_services_section', 'type' => 'text' ) );
+
+		$wp_customize->add_setting( "m3_noir_svc_{$idx}_tags", array( 'default' => $sdef['tags'], 'sanitize_callback' => 'sanitize_text_field' ) );
+		$wp_customize->add_control( "m3_noir_svc_{$idx}_tags", array( 'label' => "Service {$idx}: Deliverables (comma-separated)", 'section' => 'm3_noir_services_section', 'type' => 'text' ) );
+
+		$wp_customize->add_setting( "m3_noir_svc_{$idx}_desc", array( 'default' => $sdef['desc'], 'sanitize_callback' => 'sanitize_textarea_field' ) );
+		$wp_customize->add_control( "m3_noir_svc_{$idx}_desc", array( 'label' => "Service {$idx}: Description", 'section' => 'm3_noir_services_section', 'type' => 'textarea' ) );
+
+		$wp_customize->add_setting( "m3_noir_svc_{$idx}_cta", array( 'default' => $sdef['cta'], 'sanitize_callback' => 'sanitize_text_field' ) );
+		$wp_customize->add_control( "m3_noir_svc_{$idx}_cta", array( 'label' => "Service {$idx}: Price / Button Label", 'section' => 'm3_noir_services_section', 'type' => 'text' ) );
+	}
+
+	// =========================================================================
+	// 4. Studio Contact, Location, Prices & Form Options
+	// =========================================================================
+	$wp_customize->add_section(
+		'm3_noir_contact_section',
+		array(
+			'title'       => __( 'Location, Contact & Form Prices', 'mileym3dia-editorial-noir' ),
+			'description' => __( 'Update your studio email, location, business hours, and the service/budget options shown on the Contact page.', 'mileym3dia-editorial-noir' ),
+			'panel'       => 'm3_noir_panel',
+			'priority'    => 30,
+		)
+	);
+
+	$contact_fields = array(
+		'm3_noir_email'         => array( 'Studio Inquiry Email', 'hello@mileym3dia.com', 'sanitize_email', 'text' ),
+		'm3_noir_location'      => array( 'Studio Location Heading', 'Available Locally & Worldwide', 'sanitize_text_field', 'text' ),
+		'm3_noir_location_desc' => array( 'Studio Location Description', 'Available for on-location video shoots and remote web, branding, and audio collaboration.', 'sanitize_textarea_field', 'textarea' ),
+		'm3_noir_hours'         => array( 'Response Window / Hours', 'Mon–Fri · Replies within 1 business day', 'sanitize_text_field', 'text' ),
+	);
+
+	foreach ( $contact_fields as $cid => $cinfo ) {
+		$wp_customize->add_setting( $cid, array( 'default' => $cinfo[1], 'sanitize_callback' => $cinfo[2] ) );
+		$wp_customize->add_control( $cid, array( 'label' => $cinfo[0], 'section' => 'm3_noir_contact_section', 'type' => $cinfo[3] ) );
+	}
+
+	$wp_customize->add_setting(
+		'm3_noir_service_options',
+		array(
+			'default'           => "Custom WordPress Web Design\nCommercial Video Production\nOriginal Music & Sound Design\nVisual Identity & Branding\nSubmit a Tool to the Index",
+			'sanitize_callback' => 'sanitize_textarea_field',
+		)
+	);
+	$wp_customize->add_control(
+		'm3_noir_service_options',
+		array(
+			'label'       => __( 'Contact Form: Service Options (one per line)', 'mileym3dia-editorial-noir' ),
+			'section'     => 'm3_noir_contact_section',
+			'type'        => 'textarea',
+		)
+	);
+
+	$wp_customize->add_setting( 'm3_noir_show_budget_field', array( 'default' => true, 'sanitize_callback' => 'm3_noir_sanitize_checkbox' ) );
+	$wp_customize->add_control(
+		'm3_noir_show_budget_field',
+		array(
+			'label'   => __( 'Show Budget Range Dropdown on Contact Form', 'mileym3dia-editorial-noir' ),
+			'section' => 'm3_noir_contact_section',
+			'type'    => 'checkbox',
+		)
+	);
+
+	$wp_customize->add_setting(
+		'm3_noir_budget_options',
+		array(
+			'default'           => "Request Custom Quote\nUnder $1,500\n$1,500 – $3,500\n$3,500 – $7,500\n$7,500+",
+			'sanitize_callback' => 'sanitize_textarea_field',
+		)
+	);
+	$wp_customize->add_control(
+		'm3_noir_budget_options',
+		array(
+			'label'       => __( 'Contact Form: Budget / Price Options (one per line)', 'mileym3dia-editorial-noir' ),
+			'section'     => 'm3_noir_contact_section',
+			'type'        => 'textarea',
+		)
+	);
 
 	foreach ( array(
 		'm3_noir_social_youtube'   => __( 'YouTube URL (optional)', 'mileym3dia-editorial-noir' ),
 		'm3_noir_social_instagram' => __( 'Instagram URL (optional)', 'mileym3dia-editorial-noir' ),
 		'm3_noir_social_github'    => __( 'GitHub URL (optional)', 'mileym3dia-editorial-noir' ),
 	) as $sid => $slabel ) {
-		$wp_customize->add_setting(
-			$sid,
-			array(
-				'default'           => '',
-				'sanitize_callback' => 'esc_url_raw',
-			)
-		);
+		$wp_customize->add_setting( $sid, array( 'default' => '', 'sanitize_callback' => 'esc_url_raw' ) );
+		$wp_customize->add_control( $sid, array( 'label' => $slabel, 'section' => 'm3_noir_contact_section', 'type' => 'url' ) );
+	}
 
-		$wp_customize->add_control(
-			$sid,
-			array(
-				'label'   => $slabel,
-				'section' => 'm3_noir_contact_section',
-				'type'    => 'url',
-			)
-		);
+	// =========================================================================
+	// 5. Journal, Newsletter CTA & Footer Copy
+	// =========================================================================
+	$wp_customize->add_section(
+		'm3_noir_editorial_section',
+		array(
+			'title'    => __( 'Journal, CTA Band & Footer Copy', 'mileym3dia-editorial-noir' ),
+			'panel'    => 'm3_noir_panel',
+			'priority' => 35,
+		)
+	);
+
+	$editorial_fields = array(
+		'm3_noir_journal_eyebrow'  => array( 'Journal Eyebrow', 'Studio Journal' ),
+		'm3_noir_journal_title'    => array( 'Journal Heading', 'Latest Articles & Guides' ),
+		'm3_noir_journal_lead'     => array( 'Journal Page Subtitle', 'Notes on video production, web design, branding, sound, and creative workflows.' ),
+		'm3_noir_cta_eyebrow'      => array( 'Bottom CTA Eyebrow', 'Work With Us' ),
+		'm3_noir_cta_title_start'  => array( 'Bottom CTA Headline (Opening)', 'Build something' ),
+		'm3_noir_cta_title_serif'  => array( 'Bottom CTA Headline (Italic Serif)', 'unmistakable' ),
+		'm3_noir_cta_title_end'    => array( 'Bottom CTA Headline (Closing)', '—or join our creative list.' ),
+		'm3_noir_cta_desc'         => array( 'Bottom CTA Description', 'Start a conversation about your next film, website, or brand launch—or get new tools and studio updates in your inbox.' ),
+		'm3_noir_newsletter_title' => array( 'Newsletter Box Title', 'Studio Updates & Free Tools' ),
+		'm3_noir_newsletter_desc'  => array( 'Newsletter Box Description', 'New LUT packs, production guides, and studio notes. Zero spam.' ),
+		'm3_noir_footer_about'     => array( 'Footer About Summary', 'Creative media studio, custom WordPress engineering, and practical tools for creators and brands.' ),
+		'm3_noir_footer_tagline'   => array( 'Footer Bottom Tagline', 'VIDEO · WEB DESIGN · MUSIC · BRANDING' ),
+	);
+
+	foreach ( $editorial_fields as $efid => $einfo ) {
+		$wp_customize->add_setting( $efid, array( 'default' => $einfo[1], 'sanitize_callback' => 'sanitize_text_field' ) );
+		$wp_customize->add_control( $efid, array( 'label' => $einfo[0], 'section' => 'm3_noir_editorial_section', 'type' => 'text' ) );
 	}
 }
 add_action( 'customize_register', 'm3_noir_customize_register' );

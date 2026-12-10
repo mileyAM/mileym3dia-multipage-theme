@@ -18,10 +18,9 @@ get_header();
 		'template-parts/subpage-header',
 		null,
 		array(
-			'eyebrow'   => __( 'Editorial Journal', 'mileym3dia-editorial-noir' ),
-			'title'     => __( 'Field dispatches & studio', 'mileym3dia-editorial-noir' ),
-			'serif'     => __( 'teardowns.', 'mileym3dia-editorial-noir' ),
-			'lead'      => __( 'Essays on design token architecture, dark-mode typography, high-speed WordPress engineering, cinematography, and tactile sound.', 'mileym3dia-editorial-noir' ),
+			'eyebrow'   => get_theme_mod( 'm3_noir_journal_eyebrow', 'Studio Journal' ),
+			'title'     => get_theme_mod( 'm3_noir_journal_title', 'Latest Articles & Guides' ),
+			'lead'      => get_theme_mod( 'm3_noir_journal_lead', 'Notes on video production, web design, branding, sound, and creative workflows.' ),
 			'cta_url'   => m3_noir_page_url( 'directory' ),
 			'cta_label' => __( 'Browse Tool Index →', 'mileym3dia-editorial-noir' ),
 		)

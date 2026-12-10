@@ -124,50 +124,40 @@ $m3_hero_variant = m3_noir_active_hero_variant();
 		</div>
 	</section>
 
-	<!-- 3. Services Offered — Architectural Studio Ledger -->
+	<!-- 3. Services Offered -->
 	<section class="en-section" id="studio-services" aria-labelledby="en-services-heading">
 		<div class="en-container">
 			<div class="en-section-head">
 				<div>
-					<span class="sg-index"><?php esc_html_e( 'Studio Practice', 'mileym3dia-editorial-noir' ); ?></span>
-					<h2 id="en-services-heading" class="type-h2"><?php esc_html_e( 'Services & Capabilities', 'mileym3dia-editorial-noir' ); ?></h2>
+					<span class="sg-index"><?php echo esc_html( get_theme_mod( 'm3_noir_services_eyebrow', 'What We Do' ) ); ?></span>
+					<h2 id="en-services-heading" class="type-h2"><?php echo esc_html( get_theme_mod( 'm3_noir_services_title', 'Services & Capabilities' ) ); ?></h2>
 				</div>
 				<p class="type-body" style="max-width: 44ch;">
-					<?php esc_html_e( 'We partner with media brands, founders, and cultural institutions to ship distinctive film, sound, and WordPress flagship properties.', 'mileym3dia-editorial-noir' ); ?>
+					<?php echo esc_html( get_theme_mod( 'm3_noir_services_intro', 'We partner with brands, artists, and creators to deliver video production, custom websites, and original sound.' ) ); ?>
 				</p>
 			</div>
 
 			<?php
-			$m3_ledger = array(
-				array(
-					'num'   => '[01]',
-					'title' => __( 'Visual Identity & Design Systems', 'mileym3dia-editorial-noir' ),
-					'chips' => array( 'Token Architecture', 'Editorial Art Direction', 'Component Systems' ),
-					'desc'  => __( 'Cohesive multi-mode brand systems engineered from day one for real browser rendering, WCAG contrast, and editorial scale.', 'mileym3dia-editorial-noir' ),
-					'scope' => __( 'Scope 2–4 Wks →', 'mileym3dia-editorial-noir' ),
-				),
-				array(
-					'num'   => '[02]',
-					'title' => __( 'Custom WordPress & Block Engineering', 'mileym3dia-editorial-noir' ),
-					'chips' => array( 'Hybrid / Block Themes', 'Custom Post Types', 'Core Web Vitals 99+' ),
-					'desc'  => __( 'Bespoke, dependency-lean WordPress architectures with self-hosted assets, dynamic permalink resolution, and instant taxonomy filtering.', 'mileym3dia-editorial-noir' ),
-					'scope' => __( 'Scope 4–6 Wks →', 'mileym3dia-editorial-noir' ),
-				),
-				array(
-					'num'   => '[03]',
-					'title' => __( 'Commercial Video & Original Sound', 'mileym3dia-editorial-noir' ),
-					'chips' => array( '4K Cinema Production', '500T Color Grade', 'Original Score & Foley' ),
-					'desc'  => __( 'Principal cinematography, disciplined lighting, custom musical composition, and multi-format deliverables under one creative roof.', 'mileym3dia-editorial-noir' ),
-					'scope' => __( 'Scope 2–5 Wks →', 'mileym3dia-editorial-noir' ),
-				),
-				array(
-					'num'   => '[04]',
-					'title' => __( 'Curated Directories & Resource Hubs', 'mileym3dia-editorial-noir' ),
-					'chips' => array( 'Faceted Search', 'Member Submissions', 'Digital Storefronts' ),
-					'desc'  => __( 'High-utility niche directories, creator tool vaults, and research indexes built to compound authority and community engagement.', 'mileym3dia-editorial-noir' ),
-					'scope' => __( 'Scope 3–6 Wks →', 'mileym3dia-editorial-noir' ),
-				),
+			$m3_svc_defaults = array(
+				1 => array( 'Visual Identity & Design Systems', 'Logo Systems, Color & Type, Brand Guidelines', 'Cohesive brand identities built for clarity across print, social, and web.', 'Get a Quote →' ),
+				2 => array( 'Custom WordPress Web Design', 'Bespoke Themes, Mobile-First UX, Fast Performance', 'Clean, easy-to-manage WordPress websites engineered without bloated page builders.', 'Get a Quote →' ),
+				3 => array( 'Commercial Video & Original Sound', '4K Video Production, Color Grading, Original Music & Mix', 'On-location shooting, editing, custom music scoring, and sound design under one roof.', 'Get a Quote →' ),
+				4 => array( 'Resource Hubs & Digital Storefronts', 'Searchable Libraries, Digital Downloads, Member Access', 'Custom directories, creator tool hubs, and digital product storefronts built on WordPress.', 'Get a Quote →' ),
 			);
+			$m3_ledger = array();
+			foreach ( $m3_svc_defaults as $s_num => $s_def ) {
+				$s_title = get_theme_mod( "m3_noir_svc_{$s_num}_title", $s_def[0] );
+				$s_tags  = array_filter( array_map( 'trim', explode( ',', get_theme_mod( "m3_noir_svc_{$s_num}_tags", $s_def[1] ) ) ) );
+				$s_desc  = get_theme_mod( "m3_noir_svc_{$s_num}_desc", $s_def[2] );
+				$s_cta   = get_theme_mod( "m3_noir_svc_{$s_num}_cta", $s_def[3] );
+				$m3_ledger[] = array(
+					'num'   => sprintf( '[%02d]', $s_num ),
+					'title' => $s_title,
+					'chips' => $s_tags,
+					'desc'  => $s_desc,
+					'scope' => $s_cta,
+				);
+			}
 			?>
 
 			<div class="en-services-ledger">
@@ -196,16 +186,16 @@ $m3_hero_variant = m3_noir_active_hero_variant();
 		</div>
 	</section>
 
-	<!-- 4. Editorial Journal — 3-Column Article Card Grid -->
+	<!-- 4. Studio Journal — 3-Column Article Card Grid -->
 	<section class="en-section" id="editorial-journal" aria-labelledby="en-journal-heading">
 		<div class="en-container">
 			<div class="en-section-head">
 				<div>
-					<span class="sg-index"><?php esc_html_e( 'Editorial Journal', 'mileym3dia-editorial-noir' ); ?></span>
-					<h2 id="en-journal-heading" class="type-h2"><?php esc_html_e( 'Latest Essays & Teardowns', 'mileym3dia-editorial-noir' ); ?></h2>
+					<span class="sg-index"><?php echo esc_html( get_theme_mod( 'm3_noir_journal_eyebrow', 'Studio Journal' ) ); ?></span>
+					<h2 id="en-journal-heading" class="type-h2"><?php echo esc_html( get_theme_mod( 'm3_noir_journal_title', 'Latest Articles & Guides' ) ); ?></h2>
 				</div>
 				<a class="btn btn-secondary btn-sm" href="<?php echo esc_url( m3_noir_page_url( 'blog' ) ); ?>">
-					<?php esc_html_e( 'View Full Archive →', 'mileym3dia-editorial-noir' ); ?>
+					<?php esc_html_e( 'View All Articles →', 'mileym3dia-editorial-noir' ); ?>
 				</a>
 			</div>
 

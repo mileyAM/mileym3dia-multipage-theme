@@ -34,14 +34,14 @@ $m3_work_terms = get_terms(
 			<div class="en-container">
 				<div class="en-hero-fullbleed-copy">
 					<span class="meta-label" style="color: var(--color-primary); font-weight: 700; display: block; margin-bottom: 0.85rem;">
-						<?php esc_html_e( 'Selected Commissions', 'mileym3dia-editorial-noir' ); ?>
+						<?php esc_html_e( 'Selected Work', 'mileym3dia-editorial-noir' ); ?>
 					</span>
 					<h1 class="type-h1" style="color: #F3EFE6; margin-bottom: 1rem;">
-						<?php esc_html_e( 'Flagship films, platforms &', 'mileym3dia-editorial-noir' ); ?>
-						<span class="editorial-serif" style="color: #E4A838;"><?php esc_html_e( 'identities.', 'mileym3dia-editorial-noir' ); ?></span>
+						<?php esc_html_e( 'Featured films, websites &', 'mileym3dia-editorial-noir' ); ?>
+						<span class="editorial-serif" style="color: #E4A838;"><?php esc_html_e( 'brands.', 'mileym3dia-editorial-noir' ); ?></span>
 					</h1>
 					<p class="type-lead" style="max-width: 54ch;">
-						<?php esc_html_e( 'A curated selection of commercial cinema, custom WordPress publishing architectures, and original sound commissions.', 'mileym3dia-editorial-noir' ); ?>
+						<?php esc_html_e( 'Explore recent commercial video shoots, custom WordPress websites, original music, and brand launches.', 'mileym3dia-editorial-noir' ); ?>
 					</p>
 				</div>
 			</div>
@@ -53,7 +53,7 @@ $m3_work_terms = get_terms(
 			<?php if ( ! is_wp_error( $m3_work_terms ) && ! empty( $m3_work_terms ) ) : ?>
 				<div class="filter-bar" style="margin-bottom: 2rem;" data-en-filters="#en-portfolio-grid" role="group" aria-label="<?php esc_attr_e( 'Filter portfolio by discipline', 'mileym3dia-editorial-noir' ); ?>">
 					<button type="button" class="filter-tag is-active" data-filter="all" aria-pressed="true">
-						<?php esc_html_e( 'All Commissions', 'mileym3dia-editorial-noir' ); ?>
+						<?php esc_html_e( 'All Work', 'mileym3dia-editorial-noir' ); ?>
 					</button>
 					<?php foreach ( $m3_work_terms as $wt ) : ?>
 						<button type="button" class="filter-tag" data-filter="<?php echo esc_attr( $wt->slug ); ?>" aria-pressed="false">
@@ -84,7 +84,7 @@ $m3_work_terms = get_terms(
 						$wid     = get_the_ID();
 						$w_terms = get_the_terms( $wid, 'work_discipline' );
 						$w_slugs = array();
-						$w_disc  = __( 'Commission', 'mileym3dia-editorial-noir' );
+						$w_disc  = __( 'Project', 'mileym3dia-editorial-noir' );
 
 						if ( is_array( $w_terms ) && ! empty( $w_terms ) ) {
 							$w_disc = $w_terms[0]->name;

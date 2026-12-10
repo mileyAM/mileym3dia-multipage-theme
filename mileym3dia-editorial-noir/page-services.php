@@ -22,39 +22,39 @@ $m3_contact_url = m3_noir_page_url( 'contact' );
 		'template-parts/subpage-header',
 		null,
 		array(
-			'eyebrow'   => __( 'Capabilities & Commission Scope', 'mileym3dia-editorial-noir' ),
-			'title'     => __( 'Disciplined craft across film, sound &', 'mileym3dia-editorial-noir' ),
+			'eyebrow'   => get_theme_mod( 'm3_noir_services_eyebrow', 'What We Do' ),
+			'title'     => __( 'Crafted across film, sound &', 'mileym3dia-editorial-noir' ),
 			'serif'     => __( 'web.', 'mileym3dia-editorial-noir' ),
-			'lead'      => __( 'Partner with MILEYM3DIA for standalone creative sprints or full-stack flagship launches uniting cinematography, custom WordPress engineering, and original sound.', 'mileym3dia-editorial-noir' ),
+			'lead'      => get_theme_mod( 'm3_noir_services_intro', 'We partner with brands, artists, and creators to deliver video production, custom websites, and original sound.' ),
 			'cta_url'   => $m3_contact_url,
-			'cta_label' => __( 'Request Project Scope →', 'mileym3dia-editorial-noir' ),
+			'cta_label' => __( 'Request a Quote →', 'mileym3dia-editorial-noir' ),
 		)
 	);
 
 	$m3_disciplines = array(
 		array(
-			'badge' => '01 · DESIGN SYSTEMS',
+			'badge' => '01 · ' . __( 'Brand Identity', 'mileym3dia-editorial-noir' ),
 			'style' => 'badge-curated',
-			'title' => __( 'Visual Identity & Editorial Direction', 'mileym3dia-editorial-noir' ),
+			'title' => get_theme_mod( 'm3_noir_svc_1_title', 'Visual Identity & Design Systems' ),
 			'img'   => m3_noir_asset_url( 'images/card-branding.jpg' ),
-			'meta'  => '2–4 WEEKS · TOKENS & BRAND',
-			'desc'  => __( 'Logo marks, multi-mode color architecture, typographic hierarchies, and real-browser HTML/CSS style guides ready for production.', 'mileym3dia-editorial-noir' ),
+			'meta'  => get_theme_mod( 'm3_noir_svc_1_cta', 'Get a Quote →' ),
+			'desc'  => get_theme_mod( 'm3_noir_svc_1_desc', 'Cohesive brand identities built for clarity across print, social, and web.' ),
 		),
 		array(
-			'badge' => '02 · WORDPRESS ENGINEERING',
+			'badge' => '02 · ' . __( 'WordPress Web', 'mileym3dia-editorial-noir' ),
 			'style' => 'badge-verified',
-			'title' => __( 'Bespoke WordPress Themes & Directories', 'mileym3dia-editorial-noir' ),
+			'title' => get_theme_mod( 'm3_noir_svc_2_title', 'Custom WordPress Web Design' ),
 			'img'   => m3_noir_asset_url( 'images/card-web.jpg' ),
-			'meta'  => '4–6 WEEKS · 99+ CWV',
-			'desc'  => __( 'Clean, zero-hardlink WordPress themes with native Customizer controls, self-hosted WOFF2 typography, and faceted custom post types.', 'mileym3dia-editorial-noir' ),
+			'meta'  => get_theme_mod( 'm3_noir_svc_2_cta', 'Get a Quote →' ),
+			'desc'  => get_theme_mod( 'm3_noir_svc_2_desc', 'Clean, easy-to-manage WordPress websites engineered without bloated page builders.' ),
 		),
 		array(
-			'badge' => '03 · FILM & SOUND',
+			'badge' => '03 · ' . __( 'Film & Audio', 'mileym3dia-editorial-noir' ),
 			'style' => 'badge-editorial',
-			'title' => __( 'Commercial Video & Original Score', 'mileym3dia-editorial-noir' ),
+			'title' => get_theme_mod( 'm3_noir_svc_3_title', 'Commercial Video & Original Sound' ),
 			'img'   => m3_noir_asset_url( 'images/hero-cinema.jpg' ),
-			'meta'  => '2–5 WEEKS · 4K & STEMS',
-			'desc'  => __( 'On-location cinematography, tungsten & negative-fill lighting, warm film grading, custom musical score, and tactile foley mixing.', 'mileym3dia-editorial-noir' ),
+			'meta'  => get_theme_mod( 'm3_noir_svc_3_cta', 'Get a Quote →' ),
+			'desc'  => get_theme_mod( 'm3_noir_svc_3_desc', 'On-location shooting, editing, custom music scoring, and sound design under one roof.' ),
 		),
 	);
 	?>
@@ -90,8 +90,8 @@ $m3_contact_url = m3_noir_page_url( 'contact' );
 		<div class="en-container">
 			<div class="en-section-head">
 				<div>
-					<span class="sg-index"><?php esc_html_e( 'Engagement Model', 'mileym3dia-editorial-noir' ); ?></span>
-					<h2 class="type-h2"><?php esc_html_e( 'How Studio Sprints Run', 'mileym3dia-editorial-noir' ); ?></h2>
+					<span class="sg-index"><?php esc_html_e( 'Our Process', 'mileym3dia-editorial-noir' ); ?></span>
+					<h2 class="type-h2"><?php esc_html_e( 'How Projects Move Forward', 'mileym3dia-editorial-noir' ); ?></h2>
 				</div>
 			</div>
 

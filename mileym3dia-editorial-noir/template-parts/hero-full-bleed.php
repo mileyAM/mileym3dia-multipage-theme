@@ -70,16 +70,16 @@ $m3_booking = get_theme_mod( 'm3_noir_booking_status', 'Studio Booking Open' );
 	<div class="en-hero-fullbleed-ledger">
 		<div class="en-container en-hero-ledger-grid">
 			<div>
-				<div class="en-ledger-num"><?php esc_html_e( 'Film · Web · Sound', 'mileym3dia-editorial-noir' ); ?></div>
-				<span class="meta-label" style="color: #B5AFA2;"><?php esc_html_e( 'Unified Multidisciplinary Direction', 'mileym3dia-editorial-noir' ); ?></span>
+				<div class="en-ledger-num"><?php echo esc_html( get_theme_mod( 'm3_noir_hero_stat1_val', 'Film · Web · Sound' ) ); ?></div>
+				<span class="meta-label" style="color: #B5AFA2;"><?php echo esc_html( get_theme_mod( 'm3_noir_hero_stat1_lbl', 'Full-Service Production' ) ); ?></span>
 			</div>
 			<div>
-				<div class="en-ledger-num">99+ CWV</div>
-				<span class="meta-label" style="color: #B5AFA2;"><?php esc_html_e( 'Self-Hosted Bespoke WordPress Systems', 'mileym3dia-editorial-noir' ); ?></span>
+				<div class="en-ledger-num"><?php echo esc_html( get_theme_mod( 'm3_noir_hero_stat2_val', 'Custom WP' ) ); ?></div>
+				<span class="meta-label" style="color: #B5AFA2;"><?php echo esc_html( get_theme_mod( 'm3_noir_hero_stat2_lbl', 'Fast, Responsive Builds' ) ); ?></span>
 			</div>
 			<div>
-				<div class="en-ledger-num"><?php esc_html_e( 'Curated Index', 'mileym3dia-editorial-noir' ); ?></div>
-				<span class="meta-label" style="color: #45C486;">&bull; <?php esc_html_e( 'Field-Tested LUTs, CLI & Design Kits', 'mileym3dia-editorial-noir' ); ?></span>
+				<div class="en-ledger-num"><?php echo esc_html( get_theme_mod( 'm3_noir_hero_stat3_val', 'Creator Hub' ) ); ?></div>
+				<span class="meta-label" style="color: #45C486;">&bull; <?php echo esc_html( get_theme_mod( 'm3_noir_hero_stat3_lbl', 'LUTs, Kits & Templates' ) ); ?></span>
 			</div>
 		</div>
 	</div>

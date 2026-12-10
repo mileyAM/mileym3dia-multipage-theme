@@ -43,10 +43,10 @@ $m3_booking = get_theme_mod( 'm3_noir_booking_status', 'Studio Booking Open' );
 
 			<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem;">
 				<a class="btn btn-primary btn-lg" href="<?php echo esc_url( m3_noir_page_url( 'contact' ) ); ?>">
-					<?php esc_html_e( 'Commission the Studio →', 'mileym3dia-editorial-noir' ); ?>
+					<?php esc_html_e( 'Start a Project →', 'mileym3dia-editorial-noir' ); ?>
 				</a>
 				<a class="btn btn-secondary btn-lg" href="<?php echo esc_url( m3_noir_page_url( 'directory' ) ); ?>">
-					<?php esc_html_e( 'Explore Curated Directory', 'mileym3dia-editorial-noir' ); ?>
+					<?php esc_html_e( 'Browse Tool Index', 'mileym3dia-editorial-noir' ); ?>
 				</a>
 			</div>
 		</div>
@@ -60,14 +60,14 @@ $m3_booking = get_theme_mod( 'm3_noir_booking_status', 'Studio Booking Open' );
 			<div class="en-widescreen-caption">
 				<div>
 					<span class="meta-label" style="color: #E4A838; display: block;">
-						<?php esc_html_e( 'Featured Studio Practice', 'mileym3dia-editorial-noir' ); ?>
+						<?php esc_html_e( 'Featured Studio Work', 'mileym3dia-editorial-noir' ); ?>
 					</span>
 					<strong style="font-family: var(--font-display); font-size: 1.02rem;">
-						<?php esc_html_e( 'Commercial Film Direction, Custom WordPress Systems & Original Sound', 'mileym3dia-editorial-noir' ); ?>
+						<?php echo esc_html( get_theme_mod( 'm3_noir_hero_spotlight_title', 'Commercial Film, Web Design & Original Sound' ) ); ?>
 					</strong>
 				</div>
 				<a class="btn btn-primary btn-sm" href="<?php echo esc_url( m3_noir_page_url( 'portfolio' ) ); ?>">
-					<?php esc_html_e( 'View Case Studies →', 'mileym3dia-editorial-noir' ); ?>
+					<?php esc_html_e( 'View Portfolio →', 'mileym3dia-editorial-noir' ); ?>
 				</a>
 			</div>
 		</div>

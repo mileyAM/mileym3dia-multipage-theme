@@ -33,7 +33,7 @@ get_header();
 			$m3_back_url = m3_noir_page_url( 'blog' );
 			$m3_back_lbl = __( '← Back to Journal', 'mileym3dia-editorial-noir' );
 			$m3_cats     = get_the_category( $m3_pid );
-			$m3_eyebrow  = ! empty( $m3_cats ) ? $m3_cats[0]->name : __( 'Editorial Dispatch', 'mileym3dia-editorial-noir' );
+			$m3_eyebrow  = ! empty( $m3_cats ) ? $m3_cats[0]->name : __( 'Studio Article', 'mileym3dia-editorial-noir' );
 		}
 		?>
 		<section class="en-subpage-hero">
@@ -82,7 +82,7 @@ get_header();
 						<?php echo esc_html( $m3_back_lbl ); ?>
 					</a>
 					<a class="btn btn-primary" href="<?php echo esc_url( m3_noir_page_url( 'contact' ) ); ?>">
-						<?php esc_html_e( 'Commission the Studio →', 'mileym3dia-editorial-noir' ); ?>
+						<?php esc_html_e( 'Start a Project →', 'mileym3dia-editorial-noir' ); ?>
 					</a>
 				</div>
 			</div>

@@ -2,7 +2,7 @@
 /**
  * MILEYM3DIA Editorial Noir — Inverted Newsprint Alabaster Paper CTA Band
  *
- * Reusable high-contrast call-to-action & Sunday Dispatch subscription block.
+ * All headings, descriptions, and newsletter labels are editable in Appearance -> Customize.
  *
  * @package mileym3dia-editorial-noir
  */
@@ -17,18 +17,18 @@ $m3_subscribed = isset( $_GET['dispatch'] ) && 'subscribed' === sanitize_key( wp
 	<div class="en-container en-cta-grid">
 		<div>
 			<span class="meta-label" style="color: var(--color-primary); display: block; margin-bottom: 0.65rem;">
-				<?php esc_html_e( 'Commission Or Subscribe', 'mileym3dia-editorial-noir' ); ?>
+				<?php echo esc_html( get_theme_mod( 'm3_noir_cta_eyebrow', 'Work With Us' ) ); ?>
 			</span>
 			<h2 id="en-cta-heading" class="type-h2" style="color: var(--text-on-paper); margin-bottom: 0.9rem;">
-				<?php esc_html_e( 'Build something', 'mileym3dia-editorial-noir' ); ?>
-				<span class="editorial-serif"><?php esc_html_e( 'unmistakable', 'mileym3dia-editorial-noir' ); ?></span><?php esc_html_e( '—or get our Sunday tool index.', 'mileym3dia-editorial-noir' ); ?>
+				<?php echo esc_html( get_theme_mod( 'm3_noir_cta_title_start', 'Build something' ) ); ?>
+				<span class="editorial-serif"><?php echo esc_html( get_theme_mod( 'm3_noir_cta_title_serif', 'unmistakable' ) ); ?></span><?php echo esc_html( get_theme_mod( 'm3_noir_cta_title_end', '—or join our creative list.' ) ); ?>
 			</h2>
 			<p style="color: var(--text-on-paper-muted); max-width: 52ch; margin-bottom: 1.55rem;">
-				<?php esc_html_e( 'Book a studio sprint for your next brand film, custom WordPress flagship, or sound package—or receive our weekly dispatch of vetted creative utilities.', 'mileym3dia-editorial-noir' ); ?>
+				<?php echo esc_html( get_theme_mod( 'm3_noir_cta_desc', 'Start a conversation about your next film, website, or brand launch—or get new tools and studio updates in your inbox.' ) ); ?>
 			</p>
 			<div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
 				<a class="btn btn-primary" href="<?php echo esc_url( m3_noir_page_url( 'contact' ) ); ?>">
-					<?php esc_html_e( 'Start a Studio Inquiry →', 'mileym3dia-editorial-noir' ); ?>
+					<?php esc_html_e( 'Start a Project →', 'mileym3dia-editorial-noir' ); ?>
 				</a>
 				<a class="btn btn-paper-dark" href="<?php echo esc_url( m3_noir_page_url( 'contact', array( 'topic' => 'Submit a Tool to the Index' ) ) ); ?>">
 					<?php esc_html_e( 'Submit a Tool to the Index', 'mileym3dia-editorial-noir' ); ?>
@@ -38,15 +38,15 @@ $m3_subscribed = isset( $_GET['dispatch'] ) && 'subscribed' === sanitize_key( wp
 
 		<div class="en-cta-box">
 			<span class="meta-label" style="color: var(--text-on-paper); font-weight: 700;">
-				<?php esc_html_e( 'Weekly Editorial Dispatch · Free', 'mileym3dia-editorial-noir' ); ?>
+				<?php echo esc_html( get_theme_mod( 'm3_noir_newsletter_title', 'Studio Updates & Free Tools' ) ); ?>
 			</span>
 			<p style="font-size: 0.91rem; color: var(--text-on-paper-muted);">
-				<?php esc_html_e( 'Five vetted tools, one architectural teardown, zero filler. Delivered every Sunday morning.', 'mileym3dia-editorial-noir' ); ?>
+				<?php echo esc_html( get_theme_mod( 'm3_noir_newsletter_desc', 'New LUT packs, production guides, and studio notes. Zero spam.' ) ); ?>
 			</p>
 
 			<?php if ( $m3_subscribed ) : ?>
 				<div style="padding: 0.8rem 1rem; border-radius: var(--radius-sm); background: var(--color-accent-subtle); color: var(--text-on-paper); font-size: 0.88rem; font-weight: 600;">
-					<?php esc_html_e( 'You are subscribed to the Sunday Editorial Dispatch.', 'mileym3dia-editorial-noir' ); ?>
+					<?php esc_html_e( 'You are subscribed to studio updates.', 'mileym3dia-editorial-noir' ); ?>
 				</div>
 			<?php endif; ?>
 
@@ -71,7 +71,7 @@ $m3_subscribed = isset( $_GET['dispatch'] ) && 'subscribed' === sanitize_key( wp
 				</button>
 			</form>
 			<span class="meta-label" style="color: var(--text-on-paper-muted); font-size: 0.68rem;">
-				<?php esc_html_e( 'No Trackers · One-Click Unsubscribe', 'mileym3dia-editorial-noir' ); ?>
+				<?php esc_html_e( 'No Trackers · Unsubscribe Anytime', 'mileym3dia-editorial-noir' ); ?>
 			</span>
 		</div>
 	</div>

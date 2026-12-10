@@ -1,0 +1,59 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "820px",
+      "wideSize": "1240px"
+    },
+    "color": {
+      "custom": true,
+      "palette": [
+        { "slug": "smoked-obsidian", "color": "#0E0E0C", "name": "Smoked Obsidian" },
+        { "slug": "warm-carbon", "color": "#161512", "name": "Warm Carbon" },
+        { "slug": "pressed-charcoal", "color": "#1F1E19", "name": "Pressed Charcoal" },
+        { "slug": "signal-vermilion", "color": "#FF4D24", "name": "Signal Vermilion" },
+        { "slug": "mineral-brass", "color": "#E4A838", "name": "Mineral Brass" },
+        { "slug": "botanical-jade", "color": "#45C486", "name": "Botanical Jade" },
+        { "slug": "warm-ivory", "color": "#F3EFE6", "name": "Warm Ivory" },
+        { "slug": "stone-pewter", "color": "#B5AFA2", "name": "Stone Pewter" },
+        { "slug": "newsprint-alabaster", "color": "#F2ECE1", "name": "Newsprint Alabaster" },
+        { "slug": "deep-press-ink", "color": "#141311", "name": "Deep Press Ink" }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "name": "Space Grotesk",
+          "slug": "display",
+          "fontFamily": "'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif"
+        },
+        {
+          "name": "Instrument Serif",
+          "slug": "editorial",
+          "fontFamily": "'Instrument Serif', Georgia, serif"
+        },
+        {
+          "name": "Plus Jakarta Sans",
+          "slug": "body",
+          "fontFamily": "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif"
+        },
+        {
+          "name": "JetBrains Mono",
+          "slug": "mono",
+          "fontFamily": "'JetBrains Mono', ui-monospace, monospace"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "#0E0E0C",
+      "text": "#F3EFE6"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--body)"
+    }
+  }
+}

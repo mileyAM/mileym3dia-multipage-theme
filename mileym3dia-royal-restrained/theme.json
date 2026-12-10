@@ -1,0 +1,52 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 2,
+  "settings": {
+    "appearanceTools": true,
+    "layout": {
+      "contentSize": "820px",
+      "wideSize": "1220px"
+    },
+    "color": {
+      "custom": true,
+      "palette": [
+        { "slug": "royal-obsidian", "color": "#060A14", "name": "Royal Obsidian" },
+        { "slug": "royal-midnight", "color": "#0A1124", "name": "Royal Midnight" },
+        { "slug": "royal-navy-card", "color": "#101B38", "name": "Midnight Card" },
+        { "slug": "studio-red", "color": "#FF212E", "name": "Studio Red" },
+        { "slug": "electric-volt", "color": "#C8FF00", "name": "Electric Volt" },
+        { "slug": "royal-blue", "color": "#1D4ED8", "name": "Royal Blue" },
+        { "slug": "studio-ice", "color": "#F4F6FA", "name": "Crisp Studio Ice" },
+        { "slug": "pure-white", "color": "#FFFFFF", "name": "Pure White" }
+      ]
+    },
+    "typography": {
+      "fontFamilies": [
+        {
+          "name": "Barlow Condensed",
+          "slug": "display",
+          "fontFamily": "'Barlow Condensed', 'Arial Narrow', sans-serif"
+        },
+        {
+          "name": "Inter",
+          "slug": "body",
+          "fontFamily": "'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
+        },
+        {
+          "name": "JetBrains Mono",
+          "slug": "mono",
+          "fontFamily": "'JetBrains Mono', ui-monospace, monospace"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "#060A14",
+      "text": "#FFFFFF"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--body)"
+    }
+  }
+}

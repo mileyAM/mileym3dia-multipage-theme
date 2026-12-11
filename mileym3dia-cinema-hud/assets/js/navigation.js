@@ -17,12 +17,16 @@
 
     buttons.forEach(function (b) {
       b.addEventListener('click', function () {
-        buttons.forEach(function (x) { x.classList.remove('is-active'); });
+        buttons.forEach(function (x) {
+          x.classList.remove('is-active');
+          x.setAttribute('aria-pressed', 'false');
+        });
         b.classList.add('is-active');
+        b.setAttribute('aria-pressed', 'true');
         var f = b.getAttribute('data-filter') || 'all';
         cards.forEach(function (c) {
           var list = (c.getAttribute('data-cat') || '').split(' ');
-          c.style.display = (f === 'all' || list.indexOf(f) !== -1) ? 'flex' : 'none';
+          c.style.display = (f === 'all' || list.indexOf(f) !== -1) ? '' : 'none';
         });
       });
     });

@@ -3,15 +3,20 @@ Theme Name: MILEYM3DIA Studio
 Theme URI: https://mileym3dia.com
 Author: MILEYM3DIA
 Author URI: https://mileym3dia.com
-Description: Custom creative studio & creator hub WordPress theme featuring bold condensed typography, cohesive Obsidian + Studio White + Official M3 Red (#EE242B) color architecture, equal-height media cards, portfolio & resource filtering, and responsive multi-page templates.
-Version: 3.0.0
+Description: Official MILEYM3DIA Studio Flagship WordPress theme (Cinema HUD Edition) featuring bold condensed typography, cohesive 60-30-10 Obsidian (#090A0E) + Studio Light (#F5F6F8) + Official M3 Red (#EE242B) color architecture, standalone changeable M3 logo mark, strict MILEYM3DIA red-3 wordmark rule, 3 switchable Hero layouts (Full-Bleed Cinema default), distinct per-page card configurations, dedicated Blog Sidebar, Single Resource/Download item pages, and full WordPress Customizer control.
+Version: 4.0.0
 Requires at least: 6.2
 Tested up to: 6.7
 Requires PHP: 7.4
 License: GPL v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: mileym3dia-hud
+Tags: dark, custom-logo, custom-menu, featured-images, right-sidebar, left-sidebar, portfolio, blog
 */
 
+/* ==========================================================================
+   1. SELF-HOSTED LOCAL FONTS (ZERO EXTERNAL CDN DEPENDENCY)
+   ========================================================================== */
 @font-face {
   font-family: 'Barlow Condensed';
   font-style: normal;
@@ -52,8 +57,24 @@ Text Domain: mileym3dia-hud
   src: url('assets/fonts/jakarta-sans-700.woff2') format('woff2');
 }
 
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('assets/fonts/jetbrains-mono-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('assets/fonts/jetbrains-mono-700.woff2') format('woff2');
+}
+
 /* ==========================================================================
-   1. COHESIVE COLOR & TYPE TOKENS (60-30-10 DISCIPLINE)
+   2. COHESIVE COLOR & TYPE TOKENS (60-30-10 DISCIPLINE)
    - 60% Obsidian & Matte Carbon Dark Surfaces
    - 30% Crisp Studio Light Contrast Sections & Pure White Typography
    - 10% Official M3 Logo Red (#EE242B) — Unified Brand Action & Focus
@@ -81,6 +102,7 @@ Text Domain: mileym3dia-hud
 
   --f-display: 'Barlow Condensed', 'Arial Narrow', -apple-system, BlinkMacSystemFont, sans-serif;
   --f-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --wrap-max: 1220px;
   --radius-sm: 4px;
@@ -126,6 +148,35 @@ button, input, select, textarea {
   color: inherit;
 }
 
+.screen-reader-text {
+  border: 0;
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  word-wrap: normal !important;
+}
+
+.skip-link:focus {
+  background: var(--m3-red);
+  color: #FFFFFF;
+  clip: auto;
+  clip-path: none;
+  height: auto;
+  width: auto;
+  padding: 0.75rem 1.25rem;
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 9999;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+}
+
 .m3-wrap {
   width: 100%;
   max-width: var(--wrap-max);
@@ -134,7 +185,7 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   2. TALL, BIG, PUNCHY DISPLAY TYPOGRAPHY (NOT WIDE/LONG)
+   3. TALL, BIG, PUNCHY DISPLAY TYPOGRAPHY & RED-3 BRAND RULE
    ========================================================================== */
 .m3-h1 {
   font-family: var(--f-display);
@@ -197,18 +248,58 @@ button, input, select, textarea {
   color: var(--m3-text-dark-sec);
 }
 
+.m3-meta-mono {
+  font-family: var(--f-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--m3-text-muted);
+}
+
 .m3-accent-red {
   color: var(--m3-red);
 }
 
+/* Strict MILEYM3DIA Rule: Full word is white (#FFFFFF) EXCEPT '3' in Red (#EE242B) */
+.m3-wordmark {
+  font-family: var(--f-display);
+  font-size: 1.55rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  color: #FFFFFF;
+}
+
+.m3-brand-inline {
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.m3-section-light .m3-brand-inline {
+  background: #0B0D13;
+  color: #FFFFFF;
+  padding: 0.06em 0.36em;
+  border-radius: 3px;
+  display: inline-block;
+  line-height: 1.2;
+}
+
+.m3-wordmark .m3-red-3,
+.m3-brand-inline .m3-red-3,
+.m3-red-3 {
+  color: var(--m3-red) !important;
+}
+
 /* ==========================================================================
-   3. CLEAN STICKY STUDIO HEADER (ACTUAL M3 LOGO + NON-WRAPPING NAV)
+   4. CLEAN STICKY STUDIO HEADER (STANDALONE M3 MARK + NON-WRAPPING NAV)
    ========================================================================== */
 .m3-header {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(9, 10, 14, 0.92);
+  background: rgba(9, 10, 14, 0.93);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--m3-border);
@@ -229,26 +320,15 @@ button, input, select, textarea {
   flex-shrink: 0;
 }
 
-.m3-logo-img {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
+.m3-brand img,
+.m3-logo-mark,
+.m3-brand .custom-logo {
+  width: auto;
+  height: var(--m3-logo-height, 38px);
+  max-width: 170px;
+  border-radius: 0;
   object-fit: contain;
   flex-shrink: 0;
-}
-
-.m3-wordmark {
-  font-family: var(--f-display);
-  font-size: 1.55rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  line-height: 1;
-  color: var(--m3-white);
-}
-
-.m3-wordmark span {
-  color: var(--m3-red);
 }
 
 .m3-nav ul {
@@ -272,6 +352,7 @@ button, input, select, textarea {
 
 .m3-nav a:hover,
 .m3-nav .current-menu-item > a,
+.m3-nav .current_page_item > a,
 .m3-nav a.is-active {
   color: var(--m3-white);
   border-bottom-color: var(--m3-red);
@@ -301,7 +382,7 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   4. BUTTONS & UNIFORM BADGES
+   5. BUTTONS & UNIFORM BADGES
    ========================================================================== */
 .m3-btn {
   display: inline-flex;
@@ -334,7 +415,7 @@ button, input, select, textarea {
 }
 
 .m3-btn-outline {
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.04);
   color: var(--m3-white);
   border-color: var(--m3-border-strong);
 }
@@ -370,7 +451,7 @@ button, input, select, textarea {
   letter-spacing: 0.08em;
   padding: 0.28rem 0.6rem;
   border-radius: var(--radius-sm);
-  background: rgba(9, 10, 14, 0.84);
+  background: rgba(9, 10, 14, 0.86);
   backdrop-filter: blur(6px);
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: var(--m3-white);
@@ -384,8 +465,104 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   5. HERO, PARTNER STRIP & SUBPAGE HERO
+   6. MULTI-HERO SYSTEM (FULL-BLEED DEFAULT, SPLIT FRAME, CENTERED STAGE)
    ========================================================================== */
+
+/* Variant 1 (DEFAULT): Full-Bleed Cinema Hero */
+.m3-hero-fullbleed {
+  position: relative;
+  min-height: clamp(540px, 68vh, 690px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: var(--m3-obsidian);
+  border-bottom: 1px solid var(--m3-border);
+}
+
+.m3-hero-fullbleed-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.m3-hero-fullbleed-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% center;
+  opacity: 0.82;
+}
+
+.m3-hero-fullbleed-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 72% 38%, rgba(238, 36, 43, 0.18), transparent 48%),
+    linear-gradient(94deg, rgba(9, 10, 14, 0.96) 0%, rgba(9, 10, 14, 0.82) 44%, rgba(9, 10, 14, 0.28) 100%),
+    linear-gradient(180deg, rgba(9, 10, 14, 0.35) 0%, transparent 38%, rgba(9, 10, 14, 0.95) 100%);
+}
+
+.m3-hero-fullbleed-content {
+  position: relative;
+  z-index: 2;
+  padding: clamp(4.25rem, 8vw, 6.25rem) 0 clamp(2.5rem, 4.5vw, 3.5rem);
+}
+
+.m3-hero-fullbleed-copy {
+  max-width: 650px;
+}
+
+.m3-hero-bar {
+  position: relative;
+  z-index: 2;
+  background: rgba(9, 10, 14, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--m3-border);
+}
+
+.m3-hero-bar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  divide-color: var(--m3-border);
+}
+
+.m3-hero-bar-item {
+  padding: 1.05rem 1.25rem 1.05rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  border-right: 1px solid var(--m3-border);
+}
+
+.m3-hero-bar-item:nth-child(2) {
+  padding-left: 1.5rem;
+}
+
+.m3-hero-bar-item:last-child {
+  padding-left: 1.5rem;
+  padding-right: 0;
+  border-right: none;
+}
+
+.m3-hero-bar-kicker {
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--m3-red);
+}
+
+.m3-hero-bar-val {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--m3-white);
+}
+
+/* Variant 2: Split 2-Column Studio Frame Hero */
 .m3-hero {
   padding: clamp(3.25rem, 6vw, 5.25rem) 0;
   background:
@@ -403,7 +580,7 @@ button, input, select, textarea {
 .m3-hero-lead {
   color: var(--m3-text-sec);
   font-size: clamp(0.98rem, 1.3vw, 1.08rem);
-  max-width: 48ch;
+  max-width: 50ch;
   margin: 1.15rem 0 1.85rem;
 }
 
@@ -427,7 +604,7 @@ button, input, select, textarea {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 55%, rgba(9, 10, 14, 0.85) 100%);
+  background: linear-gradient(180deg, transparent 55%, rgba(9, 10, 14, 0.88) 100%);
   pointer-events: none;
 }
 
@@ -442,9 +619,56 @@ button, input, select, textarea {
   align-items: center;
   font-size: 0.75rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.9);
 }
 
+/* Variant 3: Centered Widescreen Stage Hero */
+.m3-hero-centered {
+  padding: clamp(3.5rem, 6vw, 5rem) 0 clamp(3rem, 5vw, 4.25rem);
+  background:
+    radial-gradient(circle at 50% 18%, rgba(238, 36, 43, 0.14), transparent 55%),
+    var(--m3-obsidian);
+  text-align: center;
+}
+
+.m3-hero-centered-copy {
+  max-width: 760px;
+  margin: 0 auto 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.m3-hero-centered-copy .m3-hero-lead {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.m3-hero-stage-wide {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--m3-border-strong);
+  aspect-ratio: 21 / 9;
+  background: var(--m3-surface);
+  box-shadow: 0 28px 68px -22px rgba(0, 0, 0, 0.85);
+}
+
+.m3-hero-stage-wide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.m3-hero-stage-wide::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 50%, rgba(9, 10, 14, 0.9) 100%);
+  pointer-events: none;
+}
+
+/* Partner Strip & Subpage Hero */
 .m3-partners {
   background: #06070A;
   border-top: 1px solid var(--m3-border);
@@ -481,7 +705,6 @@ button, input, select, textarea {
   color: rgba(255, 255, 255, 0.58);
 }
 
-/* Subpage Clean Banner */
 .m3-page-hero {
   padding: clamp(3rem, 5vw, 4.5rem) 0 clamp(2.5rem, 4vw, 3.5rem);
   background:
@@ -491,7 +714,7 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   6. SECTIONS & LOCKED EQUAL-SIZE CARD GRIDS
+   7. SECTIONS & DISTINCT PER-PAGE CARD ARCHITECTURES
    ========================================================================== */
 .m3-section-dark {
   padding: clamp(3.5rem, 6vw, 5.25rem) 0;
@@ -514,7 +737,7 @@ button, input, select, textarea {
   margin-bottom: 2.25rem;
 }
 
-/* 4-Column Service Overlay Cards (Equal Aspect Ratio & Height) */
+/* A. Homepage 4-Column Tall Portrait Service Overlay Tiles */
 .m3-grid-4 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -589,7 +812,7 @@ button, input, select, textarea {
   background: var(--m3-red);
 }
 
-/* 3-Column Equal-Height Content Cards (Portfolio, Resources, Blog) */
+/* B. Classic 3-Column & 2-Column Grids */
 .m3-grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -617,7 +840,7 @@ button, input, select, textarea {
 
 .m3-card:hover {
   transform: translateY(-4px);
-  border-color: var(--m3-border-strong);
+  border-color: var(--m3-red);
   background: var(--m3-surface-hover);
 }
 
@@ -674,7 +897,8 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.76rem;
+  gap: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.07em;
@@ -684,6 +908,7 @@ button, input, select, textarea {
 .m3-card-link {
   color: var(--m3-white);
   font-weight: 700;
+  white-space: nowrap;
   transition: color var(--ease-smooth);
 }
 
@@ -691,7 +916,534 @@ button, input, select, textarea {
   color: var(--m3-red);
 }
 
-/* Uniform Feature Box (Services / Values without tall image) */
+/* C. SERVICES PAGE DISTINCT ARCHITECTURE — Horizontal Numbered Split Rows */
+.m3-service-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.m3-service-row {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  background: var(--m3-surface);
+  border: 1px solid var(--m3-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color var(--ease-smooth), transform var(--ease-smooth);
+}
+
+.m3-service-row:hover {
+  border-color: var(--m3-red);
+  transform: translateY(-2px);
+}
+
+.m3-service-row-media {
+  position: relative;
+  min-height: 220px;
+  background: #0D0F16;
+  border-right: 1px solid var(--m3-border);
+  overflow: hidden;
+}
+
+.m3-service-row-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.m3-service-row:hover .m3-service-row-media img {
+  transform: scale(1.04);
+}
+
+.m3-service-row-num {
+  position: absolute;
+  top: 0.95rem;
+  left: 0.95rem;
+  font-family: var(--f-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1;
+  padding: 0.32rem 0.62rem;
+  border-radius: var(--radius-sm);
+  background: rgba(9, 10, 14, 0.88);
+  border: 1px solid rgba(238, 36, 43, 0.5);
+  color: var(--m3-red);
+}
+
+.m3-service-row-body {
+  padding: 1.75rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.15rem;
+}
+
+.m3-deliverable-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+}
+
+.m3-deliverable-pill {
+  font-family: var(--f-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.28rem 0.65rem;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--m3-border);
+  color: var(--m3-text-sec);
+}
+
+.m3-service-row-foot {
+  padding-top: 1rem;
+  border-top: 1px solid var(--m3-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* D. PORTFOLIO PAGE DISTINCT ARCHITECTURE — Featured Widescreen Span + 2-Col Cinema Plates */
+.m3-portfolio-bento {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.m3-portfolio-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  background: var(--m3-surface);
+  border: 1px solid var(--m3-border-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color var(--ease-smooth), transform var(--ease-smooth);
+}
+
+.m3-portfolio-featured:hover {
+  border-color: var(--m3-red);
+  transform: translateY(-3px);
+}
+
+.m3-portfolio-featured-media {
+  position: relative;
+  min-height: 320px;
+  overflow: hidden;
+  background: #0D0F16;
+}
+
+.m3-portfolio-featured-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.m3-portfolio-featured:hover .m3-portfolio-featured-media img {
+  transform: scale(1.04);
+}
+
+.m3-portfolio-featured-body {
+  padding: clamp(1.6rem, 3vw, 2.35rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.9rem;
+}
+
+.m3-cinema-plate {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: #0A0C12;
+  border: 1px solid var(--m3-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.35rem 1.5rem;
+  transition: transform var(--ease-smooth), border-color var(--ease-smooth), box-shadow var(--ease-smooth);
+}
+
+.m3-cinema-plate:hover {
+  transform: translateY(-4px);
+  border-color: var(--m3-red);
+  box-shadow: 0 22px 45px -18px rgba(0, 0, 0, 0.85);
+}
+
+.m3-cinema-plate img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.68;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity var(--ease-smooth);
+}
+
+.m3-cinema-plate:hover img {
+  transform: scale(1.05);
+  opacity: 0.82;
+}
+
+.m3-cinema-plate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(9, 10, 14, 0.25) 0%, rgba(9, 10, 14, 0.4) 38%, rgba(9, 10, 14, 0.95) 100%);
+  pointer-events: none;
+}
+
+.m3-cinema-plate-top,
+.m3-cinema-plate-bottom {
+  position: relative;
+  z-index: 2;
+}
+
+.m3-cinema-plate-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.m3-cinema-plate-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* E. RESOURCES PAGE DISTINCT ARCHITECTURE — Flagship Download Spotlight + Spec-Strip Tool Cards */
+.m3-resource-spotlight {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  background: linear-gradient(135deg, #131620 0%, #0E1017 100%);
+  border: 1px solid var(--m3-border-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 2rem;
+  transition: border-color var(--ease-smooth);
+}
+
+.m3-resource-spotlight:hover {
+  border-color: var(--m3-red);
+}
+
+.m3-resource-spotlight-media {
+  position: relative;
+  min-height: 290px;
+  overflow: hidden;
+}
+
+.m3-resource-spotlight-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.m3-resource-spotlight-body {
+  padding: clamp(1.6rem, 3vw, 2.3rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.85rem;
+}
+
+.m3-tool-spec-strip {
+  margin-top: 0.75rem;
+  padding: 0.48rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: rgba(9, 10, 14, 0.72);
+  border: 1px solid var(--m3-border);
+  font-family: var(--f-mono);
+  font-size: 0.69rem;
+  color: var(--m3-text-sec);
+  letter-spacing: 0.04em;
+}
+
+/* F. BLOG + SIDEBAR ARCHITECTURE & EDITORIAL STORY CARDS */
+.m3-blog-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.m3-blog-layout--left {
+  grid-template-columns: 330px minmax(0, 1fr);
+}
+
+.m3-blog-layout--left .m3-sidebar {
+  order: -1;
+}
+
+.m3-blog-layout--none {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.m3-blog-stories {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.m3-blog-story {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  background: var(--m3-surface);
+  border: 1px solid var(--m3-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color var(--ease-smooth), transform var(--ease-smooth);
+}
+
+.m3-blog-story:hover {
+  border-color: var(--m3-red);
+  transform: translateY(-2px);
+}
+
+.m3-blog-story-media {
+  position: relative;
+  min-height: 185px;
+  background: #0D0F16;
+  border-right: 1px solid var(--m3-border);
+  overflow: hidden;
+}
+
+.m3-blog-story-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.m3-blog-story:hover .m3-blog-story-media img {
+  transform: scale(1.04);
+}
+
+.m3-blog-story-body {
+  padding: 1.35rem 1.55rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.m3-blog-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+  align-items: stretch;
+}
+
+.m3-blog-layout--none .m3-blog-grid-2 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Sticky Blog Sidebar & Widgets */
+.m3-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  position: sticky;
+  top: 96px;
+}
+
+.m3-widget {
+  background: var(--m3-surface);
+  border: 1px solid var(--m3-border);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  transition: border-color var(--ease-smooth);
+}
+
+.m3-widget:hover {
+  border-color: var(--m3-border-strong);
+}
+
+.m3-widget-title {
+  font-family: var(--f-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--m3-white);
+  margin-bottom: 0.95rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--m3-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.m3-widget-title::after {
+  content: "";
+  width: 18px;
+  height: 2px;
+  background: var(--m3-red);
+  flex-shrink: 0;
+}
+
+.m3-widget ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.m3-widget ul a {
+  color: var(--m3-text-sec);
+  font-size: 0.88rem;
+  transition: color var(--ease-smooth);
+}
+
+.m3-widget ul a:hover {
+  color: var(--m3-white);
+}
+
+.m3-sidebar .m3-search-form .m3-input {
+  padding: 0.65rem 0.8rem;
+  font-size: 0.86rem;
+}
+
+.m3-sidebar .m3-search-form .m3-btn {
+  padding: 0.65rem 0.95rem;
+  font-size: 0.72rem;
+}
+
+.m3-cat-list li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.46rem 0.68rem;
+  border-radius: var(--radius-sm);
+  background: var(--m3-obsidian);
+  border: 1px solid var(--m3-border);
+  font-size: 0.86rem;
+  color: var(--m3-text-sec);
+  transition: border-color var(--ease-smooth), color var(--ease-smooth);
+}
+
+.m3-cat-list li a:hover {
+  border-color: var(--m3-red);
+  color: var(--m3-white);
+}
+
+.m3-cat-count {
+  font-family: var(--f-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--m3-red);
+  background: var(--m3-red-soft);
+  padding: 0.12rem 0.45rem;
+  border-radius: 3px;
+}
+
+.m3-recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.m3-recent-item {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.m3-recent-thumb {
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1px solid var(--m3-border);
+  background: var(--m3-obsidian);
+}
+
+.m3-recent-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.m3-recent-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--m3-white);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color var(--ease-smooth);
+}
+
+.m3-recent-item:hover .m3-recent-title {
+  color: var(--m3-red);
+}
+
+/* G. SINGLE RESOURCE / TOOL / DOWNLOAD ITEM PAGE */
+.m3-resource-single-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, 370px);
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.m3-resource-buy-card {
+  background: var(--m3-surface);
+  border: 1px solid var(--m3-border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.65rem;
+  position: sticky;
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.m3-spec-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--m3-border);
+}
+
+.m3-spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.72rem 0;
+  border-bottom: 1px solid var(--m3-border);
+  font-size: 0.85rem;
+}
+
+.m3-spec-label {
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--m3-text-muted);
+  flex-shrink: 0;
+}
+
+.m3-spec-val {
+  color: var(--m3-white);
+  text-align: right;
+  font-weight: 600;
+}
+
+/* Uniform Feature Box, Pillars, Filters & Forms */
 .m3-feature-box {
   height: 100%;
   background: var(--m3-surface);
@@ -710,7 +1462,6 @@ button, input, select, textarea {
   transform: translateY(-3px);
 }
 
-/* Creator Pillar Strip */
 .m3-pillar-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -736,7 +1487,6 @@ button, input, select, textarea {
   line-height: 1;
 }
 
-/* Filter Tabs */
 .m3-filters {
   display: flex;
   flex-wrap: wrap;
@@ -769,7 +1519,6 @@ button, input, select, textarea {
   color: var(--m3-white);
 }
 
-/* Forms */
 .m3-field {
   display: flex;
   flex-direction: column;
@@ -801,20 +1550,60 @@ button, input, select, textarea {
   border-color: var(--m3-red);
 }
 
+.navigation.pagination .nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 2.25rem;
+}
+
+.navigation.pagination .page-numbers {
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: var(--m3-surface);
+  border: 1px solid var(--m3-border);
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+}
+
+.navigation.pagination .page-numbers.current {
+  background: var(--m3-red);
+  color: var(--m3-white);
+  border-color: var(--m3-red);
+  font-weight: 700;
+}
+
 .m3-prose {
-  max-width: 70ch;
+  max-width: 72ch;
   color: var(--m3-text-sec);
 }
-.m3-prose h2, .m3-prose h3 {
+
+.m3-prose h2,
+.m3-prose h3,
+.m3-prose h4 {
   color: var(--m3-white);
   font-family: var(--f-display);
   text-transform: uppercase;
   margin: 2rem 0 0.75rem;
 }
-.m3-prose p { margin-bottom: 1.2rem; }
+
+.m3-prose p,
+.m3-prose ul,
+.m3-prose ol {
+  margin-bottom: 1.2rem;
+}
+
+.m3-prose ul,
+.m3-prose ol {
+  padding-left: 1.35rem;
+}
+
+.m3-prose li {
+  margin-bottom: 0.45rem;
+}
 
 /* ==========================================================================
-   7. CTA BANNER & CLEAN STUDIO FOOTER
+   8. CTA BANNER & CLEAN 5-COLUMN STUDIO FOOTER
    ========================================================================== */
 .m3-cta {
   padding: clamp(3.5rem, 6vw, 5rem) 0;
@@ -885,7 +1674,7 @@ button, input, select, textarea {
 }
 
 /* ==========================================================================
-   8. FLUID RESPONSIVE BREAKPOINTS (TESTED AT 1280px, 960px, 640px, 390px)
+   9. FLUID RESPONSIVE BREAKPOINTS (VERIFIED AT 1280px, 960px, 680px, 390px)
    ========================================================================== */
 @media (max-width: 1080px) {
   .m3-menu-toggle {
@@ -920,8 +1709,29 @@ button, input, select, textarea {
 
 @media (max-width: 1023px) {
   .m3-hero-grid,
-  .m3-grid-2 {
+  .m3-grid-2,
+  .m3-blog-layout,
+  .m3-blog-layout--left,
+  .m3-resource-single-grid,
+  .m3-portfolio-featured,
+  .m3-resource-spotlight,
+  .m3-service-row {
     grid-template-columns: 1fr;
+  }
+
+  .m3-blog-layout--left .m3-sidebar {
+    order: 0;
+  }
+
+  .m3-sidebar,
+  .m3-resource-buy-card {
+    position: static;
+  }
+
+  .m3-service-row-media {
+    border-right: none;
+    border-bottom: 1px solid var(--m3-border);
+    aspect-ratio: 16 / 9;
   }
 
   .m3-grid-4 {
@@ -942,11 +1752,11 @@ button, input, select, textarea {
 }
 
 @media (max-width: 919px) {
-  .m3-grid-3 {
+  .m3-grid-3,
+  .m3-blog-layout--none .m3-blog-grid-2 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* Prevent 2+1 orphan card when a 3-column grid has exactly 3 cards */
   .m3-grid-3:has(> :nth-child(3):last-child) {
     grid-template-columns: 1fr;
   }
@@ -962,11 +1772,46 @@ button, input, select, textarea {
     border-bottom: none;
     border-right: 1px solid var(--m3-border);
   }
+
+  .m3-hero-bar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .m3-hero-bar-item,
+  .m3-hero-bar-item:nth-child(2),
+  .m3-hero-bar-item:last-child {
+    padding: 0.75rem 0;
+    border-right: none;
+    border-bottom: 1px solid var(--m3-border);
+  }
+
+  .m3-hero-bar-item:last-child {
+    border-bottom: none;
+  }
+
+  .m3-hero-stage-wide {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 680px) {
+  .m3-blog-story,
+  .m3-portfolio-bento {
+    grid-template-columns: 1fr;
+  }
+
+  .m3-blog-story-media {
+    border-right: none;
+    border-bottom: 1px solid var(--m3-border);
+    aspect-ratio: 16 / 10;
+  }
 }
 
 @media (max-width: 580px) {
   .m3-grid-4,
   .m3-grid-3,
+  .m3-blog-grid-2,
+  .m3-blog-layout--none .m3-blog-grid-2,
   .m3-pillar-row,
   .m3-footer-grid,
   .m3-nav ul {

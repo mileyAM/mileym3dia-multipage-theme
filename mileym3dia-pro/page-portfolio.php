@@ -108,7 +108,7 @@ $m3_terms = get_terms(
 								</h2>
 								<p class="m3-card-excerpt"><?php echo esc_html( wp_strip_all_tags( get_the_excerpt() ) ); ?></p>
 								<div class="m3-card-foot">
-									<span><?php echo esc_html( $p_spec ); ?></span>
+									<span><?php echo wp_kses_post( m3_pro_brand_text( $p_spec ) ); ?></span>
 									<a class="m3-card-action" href="<?php the_permalink(); ?>">
 										<?php esc_html_e( 'Case Study →', 'mileym3dia-pro' ); ?>
 									</a>

@@ -41,7 +41,7 @@ get_header();
 						<?php esc_html_e( 'Most brands hire one vendor to shoot their campaign, another freelancer to build their WordPress site, and stock libraries for audio. The result usually feels disconnected.', 'mileym3dia-pro' ); ?>
 					</p>
 					<p style="color: var(--text-black-muted); margin-bottom: 1.5rem;">
-						<?php esc_html_e( 'MILEYM3DIA handles visual production, custom web architecture, and original sound design together—so every frame, page interaction, and audio cue shares the exact same creative standard.', 'mileym3dia-pro' ); ?>
+						<?php echo wp_kses_post( m3_pro_brand_text( __( 'MILEYM3DIA handles visual production, custom web architecture, and original sound design together—so every frame, page interaction, and audio cue shares the exact same creative standard.', 'mileym3dia-pro' ) ) ); ?>
 					</p>
 					<div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
 						<a class="m3-btn m3-btn-red" href="<?php echo esc_url( m3_pro_page_url( 'contact' ) ); ?>">
@@ -116,7 +116,7 @@ get_header();
 							<h3 class="m3-h3" style="margin-bottom: 0.55rem;"><?php echo esc_html( $val['title'] ); ?></h3>
 							<p style="font-size: 0.9rem; color: var(--text-secondary);"><?php echo esc_html( $val['copy'] ); ?></p>
 						</div>
-						<span class="m3-meta"><?php esc_html_e( 'MILEYM3DIA Standard', 'mileym3dia-pro' ); ?></span>
+						<span class="m3-meta"><?php echo wp_kses_post( m3_pro_brand_text( __( 'MILEYM3DIA Standard', 'mileym3dia-pro' ) ) ); ?></span>
 					</article>
 				<?php endforeach; ?>
 			</div>

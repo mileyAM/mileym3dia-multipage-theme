@@ -10,7 +10,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $m3_cta_label = get_theme_mod( 'm3_header_cta_text', 'GET A QUOTE ›' );
-$m3_logo_src  = m3_pro_logo_url();
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -28,15 +27,7 @@ $m3_logo_src  = m3_pro_logo_url();
 
 <header class="m3-header" role="banner">
 	<div class="m3-container m3-header-inner">
-		<a class="m3-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-			<img
-				src="<?php echo esc_url( $m3_logo_src ); ?>"
-				alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"
-				width="42"
-				height="42"
-			/>
-			<span class="m3-wordmark">MILEY<span>M3</span>DIA</span>
-		</a>
+		<?php m3_pro_render_brand(); ?>
 
 		<nav class="m3-nav" id="site-navigation" data-m3-nav aria-label="<?php esc_attr_e( 'Primary Navigation', 'mileym3dia-pro' ); ?>">
 			<?php

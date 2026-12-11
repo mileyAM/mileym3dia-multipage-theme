@@ -20,12 +20,12 @@ $m3_cta_lbl = isset( $args['cta_label'] ) ? $args['cta_label'] : '';
 		<div class="m3-sec-head" style="margin-bottom: 0;">
 			<div style="max-width: 68ch;">
 				<?php if ( ! empty( $m3_eyebrow ) ) : ?>
-					<span class="m3-eyebrow"><?php echo esc_html( $m3_eyebrow ); ?></span>
+					<span class="m3-eyebrow"><?php echo wp_kses_post( m3_pro_brand_text( $m3_eyebrow ) ); ?></span>
 				<?php endif; ?>
-				<h1 class="m3-h1"><?php echo esc_html( $m3_title ); ?></h1>
+				<h1 class="m3-h1"><?php echo wp_kses_post( m3_pro_brand_text( $m3_title ) ); ?></h1>
 				<?php if ( ! empty( $m3_lead ) ) : ?>
 					<p style="color: var(--text-secondary); font-size: 1.04rem; margin-top: 0.85rem; max-width: 60ch;">
-						<?php echo esc_html( $m3_lead ); ?>
+						<?php echo wp_kses_post( m3_pro_brand_text( $m3_lead ) ); ?>
 					</p>
 				<?php endif; ?>
 			</div>

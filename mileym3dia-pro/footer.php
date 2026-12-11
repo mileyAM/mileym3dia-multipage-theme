@@ -13,14 +13,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $m3_email    = get_theme_mod( 'm3_studio_email', 'hello@mileym3dia.com' );
-$m3_location = get_theme_mod( 'm3_studio_location', 'Los Angeles, CA — Available Worldwide' );
+$m3_location = get_theme_mod( 'm3_studio_location', 'Available Locally & Remote' );
 $m3_hours    = get_theme_mod( 'm3_studio_hours', 'Mon–Fri · Replies within 24 hours' );
 $m3_promo    = get_theme_mod( 'm3_promo_code', 'M3FIRST10' );
+$m3_blurb    = get_theme_mod(
+	'm3_footer_blurb',
+	'Creative media production, custom WordPress web design, original sound, and digital tools built for ambitious brands and creators.'
+);
 
 $m3_socials = array_filter(
 	array(
 		'YouTube'   => get_theme_mod( 'm3_social_youtube', '' ),
 		'Instagram' => get_theme_mod( 'm3_social_instagram', '' ),
+		'TikTok'    => get_theme_mod( 'm3_social_tiktok', '' ),
 		'GitHub'    => get_theme_mod( 'm3_social_github', '' ),
 	)
 );
@@ -29,17 +34,9 @@ $m3_socials = array_filter(
 	<div class="m3-container">
 		<div class="m3-footer-grid">
 			<div class="m3-footer-col">
-				<a class="m3-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-					<img
-						src="<?php echo esc_url( m3_pro_logo_url() ); ?>"
-						alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"
-						width="38"
-						height="38"
-					/>
-					<span class="m3-wordmark">MILEY<span>M3</span>DIA</span>
-				</a>
+				<?php m3_pro_render_brand(); ?>
 				<p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 0.9rem; max-width: 30ch;">
-					<?php esc_html_e( 'Creative media production, custom WordPress web design, original sound, and digital tools built for ambitious brands and creators.', 'mileym3dia-pro' ); ?>
+					<?php echo wp_kses_post( m3_pro_brand_text( $m3_blurb ) ); ?>
 				</p>
 			</div>
 
@@ -142,7 +139,7 @@ $m3_socials = array_filter(
 
 		<div class="m3-footer-bottom">
 			<span>
-				&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?>. <?php esc_html_e( 'All rights reserved.', 'mileym3dia-pro' ); ?>
+				&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo wp_kses_post( m3_pro_brand_text( get_bloginfo( 'name' ) ) ); ?>. <?php esc_html_e( 'All rights reserved.', 'mileym3dia-pro' ); ?>
 			</span>
 			<span class="m3-meta" style="color: var(--text-secondary);">
 				<?php esc_html_e( 'Create · Capture · Elevate', 'mileym3dia-pro' ); ?>

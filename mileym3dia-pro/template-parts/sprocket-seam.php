@@ -18,8 +18,8 @@ $m3_accent_var = isset( $args['color'] ) ? $args['color'] : 'var(--zone-color)';
 <div class="m3-sprocket-seam" aria-hidden="true">
 	<div class="m3-sprocket-holes"><span></span><span></span><span></span></div>
 	<div>
-		<?php echo esc_html( $m3_left_text ); ?> &bull;
-		<strong style="color: <?php echo esc_attr( $m3_accent_var ); ?>;"><?php echo esc_html( $m3_highlight ); ?></strong>
+		<?php echo wp_kses_post( m3_pro_brand_text( $m3_left_text ) ); ?> &bull;
+		<strong style="color: <?php echo esc_attr( $m3_accent_var ); ?>;"><?php echo wp_kses_post( m3_pro_brand_text( $m3_highlight ) ); ?></strong>
 	</div>
 	<div class="m3-sprocket-holes"><span></span><span></span><span></span></div>
 </div>

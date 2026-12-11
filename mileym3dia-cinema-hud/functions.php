@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'M3_STUDIO_VERSION', '4.0.0' );
+define( 'M3_STUDIO_VERSION', '4.0.1' );
 
 require_once get_theme_file_path( 'inc/customizer.php' );
 
@@ -383,7 +383,7 @@ function m3_hud_render_brand( $extra_class = '' ) {
 function m3_hud_brand_text( $text ) {
 	$escaped = esc_html( (string) $text );
 	return (string) preg_replace(
-		'/(?<![@.\w])MILEYM3DIA(?![.\-\w])/i',
+		'/(?<![@\/.\w])MILEYM3DIA(?!(?:\.[a-z]{2,}|[\-\w]))/i',
 		'<span class="m3-brand-inline">MILEYM<span class="m3-red-3">3</span>DIA</span>',
 		$escaped
 	);
@@ -421,7 +421,7 @@ function m3_hud_filter_brand_html( $html ) {
 		}
 
 		$chunks[ $i ] = (string) preg_replace(
-			'/(?<![@.\w])MILEYM3DIA(?![.\-\w])/i',
+			'/(?<![@\/.\w])MILEYM3DIA(?!(?:\.[a-z]{2,}|[\-\w]))/i',
 			'<span class="m3-brand-inline">MILEYM<span class="m3-red-3">3</span>DIA</span>',
 			$chunk
 		);
@@ -1109,6 +1109,118 @@ function m3_hud_seed_site() {
 }
 add_action( 'after_switch_theme', 'm3_hud_seed_site' );
 add_action( 'init', 'm3_hud_seed_site', 20 );
+
+/**
+ * Ensure core project_type & resource_type terms always exist and automatically
+ * attach to any published Portfolio / Resource items (including items migrated
+ * from previous themes using project_category / resource_category or created without terms).
+ */
+function m3_hud_ensure_filter_terms() {
+	global $wpdb;
+
+	foreach ( array( 'Video', 'Websites', 'Branding', 'Music' ) as $pt_name ) {
+		if ( ! term_exists( $pt_name, 'project_type' ) ) {
+			wp_insert_term( $pt_name, 'project_type' );
+		}
+	}
+
+	foreach ( array( 'Presets & LUTs', 'Templates', 'Audio Tools', 'Checklists' ) as $rt_name ) {
+		if ( ! term_exists( $rt_name, 'resource_type' ) ) {
+			wp_insert_term( $rt_name, 'resource_type' );
+		}
+	}
+
+	// Ensure existing Portfolio & Resources pages have the right template assigned.
+	foreach ( array( 'portfolio' => 'page-portfolio.php', 'resources' => 'page-resources.php' ) as $p_slug => $p_tpl ) {
+		$pg = get_page_by_path( $p_slug );
+		if ( $pg instanceof WP_Post ) {
+			$cur_tpl = get_post_meta( $pg->ID, '_wp_page_template', true );
+			if ( empty( $cur_tpl ) || 'default' === $cur_tpl ) {
+				update_post_meta( $pg->ID, '_wp_page_template', $p_tpl );
+			}
+		}
+	}
+
+	$portfolio_posts = get_posts(
+		array(
+			'post_type'      => 'm3_portfolio',
+			'post_status'    => 'publish',
+			'posts_per_page' => 50,
+		)
+	);
+
+	foreach ( $portfolio_posts as $p_post ) {
+		$cur_terms = get_the_terms( $p_post->ID, 'project_type' );
+		if ( is_array( $cur_terms ) && ! empty( $cur_terms ) ) {
+			continue;
+		}
+
+		// Check if post had a term in another theme's taxonomy (e.g. project_category).
+		$legacy_name = $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT t.name FROM {$wpdb->terms} t
+				 INNER JOIN {$wpdb->term_taxonomy} tt ON t.term_id = tt.term_id
+				 INNER JOIN {$wpdb->term_relationships} tr ON tt.term_taxonomy_id = tr.term_taxonomy_id
+				 WHERE tr.object_id = %d AND tt.taxonomy IN ('project_category', 'work_discipline')
+				 LIMIT 1",
+				$p_post->ID
+			)
+		);
+
+		$haystack = strtolower( ( $legacy_name ? $legacy_name . ' ' : '' ) . $p_post->post_title . ' ' . get_post_meta( $p_post->ID, '_m3_project_spec', true ) );
+		if ( preg_match( '/(web|wordpress|website|storefront|platform)/', $haystack ) ) {
+			$inferred = 'Websites';
+		} elseif ( preg_match( '/(video|film|anamorphic|gimbal|commercial|reel|shoot)/', $haystack ) ) {
+			$inferred = 'Video';
+		} elseif ( preg_match( '/(music|audio|score|mix|master|ep|beat|vocal)/', $haystack ) ) {
+			$inferred = 'Music';
+		} elseif ( preg_match( '/(brand|identity|logo|packaging|streetwear|capsule)/', $haystack ) ) {
+			$inferred = 'Branding';
+		} else {
+			$inferred = 'Video';
+		}
+		m3_hud_assign_term( $p_post->ID, $inferred, 'project_type' );
+	}
+
+	$resource_posts = get_posts(
+		array(
+			'post_type'      => 'm3_resource',
+			'post_status'    => 'publish',
+			'posts_per_page' => 50,
+		)
+	);
+
+	foreach ( $resource_posts as $r_post ) {
+		$cur_rterms = get_the_terms( $r_post->ID, 'resource_type' );
+		if ( is_array( $cur_rterms ) && ! empty( $cur_rterms ) ) {
+			continue;
+		}
+
+		$legacy_rname = $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT t.name FROM {$wpdb->terms} t
+				 INNER JOIN {$wpdb->term_taxonomy} tt ON t.term_id = tt.term_id
+				 INNER JOIN {$wpdb->term_relationships} tr ON tt.term_taxonomy_id = tr.term_taxonomy_id
+				 WHERE tr.object_id = %d AND tt.taxonomy IN ('resource_category')
+				 LIMIT 1",
+				$r_post->ID
+			)
+		);
+
+		$rhay = strtolower( ( $legacy_rname ? $legacy_rname . ' ' : '' ) . $r_post->post_title . ' ' . get_post_meta( $r_post->ID, '_m3_resource_badge', true ) );
+		if ( preg_match( '/(lut|color|grade)/', $rhay ) ) {
+			$rinferred = 'Presets & LUTs';
+		} elseif ( preg_match( '/(audio|vocal|sfx|foley|riser|wav|mix)/', $rhay ) ) {
+			$rinferred = 'Audio Tools';
+		} elseif ( preg_match( '/(checklist|calendar|binder|guide|planner|audit)/', $rhay ) ) {
+			$rinferred = 'Checklists';
+		} else {
+			$rinferred = 'Templates';
+		}
+		m3_hud_assign_term( $r_post->ID, $rinferred, 'resource_type' );
+	}
+}
+add_action( 'init', 'm3_hud_ensure_filter_terms', 25 );
 
 /**
  * Flush CPT rewrite rules cleanly on theme switch.

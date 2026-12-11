@@ -9,11 +9,44 @@
     });
   }
 
-  document.querySelectorAll('[data-m3-filters]').forEach(function (bar) {
-    var grid = document.getElementById(bar.getAttribute('data-m3-filters'));
-    if (!grid) return;
-    var buttons = bar.querySelectorAll('.m3-filter-btn');
-    var cards = grid.querySelectorAll('[data-cat]');
+  document.querySelectorAll('[data-m3-filter-toolbar]').forEach(function (toolbar) {
+    var targetId = toolbar.getAttribute('data-m3-filter-toolbar');
+    var scope = document.getElementById(targetId);
+    if (!scope) return;
+
+    var buttons = toolbar.querySelectorAll('.m3-filter-btn');
+    var searchInput = toolbar.querySelector('.m3-filter-search');
+    var cards = scope.querySelectorAll('[data-cat]');
+    var spotlight = scope.querySelector('[data-m3-spotlight]');
+    var emptyState = scope.querySelector('.m3-filter-empty');
+    var activeFilter = 'all';
+
+    function applyFilter() {
+      var query = searchInput ? (searchInput.value || '').trim().toLowerCase() : '';
+      var visibleCount = 0;
+
+      if (spotlight) {
+        spotlight.style.display = (activeFilter === 'all' && query === '') ? '' : 'none';
+      }
+
+      cards.forEach(function (card) {
+        var catList = (card.getAttribute('data-cat') || '').split(/\s+/);
+        var catMatch = (activeFilter === 'all' || catList.indexOf(activeFilter) !== -1);
+        var textHay = (card.textContent || '').toLowerCase();
+        var queryMatch = (query === '' || textHay.indexOf(query) !== -1);
+
+        if (catMatch && queryMatch) {
+          card.style.display = '';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      if (emptyState) {
+        emptyState.style.display = (visibleCount === 0) ? 'block' : 'none';
+      }
+    }
 
     buttons.forEach(function (b) {
       b.addEventListener('click', function () {
@@ -23,12 +56,13 @@
         });
         b.classList.add('is-active');
         b.setAttribute('aria-pressed', 'true');
-        var f = b.getAttribute('data-filter') || 'all';
-        cards.forEach(function (c) {
-          var list = (c.getAttribute('data-cat') || '').split(' ');
-          c.style.display = (f === 'all' || list.indexOf(f) !== -1) ? '' : 'none';
-        });
+        activeFilter = b.getAttribute('data-filter') || 'all';
+        applyFilter();
       });
     });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', applyFilter);
+    }
   });
 })();

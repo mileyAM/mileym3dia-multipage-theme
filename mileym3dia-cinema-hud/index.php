@@ -2,9 +2,6 @@
 /**
  * Blog Archive & Fallback Index Template with Dedicated Blog Sidebar
  *
- * Distinct Architecture: Horizontal Editorial Story Cards beside the Sticky Blog Sidebar
- * (switchable to 2-Column Stacked Magazine Cards in Customizer).
- *
  * @package mileym3dia-hud
  */
 
@@ -59,7 +56,7 @@ get_template_part(
 								<article id="post-<?php the_ID(); ?>" <?php post_class( 'm3-card' ); ?>>
 									<a href="<?php the_permalink(); ?>" class="m3-card-media">
 										<img src="<?php echo esc_url( m3_hud_card_image( $pid, $idx ) ); ?>" alt="<?php the_title_attribute(); ?>" loading="lazy" />
-										<span class="m3-badge"><?php echo esc_html( ! empty( $cats ) ? $cats[0]->name : 'STUDIO' ); ?></span>
+										<span class="m3-badge"><?php echo esc_html( ! empty( $cats ) ? $cats[0]->name : 'BLOG' ); ?></span>
 									</a>
 									<div class="m3-card-body">
 										<h2 class="m3-card-title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
@@ -76,15 +73,16 @@ get_template_part(
 							?>
 						</div>
 					<?php else : ?>
-						<!-- DEFAULT DISTINCT ARCHITECTURE: Horizontal Editorial Story Cards -->
 						<div class="m3-blog-stories">
 							<?php
 							$idx = 0;
 							while ( have_posts() ) :
 								the_post();
-								$pid  = get_the_ID();
-								$cats = get_the_category( $pid );
-								$cat  = ! empty( $cats ) ? $cats[0]->name : 'STUDIO';
+								$pid   = get_the_ID();
+								$cats  = get_the_category( $pid );
+								$cat   = ! empty( $cats ) ? $cats[0]->name : 'BLOG';
+								$words = str_word_count( wp_strip_all_tags( get_post_field( 'post_content', $pid ) ) );
+								$mins  = max( 2, (int) ceil( $words / 200 ) );
 								?>
 								<article id="post-<?php the_ID(); ?>" <?php post_class( 'm3-blog-story' ); ?>>
 									<a href="<?php the_permalink(); ?>" class="m3-blog-story-media">
@@ -98,16 +96,16 @@ get_template_part(
 													<?php echo esc_html( get_the_date( 'M j, Y' ) ); ?>
 												</time>
 											</div>
-											<h2 class="m3-card-title" style="font-size: 1.2rem;">
+											<h2 class="m3-blog-story-title">
 												<a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
 											</h2>
-											<p class="m3-card-excerpt" style="margin-top: 0.45rem;">
+											<p class="m3-blog-story-excerpt">
 												<?php echo wp_kses_post( m3_hud_brand_text( wp_trim_words( wp_strip_all_tags( get_the_excerpt() ), 26 ) ) ); ?>
 											</p>
 										</div>
 
 										<div style="display: flex; justify-content: space-between; align-items: center; padding-top: 0.85rem; border-top: 1px solid var(--m3-border);">
-											<span class="m3-meta-mono"><?php echo wp_kses_post( m3_hud_brand_text( 'MILEYM3DIA JOURNAL' ) ); ?></span>
+											<span class="m3-meta-mono"><?php echo esc_html( sprintf( __( '%d MIN READ', 'mileym3dia-hud' ), $mins ) ); ?></span>
 											<a href="<?php the_permalink(); ?>" class="m3-card-link" style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em;">
 												<?php esc_html_e( 'READ ARTICLE →', 'mileym3dia-hud' ); ?>
 											</a>

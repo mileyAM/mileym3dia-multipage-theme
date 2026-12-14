@@ -3,8 +3,8 @@ Theme Name: MILEYM3DIA Studio
 Theme URI: https://mileym3dia.com
 Author: MILEYM3DIA
 Author URI: https://mileym3dia.com
-Description: Official MILEYM3DIA Studio Flagship WordPress theme (Cinema HUD v5.0 Director's Edition) featuring editable Services & Mini-Jobs CPT, Multi-Hero with Background Video & 3-Image Slider (with X/Y focal shift), Street Brush Script accent typography, universal fluid CREATE. CAPTURE. ELEVATE. styling, full Customizer color pickers, Gutenberg Section & Full-Page Templates, Homepage section add/remove/reorder controls, constant Header Login/Register/Logout & branded Member Portal, uniform locked-aspect-ratio grid boxes, Blog Sidebar, and Previous/Next Blog Post navigation.
-Version: 5.0.0
+Description: Official MILEYM3DIA Studio Flagship WordPress theme featuring editable Services & 2-Column Service Detail pages, Multi-Hero with Background Video & 3-Image Slider (with X/Y focal shift), Street Brush Script accent typography, universal fluid CREATE. CAPTURE. ELEVATE. styling, full Customizer color pickers, Gutenberg Section & Full-Page Templates, Homepage section add/remove/reorder controls, clean Login/Register & instant working file downloads, uniform locked-aspect-ratio grid cards, Blog Sidebar, and Previous/Next Blog Post navigation.
+Version: 5.1.0
 Requires at least: 6.2
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -42,27 +42,35 @@ Tags: dark, custom-colors, custom-logo, custom-menu, featured-images, block-patt
 }
 
 @font-face {
-  font-family: 'Plus Jakarta Sans';
+  font-family: 'Inter';
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('assets/fonts/jakarta-sans-400.woff2') format('woff2');
+  src: url('assets/fonts/inter-400.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Plus Jakarta Sans';
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('assets/fonts/inter-500.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter';
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('assets/fonts/jakarta-sans-600.woff2') format('woff2');
+  src: url('assets/fonts/inter-600.woff2') format('woff2');
 }
 
 @font-face {
-  font-family: 'Plus Jakarta Sans';
+  font-family: 'Inter';
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('assets/fonts/jakarta-sans-700.woff2') format('woff2');
+  src: url('assets/fonts/inter-700.woff2') format('woff2');
 }
 
 @font-face {
@@ -111,7 +119,7 @@ Tags: dark, custom-colors, custom-logo, custom-menu, featured-images, block-patt
 
   --f-display: 'Barlow Condensed', 'Arial Narrow', -apple-system, BlinkMacSystemFont, sans-serif;
   --f-brush: 'Permanent Marker', 'Segoe Script', 'Bradley Hand', cursive;
-  --f-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --f-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --f-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --m3-service-tile-ratio: 4 / 4.6;
@@ -231,10 +239,10 @@ button, input, select, textarea {
 
 .m3-card-title {
   font-family: var(--f-sans);
-  font-size: 1.08rem;
+  font-size: 1.06rem;
   font-weight: 700;
-  line-height: 1.32;
-  letter-spacing: -0.01em;
+  line-height: 1.38;
+  letter-spacing: 0;
 }
 
 .m3-eyebrow {
@@ -1538,6 +1546,13 @@ button, input, select, textarea {
   font-size: 0.72rem;
 }
 
+.m3-cat-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
 .m3-cat-list li a {
   display: flex;
   align-items: center;
@@ -2215,6 +2230,171 @@ button, input, select, textarea {
   border-bottom: 1px solid var(--m3-border);
 }
 
+/* Elevated Dark Contrast Section & Clean Blog Story Typography */
+.m3-section-elevated {
+  background: #0D0F16;
+  color: var(--m3-text);
+  padding: clamp(3.85rem, 6.5vw, 5.75rem) 0;
+  border-top: 1px solid var(--m3-border);
+  border-bottom: 1px solid var(--m3-border);
+}
+
+.m3-blog-story-title {
+  font-family: var(--f-sans);
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--m3-text);
+}
+
+.m3-blog-story-title a:hover {
+  color: var(--m3-red);
+}
+
+.m3-blog-story-excerpt {
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--m3-text-sec);
+  margin-top: 0.5rem;
+}
+
+/* 2-Column Single Service Detail Layout */
+.m3-service-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(300px, 370px);
+  gap: 2.35rem;
+  align-items: start;
+}
+
+.m3-service-detail-aside {
+  position: sticky;
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.m3-service-summary-card,
+.m3-service-switcher {
+  background: var(--m3-surface);
+  border: 1px solid var(--m3-border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.55rem;
+}
+
+.m3-service-rate-line {
+  font-family: var(--f-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--m3-red);
+  background: var(--m3-red-soft);
+  border: 1px solid rgba(238, 36, 43, 0.35);
+  border-radius: var(--radius-sm);
+  padding: 0.42rem 0.7rem;
+  margin-top: 0.65rem;
+}
+
+.m3-service-check-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.58rem;
+  margin-top: 1.15rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--m3-border);
+  font-size: 0.9rem;
+  color: var(--m3-text);
+}
+
+.m3-service-check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+}
+
+.m3-service-switcher .m3-cat-list li a.is-current-service {
+  border-color: var(--m3-red);
+  background: var(--m3-red-soft);
+  color: var(--m3-white);
+  font-weight: 700;
+}
+
+.m3-service-options-block {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--m3-border);
+}
+
+.m3-service-options-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+
+.m3-service-option-row {
+  background: var(--m3-surface);
+  border: 1px solid var(--m3-border);
+  border-radius: var(--radius-md);
+  padding: 1.3rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.7rem;
+  transition: border-color var(--ease-smooth);
+}
+
+.m3-service-option-row:hover {
+  border-color: var(--m3-red);
+}
+
+.m3-service-option-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.m3-service-option-title {
+  font-family: var(--f-sans);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--m3-text);
+}
+
+.m3-service-option-rate {
+  font-family: var(--f-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--m3-red);
+  white-space: nowrap;
+}
+
+.m3-service-option-desc {
+  font-size: 0.89rem;
+  line-height: 1.58;
+  color: var(--m3-text-sec);
+}
+
+.m3-service-option-foot {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--m3-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.m3-portal-loggedin-card {
+  max-width: 620px;
+  margin: 0 auto;
+  background: var(--m3-surface);
+  border: 1px solid var(--m3-border-strong);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.85rem, 4vw, 2.75rem);
+}
+
 /* Single Blog Post — Previous Post / Next Post Dual Cards */
 .m3-post-nav {
   margin-top: 2.85rem;
@@ -2229,7 +2409,7 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   gap: 0.95rem;
-  padding: 0.95rem 1.05rem;
+  padding: 1rem 1.1rem;
   background: var(--m3-surface);
   border: 1px solid var(--m3-border);
   border-radius: var(--radius-md);
@@ -2268,7 +2448,7 @@ button, input, select, textarea {
 .m3-post-nav-body {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.28rem;
   min-width: 0;
 }
 
@@ -2282,14 +2462,10 @@ button, input, select, textarea {
 }
 
 .m3-post-nav-title {
-  font-size: 0.95rem;
-  font-weight: 700;
+  font-size: 0.92rem;
+  font-weight: 600;
   color: var(--m3-text);
-  line-height: 1.3;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  line-height: 1.38;
 }
 
 /* Gutenberg Section Templates & Full-Page Canvas Builder Helpers */
@@ -2404,6 +2580,7 @@ button, input, select, textarea {
   .m3-blog-layout,
   .m3-blog-layout--left,
   .m3-resource-single-grid,
+  .m3-service-detail-grid,
   .m3-portfolio-featured,
   .m3-resource-spotlight,
   .m3-service-row,
@@ -2421,7 +2598,8 @@ button, input, select, textarea {
   }
 
   .m3-sidebar,
-  .m3-resource-buy-card {
+  .m3-resource-buy-card,
+  .m3-service-detail-aside {
     position: static;
   }
 
@@ -2481,6 +2659,7 @@ button, input, select, textarea {
   .m3-blog-story,
   .m3-portfolio-bento,
   .m3-minijob-grid,
+  .m3-service-options-list,
   .m3-post-nav {
     grid-template-columns: 1fr;
   }

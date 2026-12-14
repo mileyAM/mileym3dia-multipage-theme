@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'M3_STUDIO_VERSION', '5.0.0' );
+define( 'M3_STUDIO_VERSION', '5.1.0' );
 
 require_once get_theme_file_path( 'inc/customizer.php' );
 require_once get_theme_file_path( 'inc/services-cpt.php' );
@@ -345,15 +345,56 @@ function m3_hud_render_resource_meta_box( $post ) {
 		<input type="text" id="m3_resource_price" name="m3_resource_price" value="<?php echo esc_attr( $price ); ?>" class="regular-text" />
 	</p>
 	<p>
-		<label for="m3_resource_download_url"><strong><?php esc_html_e( 'Direct Download / Checkout URL (Media Library ZIP, Google Drive, Gumroad, etc.)', 'mileym3dia-hud' ); ?></strong></label><br />
-		<input type="url" id="m3_resource_download_url" name="m3_resource_download_url" value="<?php echo esc_attr( $dl_url ); ?>" class="large-text" placeholder="https://..." />
+		<label for="m3_resource_download_url"><strong><?php esc_html_e( 'Download File (Upload ZIP/PDF/Pack from Media Library or paste external URL)', 'mileym3dia-hud' ); ?></strong></label><br />
+		<span style="display:flex; gap:8px; align-items:center; margin-top:4px;">
+			<input type="url" id="m3_resource_download_url" name="m3_resource_download_url" value="<?php echo esc_attr( $dl_url ); ?>" class="large-text" style="flex:1;" placeholder="https://... (leave blank to serve automatic starter .ZIP)" />
+			<button type="button" class="button button-secondary" id="m3_upload_resource_file_btn"><?php esc_html_e( 'Choose / Upload File', 'mileym3dia-hud' ); ?></button>
+		</span>
 	</p>
 	<p>
-		<label for="m3_resource_btn_label"><strong><?php esc_html_e( 'Download Button Label (default: DOWNLOAD RESOURCE ↓)', 'mileym3dia-hud' ); ?></strong></label><br />
+		<label for="m3_resource_btn_label"><strong><?php esc_html_e( 'Download Button Label (default: DOWNLOAD FREE ↓)', 'mileym3dia-hud' ); ?></strong></label><br />
 		<input type="text" id="m3_resource_btn_label" name="m3_resource_btn_label" value="<?php echo esc_attr( $btn_lbl ); ?>" class="regular-text" />
 	</p>
+	<script>
+	(function(){
+		var btn = document.getElementById('m3_upload_resource_file_btn');
+		var inp = document.getElementById('m3_resource_download_url');
+		if (!btn || !inp) return;
+		var frame = null;
+		btn.addEventListener('click', function(e){
+			e.preventDefault();
+			if (typeof wp === 'undefined' || !wp.media) return;
+			if (frame) { frame.open(); return; }
+			frame = wp.media({
+				title: 'Select or Upload Downloadable File',
+				button: { text: 'Use This File' },
+				multiple: false
+			});
+			frame.on('select', function(){
+				var att = frame.state().get('selection').first().toJSON();
+				if (att && att.url) { inp.value = att.url; }
+			});
+			frame.open();
+		});
+	})();
+	</script>
 	<?php
 }
+
+/**
+ * Enqueue WordPress Media Library uploader on m3_resource edit screens for 1-click file attachment.
+ *
+ * @param string $hook Current admin screen hook.
+ */
+function m3_hud_admin_enqueue_media( $hook ) {
+	if ( in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( $screen && 'm3_resource' === $screen->post_type ) {
+			wp_enqueue_media();
+		}
+	}
+}
+add_action( 'admin_enqueue_scripts', 'm3_hud_admin_enqueue_media' );
 
 /**
  * Save Resource meta box fields.
@@ -816,6 +857,8 @@ function m3_hud_fallback_menu() {
 
 		if ( 'home' === $key && is_front_page() ) {
 			$active = true;
+		} elseif ( 'services' === $key && is_singular( 'm3_service' ) ) {
+			$active = true;
 		} elseif ( 'blog' === $key && ( is_home() || is_singular( 'post' ) || is_category() || is_tag() ) ) {
 			$active = true;
 		} elseif ( 'resources' === $key && ( is_singular( 'm3_resource' ) || is_tax( 'resource_type' ) ) ) {
@@ -838,7 +881,7 @@ function m3_hud_fallback_menu() {
 }
 
 /**
- * Highlight parent nav item on Single Resource, Single Project, and Single Blog Post views.
+ * Highlight parent nav item on Single Service, Single Resource, Single Project, and Single Blog Post views.
  *
  * @param string[] $classes Menu item classes.
  * @param WP_Post  $item    Menu item object.
@@ -850,7 +893,9 @@ function m3_hud_nav_active_classes( $classes, $item ) {
 	}
 	$oid = (int) $item->object_id;
 
-	if ( ( is_singular( 'm3_resource' ) || is_tax( 'resource_type' ) ) && $oid === m3_hud_page_id( 'resources' ) ) {
+	if ( is_singular( 'm3_service' ) && $oid === m3_hud_page_id( 'services' ) ) {
+		$classes[] = 'current-menu-item';
+	} elseif ( ( is_singular( 'm3_resource' ) || is_tax( 'resource_type' ) ) && $oid === m3_hud_page_id( 'resources' ) ) {
 		$classes[] = 'current-menu-item';
 	} elseif ( ( is_singular( 'm3_portfolio' ) || is_tax( 'project_type' ) ) && $oid === m3_hud_page_id( 'portfolio' ) ) {
 		$classes[] = 'current-menu-item';
@@ -1385,9 +1430,11 @@ function m3_hud_ensure_filter_terms() {
 		$haystack = strtolower( ( $legacy_name ? $legacy_name . ' ' : '' ) . $p_post->post_title . ' ' . get_post_meta( $p_post->ID, '_m3_project_spec', true ) );
 		if ( preg_match( '/(web|wordpress|website|storefront|platform)/', $haystack ) ) {
 			$inferred = 'Websites';
+		} elseif ( preg_match( '/(original score|synth score|soundtrack|mix|master|\bep\b|beat|vocal)/', $haystack ) ) {
+			$inferred = 'Music';
 		} elseif ( preg_match( '/(video|film|anamorphic|gimbal|commercial|reel|shoot)/', $haystack ) ) {
 			$inferred = 'Video';
-		} elseif ( preg_match( '/(music|audio|score|mix|master|ep|beat|vocal)/', $haystack ) ) {
+		} elseif ( preg_match( '/(music|audio)/', $haystack ) ) {
 			$inferred = 'Music';
 		} elseif ( preg_match( '/(brand|identity|logo|packaging|streetwear|capsule)/', $haystack ) ) {
 			$inferred = 'Branding';

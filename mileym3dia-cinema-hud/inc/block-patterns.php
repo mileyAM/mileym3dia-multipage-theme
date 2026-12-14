@@ -125,14 +125,14 @@ function m3_hud_get_section_pattern_defs() {
 		),
 
 		'section-about-split' => array(
-			'title'       => __( 'Section: Light-Contrast Studio Story Split', 'mileym3dia-hud' ),
-			'description' => __( '2-column light studio story section with image frame and CTA.', 'mileym3dia-hud' ),
-			'content'     => '<!-- wp:group {"className":"m3-pattern-section m3-section-light","layout":{"type":"default"}} -->
-<div class="wp-block-group m3-pattern-section m3-section-light"><div class="m3-wrap m3-grid-2">
+			'title'       => __( 'Section: Studio Story Split', 'mileym3dia-hud' ),
+			'description' => __( '2-column elevated studio story section with image frame and CTA.', 'mileym3dia-hud' ),
+			'content'     => '<!-- wp:group {"className":"m3-pattern-section m3-section-elevated","layout":{"type":"default"}} -->
+<div class="wp-block-group m3-pattern-section m3-section-elevated"><div class="m3-wrap m3-grid-2">
 <!-- wp:image {"sizeSlug":"large","className":"m3-pattern-frame"} --><figure class="wp-block-image size-large m3-pattern-frame"><img src="' . $img_brand . '" alt="About MILEYM3DIA"/></figure><!-- /wp:image -->
 <!-- wp:group -->
 <div class="wp-block-group">
-<!-- wp:paragraph {"className":"m3-eyebrow m3-eyebrow-dark"} --><p class="m3-eyebrow m3-eyebrow-dark">ABOUT MILEYM3DIA</p><!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"m3-eyebrow"} --><p class="m3-eyebrow">ABOUT MILEYM3DIA</p><!-- /wp:paragraph -->
 <!-- wp:heading {"className":"m3-h2"} --><h2 class="wp-block-heading m3-h2">MORE THAN A STUDIO.<br>IT\'S A MINDSET.</h2><!-- /wp:heading -->
 <!-- wp:paragraph --><p>MILEYM3DIA is an independent creative studio focused on helping creators, brands, and businesses bring their ideas to life through high-quality visuals, sound, and digital tools.</p><!-- /wp:paragraph -->
 <!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button {"className":"m3-btn-block-primary"} --><div class="wp-block-button m3-btn-block-primary"><a class="wp-block-button__link wp-element-button" href="' . $url_about . '">LEARN MORE ›</a></div><!-- /wp:button --></div><!-- /wp:buttons -->
@@ -178,16 +178,16 @@ function m3_hud_get_section_pattern_defs() {
 		),
 
 		'section-minijobs' => array(
-			'title'       => __( 'Section: Mini-Jobs & Sub-Services Pricing Grid', 'mileym3dia-hud' ),
-			'description' => __( '2x2 uniform grid of editable Mini-Jobs with starting rates and inquiry buttons.', 'mileym3dia-hud' ),
+			'title'       => __( 'Section: Service Packages & Pricing Grid', 'mileym3dia-hud' ),
+			'description' => __( '2-column uniform grid of editable service options with starting rates and inquiry buttons.', 'mileym3dia-hud' ),
 			'content'     => '<!-- wp:group {"className":"m3-pattern-section m3-section-dark","layout":{"type":"default"}} -->
 <div class="wp-block-group m3-pattern-section m3-section-dark"><div class="m3-wrap">
-<!-- wp:paragraph {"className":"m3-eyebrow"} --><p class="m3-eyebrow">FOCUSED PACKAGES &amp; MINI-JOBS</p><!-- /wp:paragraph -->
-<!-- wp:heading {"className":"m3-h2"} --><h2 class="wp-block-heading m3-h2">PICK A SPECIFIC JOB OR REQUEST CUSTOM</h2><!-- /wp:heading -->
+<!-- wp:paragraph {"className":"m3-eyebrow"} --><p class="m3-eyebrow">PACKAGES &amp; OPTIONS</p><!-- /wp:paragraph -->
+<!-- wp:heading {"className":"m3-h2"} --><h2 class="wp-block-heading m3-h2">STRAIGHTFORWARD PROJECT OPTIONS</h2><!-- /wp:heading -->
 <!-- wp:columns -->
 <div class="wp-block-columns">
-<!-- wp:column {"className":"m3-card-block"} --><div class="wp-block-column m3-card-block"><!-- wp:paragraph {"className":"m3-meta-mono"} --><p class="m3-meta-mono">FROM $250 &bull; FAST TURNAROUND</p><!-- /wp:paragraph --><!-- wp:heading {"level":3,"className":"m3-h3"} --><h3 class="wp-block-heading m3-h3">Starter Shoot or Edit Package</h3><!-- /wp:heading --><!-- wp:paragraph --><p>Focused single-deliverable production or post-production job ready for social and web release.</p><!-- /wp:paragraph --><!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button {"className":"m3-btn-block-primary"} --><div class="wp-block-button m3-btn-block-primary"><a class="wp-block-button__link wp-element-button" href="' . $url_contact . '">BOOK THIS JOB ›</a></div><!-- /wp:button --></div><!-- /wp:buttons --></div><!-- /wp:column -->
-<!-- wp:column {"className":"m3-card-block"} --><div class="wp-block-column m3-card-block"><!-- wp:paragraph {"className":"m3-meta-mono"} --><p class="m3-meta-mono">FROM $450 &bull; FULL CAMPAIGN</p><!-- /wp:paragraph --><!-- wp:heading {"level":3,"className":"m3-h3"} --><h3 class="wp-block-heading m3-h3">Flagship Production &amp; Cutdowns</h3><!-- /wp:heading --><!-- wp:paragraph --><p>Complete creative direction, primary 4K master deliverable, and vertical social cutdowns.</p><!-- /wp:paragraph --><!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button {"className":"m3-btn-block-primary"} --><div class="wp-block-button m3-btn-block-primary"><a class="wp-block-button__link wp-element-button" href="' . $url_contact . '">BOOK THIS JOB ›</a></div><!-- /wp:button --></div><!-- /wp:buttons --></div><!-- /wp:column -->
+<!-- wp:column {"className":"m3-card-block"} --><div class="wp-block-column m3-card-block"><!-- wp:paragraph {"className":"m3-meta-mono"} --><p class="m3-meta-mono">FROM $250 &bull; FAST TURNAROUND</p><!-- /wp:paragraph --><!-- wp:heading {"level":3,"className":"m3-h3"} --><h3 class="wp-block-heading m3-h3">Starter Shoot or Edit Package</h3><!-- /wp:heading --><!-- wp:paragraph --><p>Focused single-deliverable production or post-production project ready for social and web release.</p><!-- /wp:paragraph --><!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button {"className":"m3-btn-block-primary"} --><div class="wp-block-button m3-btn-block-primary"><a class="wp-block-button__link wp-element-button" href="' . $url_contact . '">GET A QUOTE ›</a></div><!-- /wp:button --></div><!-- /wp:buttons --></div><!-- /wp:column -->
+<!-- wp:column {"className":"m3-card-block"} --><div class="wp-block-column m3-card-block"><!-- wp:paragraph {"className":"m3-meta-mono"} --><p class="m3-meta-mono">FROM $450 &bull; FULL CAMPAIGN</p><!-- /wp:paragraph --><!-- wp:heading {"level":3,"className":"m3-h3"} --><h3 class="wp-block-heading m3-h3">Flagship Production &amp; Cutdowns</h3><!-- /wp:heading --><!-- wp:paragraph --><p>Complete creative direction, primary 4K master deliverable, and vertical social cutdowns.</p><!-- /wp:paragraph --><!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button {"className":"m3-btn-block-primary"} --><div class="wp-block-button m3-btn-block-primary"><a class="wp-block-button__link wp-element-button" href="' . $url_contact . '">GET A QUOTE ›</a></div><!-- /wp:button --></div><!-- /wp:buttons --></div><!-- /wp:column -->
 </div>
 <!-- /wp:columns -->
 </div></div>
@@ -203,7 +203,7 @@ function m3_hud_get_section_pattern_defs() {
 <div class="wp-block-group">
 <!-- wp:paragraph {"className":"m3-eyebrow"} --><p class="m3-eyebrow">LET\'S WORK TOGETHER</p><!-- /wp:paragraph -->
 <!-- wp:heading {"className":"m3-h2"} --><h2 class="wp-block-heading m3-h2">BRING YOUR VISION TO LIFE.</h2><!-- /wp:heading -->
-<!-- wp:paragraph --><p>From one-off mini-jobs to full flagship builds — CREATE. CAPTURE. <span class="m3-elevate-word">ELEVATE.</span></p><!-- /wp:paragraph -->
+<!-- wp:paragraph --><p>From single projects to ongoing creative partnerships — CREATE. CAPTURE. <span class="m3-elevate-word">ELEVATE.</span></p><!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 <!-- wp:buttons --><div class="wp-block-buttons"><!-- wp:button {"className":"m3-btn-block-primary"} --><div class="wp-block-button m3-btn-block-primary"><a class="wp-block-button__link wp-element-button" href="' . $url_contact . '">GET A QUOTE ›</a></div><!-- /wp:button --></div><!-- /wp:buttons -->
@@ -254,17 +254,17 @@ function m3_hud_register_block_patterns() {
 		),
 		'page-services-full' => array(
 			'title'       => __( 'Full Page: Services & Capabilities Showcase', 'mileym3dia-hud' ),
-			'description' => __( 'Services overview page with 4-column services, mini-jobs pricing grid, 3-step process, and CTA.', 'mileym3dia-hud' ),
+			'description' => __( 'Services overview page with 4-column services, project packages grid, 3-step process, and CTA.', 'mileym3dia-hud' ),
 			'parts'       => array( 'section-services-grid', 'section-minijobs', 'section-process', 'section-cta' ),
 		),
 		'page-service-detail-full' => array(
-			'title'       => __( 'Full Page: Single Service Category + Mini-Jobs', 'mileym3dia-hud' ),
-			'description' => __( 'Service category landing page with hero, mini-jobs breakdown, workflow steps, and quote CTA.', 'mileym3dia-hud' ),
+			'title'       => __( 'Full Page: Single Service Detail Page', 'mileym3dia-hud' ),
+			'description' => __( 'Service detail page with hero, project packages, workflow steps, and quote CTA.', 'mileym3dia-hud' ),
 			'parts'       => array( 'section-hero', 'section-minijobs', 'section-process', 'section-cta' ),
 		),
 		'page-about-full' => array(
 			'title'       => __( 'Full Page: About MILEYM3DIA Studio', 'mileym3dia-hud' ),
-			'description' => __( 'Studio story page with 4-pillar capability row, light-contrast story split, featured work, and CTA.', 'mileym3dia-hud' ),
+			'description' => __( 'Studio story page with 4-pillar capability row, story split, featured work, and CTA.', 'mileym3dia-hud' ),
 			'parts'       => array( 'section-pillars', 'section-about-split', 'section-featured-work', 'section-cta' ),
 		),
 		'page-creator-hub-full' => array(
@@ -274,7 +274,7 @@ function m3_hud_register_block_patterns() {
 		),
 		'page-landing-full' => array(
 			'title'       => __( 'Full Page: Campaign / Promo Landing Page', 'mileym3dia-hud' ),
-			'description' => __( 'High-converting campaign page with hero, partner strip, mini-jobs packages, and CTA.', 'mileym3dia-hud' ),
+			'description' => __( 'High-converting campaign page with hero, partner strip, packages grid, and CTA.', 'mileym3dia-hud' ),
 			'parts'       => array( 'section-hero', 'section-partners', 'section-minijobs', 'section-cta' ),
 		),
 	);

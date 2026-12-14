@@ -47,17 +47,17 @@ get_template_part(
 		</div>
 	</section>
 
-	<section class="m3-section-light">
+	<section class="m3-section-elevated">
 		<div class="m3-wrap m3-grid-2">
 			<div>
-				<span class="m3-eyebrow m3-eyebrow-dark"><?php esc_html_e( 'OUR STORY', 'mileym3dia-hud' ); ?></span>
+				<span class="m3-eyebrow"><?php esc_html_e( 'OUR STORY', 'mileym3dia-hud' ); ?></span>
 				<h2 class="m3-h2" style="margin-bottom: 1rem;">
 					<?php echo wp_kses_post( m3_hud_brand_text( 'THE STORY BEHIND MILEYM3DIA.' ) ); ?>
 				</h2>
-				<p style="color: var(--m3-text-dark-sec); margin-bottom: 1rem;">
+				<p style="color: var(--m3-text-sec); margin-bottom: 1rem;">
 					<?php esc_html_e( 'What started as a passion for music and visual storytelling has grown into a creative studio built to help others bring their ideas to life.', 'mileym3dia-hud' ); ?>
 				</p>
-				<p style="color: var(--m3-text-dark-sec); margin-bottom: 1.65rem;">
+				<p style="color: var(--m3-text-sec); margin-bottom: 1.65rem;">
 					<?php echo wp_kses_post( m3_hud_brand_text( 'Across video production, custom WordPress web design, music production, and digital tools — MILEYM3DIA brings hands-on craft under one roof for creators, businesses, and independent artists.' ) ); ?>
 				</p>
 				<a href="<?php echo esc_url( m3_hud_page_url( 'portfolio' ) ); ?>" class="m3-btn m3-btn-primary">
@@ -85,37 +85,35 @@ get_template_part(
 					<div>
 						<span class="m3-accent-red" style="font-weight:700; font-size:0.8rem;">01</span>
 						<h3 class="m3-h3" style="margin-top:0.5rem;"><?php esc_html_e( 'CREATIVITY', 'mileym3dia-hud' ); ?></h3>
-						<p style="font-size:0.9rem; color:var(--m3-text-sec); margin-top:0.4rem;"><?php esc_html_e( 'Ideas without limits — crafted to stand out.', 'mileym3dia-hud' ); ?></p>
+						<p style="font-size:0.9rem; color:var(--m3-text-sec); margin-top:0.45rem;"><?php esc_html_e( 'Ideas without limits — crafted to stand out.', 'mileym3dia-hud' ); ?></p>
 					</div>
-					<span class="m3-meta-mono"><?php echo wp_kses_post( m3_hud_brand_text( 'MILEYM3DIA' ) ); ?></span>
 				</div>
 				<div class="m3-feature-box">
 					<div>
 						<span class="m3-accent-red" style="font-weight:700; font-size:0.8rem;">02</span>
 						<h3 class="m3-h3" style="margin-top:0.5rem;"><?php esc_html_e( 'QUALITY', 'mileym3dia-hud' ); ?></h3>
-						<p style="font-size:0.9rem; color:var(--m3-text-sec); margin-top:0.4rem;"><?php esc_html_e( 'Do it right across every frame, mix, and line of code.', 'mileym3dia-hud' ); ?></p>
+						<p style="font-size:0.9rem; color:var(--m3-text-sec); margin-top:0.45rem;"><?php esc_html_e( 'Do it right across every frame, mix, and line of code.', 'mileym3dia-hud' ); ?></p>
 					</div>
-					<span class="m3-meta-mono"><?php echo wp_kses_post( m3_hud_brand_text( 'MILEYM3DIA' ) ); ?></span>
 				</div>
 				<div class="m3-feature-box">
 					<div>
 						<span class="m3-accent-red" style="font-weight:700; font-size:0.8rem;">03</span>
 						<h3 class="m3-h3" style="margin-top:0.5rem;"><?php esc_html_e( 'COMMUNITY', 'mileym3dia-hud' ); ?></h3>
-						<p style="font-size:0.9rem; color:var(--m3-text-sec); margin-top:0.4rem;"><?php esc_html_e( 'Creators supporting creators with shared tools.', 'mileym3dia-hud' ); ?></p>
+						<p style="font-size:0.9rem; color:var(--m3-text-sec); margin-top:0.45rem;"><?php esc_html_e( 'Creators supporting creators with shared tools.', 'mileym3dia-hud' ); ?></p>
 					</div>
-					<span class="m3-meta-mono"><?php echo wp_kses_post( m3_hud_brand_text( 'MILEYM3DIA' ) ); ?></span>
 				</div>
 				<div class="m3-feature-box">
 					<div>
 						<span class="m3-accent-red" style="font-weight:700; font-size:0.8rem;">04</span>
 						<h3 class="m3-h3" style="margin-top:0.5rem;"><?php esc_html_e( 'REAL RESULTS', 'mileym3dia-hud' ); ?></h3>
-						<p style="font-size:0.9rem; color:var(--m3-text-sec); margin-top:0.4rem;"><?php esc_html_e( 'Work built to make a lasting impact.', 'mileym3dia-hud' ); ?></p>
+						<p style="font-size:0.9rem; color:var(--m3-text-sec); margin-top:0.45rem;"><?php esc_html_e( 'Work built to make a lasting impact.', 'mileym3dia-hud' ); ?></p>
 					</div>
-					<span class="m3-meta-mono"><?php echo wp_kses_post( m3_hud_brand_text( 'MILEYM3DIA' ) ); ?></span>
 				</div>
 			</div>
 		</div>
 	</section>
+
+	<?php get_template_part( 'template-parts/sections/section-cta' ); ?>
 </main>
 
 <?php

@@ -2,8 +2,10 @@
 /**
  * Template Name: M3 Resources — Downloads
  *
- * Distinct Architecture: Always-Visible Search & Category Filter Toolbar +
- * Flagship Download Spotlight Banner + Spec-Strip Utility Cards (all opening Single Item Pages).
+ * Clean, uncluttered Resource & Download Library:
+ *   - Search & Category Filter Toolbar
+ *   - Uniform 3-column grid (no duplicated items, no redundant OPEN DOWNLOAD / GUEST BROWSING clutter)
+ *   - Optional Spotlight Banner mode in Customizer without duplicating item #1
  *
  * @package mileym3dia-hud
  */
@@ -14,7 +16,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 get_header();
 
-$m3_card_layout = get_theme_mod( 'm3_resources_card_layout', 'spotlight-plus-tools' );
+$m3_card_layout = get_theme_mod( 'm3_resources_card_layout', 'classic-grid' );
 $m3_res_terms   = get_terms(
 	array(
 		'taxonomy'   => 'resource_type',
@@ -22,7 +24,6 @@ $m3_res_terms   = get_terms(
 	)
 );
 
-// Always guarantee filter buttons even on fresh/migrated databases.
 $m3_filter_items = array();
 if ( ! is_wp_error( $m3_res_terms ) && ! empty( $m3_res_terms ) ) {
 	foreach ( $m3_res_terms as $rt ) {
@@ -45,7 +46,7 @@ get_template_part(
 		'eyebrow'     => 'RESOURCES & TOOLS',
 		'headline'    => 'TOOLS, TEMPLATES &',
 		'accent_word' => 'FREE DOWNLOADS.',
-		'lead'        => 'Presets, LUTs, templates, and practical guides built to speed up your creative workflow. Click any item to inspect specs and download.',
+		'lead'        => 'LUTs, presets, templates, and production checklists ready to download and use in your workflow.',
 	)
 );
 
@@ -62,7 +63,6 @@ $m3_res_query = new WP_Query(
 
 <main id="primary" class="m3-section-dark">
 	<div class="m3-wrap">
-		<!-- Always-Visible Search & Category Filter Toolbar -->
 		<div class="m3-filter-toolbar" data-m3-filter-toolbar="hudResScope">
 			<div class="m3-filters" role="toolbar" aria-label="<?php esc_attr_e( 'Filter resources by type', 'mileym3dia-hud' ); ?>">
 				<button type="button" class="m3-filter-btn is-active" data-filter="all" aria-pressed="true"><?php esc_html_e( 'All Tools', 'mileym3dia-hud' ); ?></button>
@@ -79,57 +79,29 @@ $m3_res_query = new WP_Query(
 					type="search"
 					id="m3-resources-search"
 					class="m3-filter-search"
-					placeholder="<?php esc_attr_e( 'Search tools & downloads...', 'mileym3dia-hud' ); ?>"
+					placeholder="<?php esc_attr_e( 'Search downloads...', 'mileym3dia-hud' ); ?>"
 					autocomplete="off"
 				/>
 			</div>
 		</div>
 
-		<!-- Clear Access Status Bar (Shows Guest vs Logged-In Member Download State) -->
-		<div class="m3-access-status-bar">
-			<?php if ( is_user_logged_in() ) : ?>
-				<?php $m3_cu = wp_get_current_user(); ?>
-				<div class="m3-access-status-copy">
-					<span class="m3-access-pill m3-access-pill--unlocked"><?php esc_html_e( 'MEMBER SESSION ACTIVE', 'mileym3dia-hud' ); ?></span>
-					<span>
-						<?php echo esc_html( sprintf( __( 'Signed in as %s — all Public and Member-Only downloads below are unlocked.', 'mileym3dia-hud' ), $m3_cu->display_name ?: $m3_cu->user_login ) ); ?>
-					</span>
-				</div>
-				<a href="<?php echo esc_url( wp_logout_url( get_permalink() ) ); ?>" class="m3-btn m3-btn-outline m3-btn-sm">
-					<?php esc_html_e( 'LOG OUT', 'mileym3dia-hud' ); ?>
-				</a>
-			<?php else : ?>
-				<div class="m3-access-status-copy">
-					<span class="m3-access-pill m3-access-pill--public"><?php esc_html_e( 'GUEST BROWSING', 'mileym3dia-hud' ); ?></span>
-					<span><?php esc_html_e( 'Items marked OPEN DOWNLOAD are instant. Sign in or create a free account to unlock Member-Only packs.', 'mileym3dia-hud' ); ?></span>
-				</div>
-				<a href="<?php echo esc_url( m3_hud_login_url( get_permalink() ) ); ?>" class="m3-btn m3-btn-primary m3-btn-sm">
-					<?php esc_html_e( 'LOGIN / REGISTER ›', 'mileym3dia-hud' ); ?>
-				</a>
-			<?php endif; ?>
-		</div>
-
 		<div id="hudResScope">
 			<?php
+			$m3_spotlight_id = 0;
 			if ( 'spotlight-plus-tools' === $m3_card_layout && $m3_res_query->have_posts() ) :
 				$m3_res_query->the_post();
-				$spot_id     = get_the_ID();
-				$spot_badge  = get_post_meta( $spot_id, '_m3_resource_badge', true );
-				$spot_format = get_post_meta( $spot_id, '_m3_resource_format', true );
-				$spot_compat = get_post_meta( $spot_id, '_m3_resource_compat', true );
-				$spot_access = m3_hud_resource_access_info( $spot_id );
+				$m3_spotlight_id = get_the_ID();
+				$spot_format     = get_post_meta( $m3_spotlight_id, '_m3_resource_format', true );
+				$spot_compat     = get_post_meta( $m3_spotlight_id, '_m3_resource_compat', true );
+				$spot_access     = m3_hud_resource_access_info( $m3_spotlight_id );
 				?>
-				<!-- Flagship Featured Download Spotlight -->
 				<article class="m3-resource-spotlight" data-m3-spotlight="1">
 					<a href="<?php the_permalink(); ?>" class="m3-resource-spotlight-media">
-						<img src="<?php echo esc_url( m3_hud_card_image( $spot_id, 0 ) ); ?>" alt="<?php the_title_attribute(); ?>" />
+						<img src="<?php echo esc_url( m3_hud_card_image( $m3_spotlight_id, 0 ) ); ?>" alt="<?php the_title_attribute(); ?>" />
 					</a>
 					<div class="m3-resource-spotlight-body">
 						<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem;">
-							<span class="m3-badge"><span class="m3-badge-dot"></span> <?php echo esc_html( $spot_badge ? $spot_badge : 'FEATURED DOWNLOAD' ); ?></span>
-							<span class="m3-access-pill <?php echo esc_attr( $spot_access['status_class'] ); ?>">
-								<?php echo esc_html( $spot_access['status_label'] ); ?>
-							</span>
+							<span class="m3-badge"><span class="m3-badge-dot"></span> <?php echo esc_html( $spot_access['card_badge'] ); ?></span>
 							<?php if ( ! empty( $spot_format ) ) : ?>
 								<span class="m3-meta-mono"><?php echo esc_html( $spot_format ); ?></span>
 							<?php endif; ?>
@@ -142,15 +114,15 @@ $m3_res_query = new WP_Query(
 						</p>
 						<?php if ( ! empty( $spot_compat ) ) : ?>
 							<div class="m3-tool-spec-strip" style="margin-top: 0;">
-								<?php echo esc_html( 'WORKS WITH: ' . $spot_compat ); ?>
+								<?php echo esc_html( $spot_compat ); ?>
 							</div>
 						<?php endif; ?>
 						<div style="display: flex; flex-wrap: wrap; gap: 0.75rem; padding-top: 0.25rem;">
-							<a href="<?php the_permalink(); ?>" class="m3-btn m3-btn-primary m3-btn-sm">
-								<?php esc_html_e( 'OPEN & DOWNLOAD ›', 'mileym3dia-hud' ); ?>
+							<a href="<?php echo esc_url( $spot_access['action_url'] ); ?>" class="m3-btn m3-btn-primary m3-btn-sm">
+								<?php echo esc_html( $spot_access['button_label'] ); ?>
 							</a>
-							<a href="<?php echo esc_url( m3_hud_page_url( 'creator-hub' ) ); ?>" class="m3-btn m3-btn-outline m3-btn-sm">
-								<?php esc_html_e( 'JOIN CREATOR HUB', 'mileym3dia-hud' ); ?>
+							<a href="<?php the_permalink(); ?>" class="m3-btn m3-btn-outline m3-btn-sm">
+								<?php esc_html_e( 'VIEW DETAILS', 'mileym3dia-hud' ); ?>
 							</a>
 						</div>
 					</div>
@@ -167,6 +139,7 @@ $m3_res_query = new WP_Query(
 					while ( $m3_res_query->have_posts() ) :
 						$m3_res_query->the_post();
 						$rid     = get_the_ID();
+						$is_dup  = ( $m3_spotlight_id > 0 && $rid === $m3_spotlight_id );
 						$r_terms = get_the_terms( $rid, 'resource_type' );
 						$r_slugs = array();
 						$r_cat   = __( 'RESOURCE', 'mileym3dia-hud' );
@@ -192,22 +165,20 @@ $m3_res_query = new WP_Query(
 							}
 						}
 
-						$r_badge  = get_post_meta( $rid, '_m3_resource_badge', true );
 						$r_format = get_post_meta( $rid, '_m3_resource_format', true );
 						$r_price  = get_post_meta( $rid, '_m3_resource_price', true );
 						$r_access = m3_hud_resource_access_info( $rid );
 						?>
-						<article class="m3-card" data-cat="<?php echo esc_attr( implode( ' ', $r_slugs ) ); ?>">
+						<article
+							class="m3-card"
+							data-cat="<?php echo esc_attr( implode( ' ', $r_slugs ) ); ?>"
+							<?php echo $is_dup ? 'data-spotlight-item="1" style="display:none;"' : ''; ?>
+						>
 							<a href="<?php the_permalink(); ?>" class="m3-card-media">
 								<img src="<?php echo esc_url( m3_hud_card_image( $rid, $idx ) ); ?>" alt="<?php the_title_attribute(); ?>" loading="lazy" />
-								<span class="m3-badge"><span class="m3-badge-dot"></span> <?php echo esc_html( $r_badge ? $r_badge : $r_cat ); ?></span>
+								<span class="m3-badge"><span class="m3-badge-dot"></span> <?php echo esc_html( $r_access['card_badge'] ); ?></span>
 							</a>
 							<div class="m3-card-body">
-								<div style="margin-bottom: 0.45rem;">
-									<span class="m3-access-pill <?php echo esc_attr( $r_access['status_class'] ); ?>">
-										<?php echo esc_html( $r_access['status_label'] ); ?>
-									</span>
-								</div>
 								<h2 class="m3-card-title">
 									<a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
 								</h2>
@@ -216,8 +187,8 @@ $m3_res_query = new WP_Query(
 									<div class="m3-tool-spec-strip"><?php echo esc_html( $r_format ); ?></div>
 								<?php endif; ?>
 								<div class="m3-card-foot">
-									<span><?php echo esc_html( $r_price ? strtok( $r_price, '·' ) : $r_cat ); ?></span>
-									<a href="<?php the_permalink(); ?>" class="m3-card-link"><?php esc_html_e( 'OPEN ITEM →', 'mileym3dia-hud' ); ?></a>
+									<span><?php echo esc_html( $r_price ? trim( strtok( $r_price, '·' ) ) : $r_cat ); ?></span>
+									<a href="<?php the_permalink(); ?>" class="m3-card-link"><?php esc_html_e( 'VIEW & DOWNLOAD →', 'mileym3dia-hud' ); ?></a>
 								</div>
 							</div>
 						</article>

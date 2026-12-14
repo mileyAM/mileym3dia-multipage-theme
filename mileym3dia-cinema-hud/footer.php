@@ -100,7 +100,7 @@ $m3_socials = array_filter(
 			</div>
 
 			<div class="m3-footer-col">
-				<h4><?php esc_html_e( 'Resources & Account', 'mileym3dia-hud' ); ?></h4>
+				<h4><?php esc_html_e( 'Resources', 'mileym3dia-hud' ); ?></h4>
 				<?php if ( has_nav_menu( 'footer_resources' ) ) : ?>
 					<?php
 					wp_nav_menu(
@@ -113,13 +113,12 @@ $m3_socials = array_filter(
 					?>
 				<?php else : ?>
 					<ul>
-						<li><a href="<?php echo esc_url( m3_hud_page_url( 'resources' ) ); ?>"><?php esc_html_e( 'Tools & Downloads', 'mileym3dia-hud' ); ?></a></li>
+						<li><a href="<?php echo esc_url( m3_hud_page_url( 'resources' ) ); ?>"><?php esc_html_e( 'Free Downloads', 'mileym3dia-hud' ); ?></a></li>
 						<li><a href="<?php echo esc_url( m3_hud_page_url( 'creator-hub' ) ); ?>"><?php esc_html_e( 'Creator Hub', 'mileym3dia-hud' ); ?></a></li>
 						<?php if ( is_user_logged_in() ) : ?>
-							<li><a href="<?php echo esc_url( m3_hud_login_url() ); ?>"><?php esc_html_e( 'Member Downloads', 'mileym3dia-hud' ); ?></a></li>
 							<li><a href="<?php echo esc_url( wp_logout_url( home_url( '/' ) ) ); ?>"><?php esc_html_e( 'Log Out', 'mileym3dia-hud' ); ?></a></li>
 						<?php else : ?>
-							<li><a href="<?php echo esc_url( m3_hud_login_url() ); ?>"><?php esc_html_e( 'Member Login / Register', 'mileym3dia-hud' ); ?></a></li>
+							<li><a href="<?php echo esc_url( m3_hud_login_url() ); ?>"><?php esc_html_e( 'Login / Register', 'mileym3dia-hud' ); ?></a></li>
 						<?php endif; ?>
 					</ul>
 				<?php endif; ?>
@@ -153,10 +152,7 @@ $m3_socials = array_filter(
 
 		<div class="m3-footer-bottom">
 			<span>
-				&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo wp_kses_post( m3_hud_brand_text( get_bloginfo( 'name' ) ? get_bloginfo( 'name' ) : 'MILEYM3DIA' ) ); ?>. <?php esc_html_e( 'All rights reserved.', 'mileym3dia-hud' ); ?>
-			</span>
-			<span style="letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.72rem;">
-				<?php echo wp_kses_post( m3_hud_motto_text( 'CREATE. CAPTURE. ELEVATE.' ) ); ?>
+				&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo wp_kses_post( m3_hud_brand_text( 'MILEYM3DIA' ) ); ?>. <?php esc_html_e( 'All rights reserved.', 'mileym3dia-hud' ); ?>
 			</span>
 		</div>
 	</div>

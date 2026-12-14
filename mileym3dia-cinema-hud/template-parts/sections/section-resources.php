@@ -1,6 +1,6 @@
 <?php
 /**
- * Section Template: Creator Tools & Downloads Grid (With Clear Access Status Badges)
+ * Section Template: Creator Tools & Downloads Grid (Clean, Zero Redundant Badges)
  *
  * @package mileym3dia-hud
  */
@@ -28,11 +28,11 @@ $m3_res_q   = new WP_Query(
 				<span class="m3-eyebrow"><?php esc_html_e( 'BUILT FOR CREATORS', 'mileym3dia-hud' ); ?></span>
 				<h2 class="m3-h2"><?php echo wp_kses_post( m3_hud_motto_text( get_theme_mod( 'm3_tools_heading', 'TOOLS. RESOURCES. COMMUNITY.' ) ) ); ?></h2>
 				<p style="color: var(--m3-text-sec); margin-top: 0.45rem;">
-					<?php echo wp_kses_post( m3_hud_brand_text( get_theme_mod( 'm3_tools_sub', 'Everything you need to create, learn, download, and grow.' ) ) ); ?>
+					<?php echo wp_kses_post( m3_hud_brand_text( get_theme_mod( 'm3_tools_sub', 'Free LUTs, templates, audio presets, and practical guides ready to download.' ) ) ); ?>
 				</p>
 			</div>
 			<a href="<?php echo esc_url( $m3_res_url ); ?>" class="m3-btn m3-btn-outline m3-btn-sm">
-				<?php esc_html_e( 'EXPLORE RESOURCES →', 'mileym3dia-hud' ); ?>
+				<?php esc_html_e( 'ALL RESOURCES →', 'mileym3dia-hud' ); ?>
 			</a>
 		</div>
 
@@ -43,7 +43,6 @@ $m3_res_q   = new WP_Query(
 				while ( $m3_res_q->have_posts() ) :
 					$m3_res_q->the_post();
 					$rid      = get_the_ID();
-					$r_badge  = get_post_meta( $rid, '_m3_resource_badge', true );
 					$r_format = get_post_meta( $rid, '_m3_resource_format', true );
 					$r_terms  = get_the_terms( $rid, 'resource_type' );
 					$r_cat    = ( is_array( $r_terms ) && ! empty( $r_terms ) ) ? $r_terms[0]->name : __( 'RESOURCE', 'mileym3dia-hud' );
@@ -52,14 +51,9 @@ $m3_res_q   = new WP_Query(
 					<article class="m3-card">
 						<a href="<?php the_permalink(); ?>" class="m3-card-media">
 							<img src="<?php echo esc_url( m3_hud_card_image( $rid, $r_idx ) ); ?>" alt="<?php the_title_attribute(); ?>" loading="lazy" />
-							<span class="m3-badge"><span class="m3-badge-dot"></span> <?php echo esc_html( $r_badge ? $r_badge : $r_cat ); ?></span>
+							<span class="m3-badge"><span class="m3-badge-dot"></span> <?php echo esc_html( $r_access['card_badge'] ); ?></span>
 						</a>
 						<div class="m3-card-body">
-							<div style="margin-bottom: 0.45rem;">
-								<span class="m3-access-pill <?php echo esc_attr( $r_access['status_class'] ); ?>">
-									<?php echo esc_html( $r_access['status_label'] ); ?>
-								</span>
-							</div>
 							<h3 class="m3-card-title">
 								<a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
 							</h3>
@@ -69,7 +63,7 @@ $m3_res_q   = new WP_Query(
 							<?php endif; ?>
 							<div class="m3-card-foot">
 								<span><?php echo esc_html( $r_cat ); ?></span>
-								<a href="<?php the_permalink(); ?>" class="m3-card-link"><?php esc_html_e( 'OPEN ITEM →', 'mileym3dia-hud' ); ?></a>
+								<a href="<?php the_permalink(); ?>" class="m3-card-link"><?php esc_html_e( 'VIEW & DOWNLOAD →', 'mileym3dia-hud' ); ?></a>
 							</div>
 						</div>
 					</article>

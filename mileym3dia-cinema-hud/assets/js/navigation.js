@@ -39,6 +39,10 @@
       }
 
       cards.forEach(function (card) {
+        if (spotlight && card.getAttribute('data-spotlight-item') === '1' && activeFilter === 'all' && query === '') {
+          card.style.display = 'none';
+          return;
+        }
         var catList = (card.getAttribute('data-cat') || '').split(/\s+/);
         var catMatch = (activeFilter === 'all' || catList.indexOf(activeFilter) !== -1);
         var textHay = (card.textContent || '').toLowerCase();

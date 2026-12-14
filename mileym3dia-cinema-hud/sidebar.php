@@ -2,9 +2,6 @@
 /**
  * MILEYM3DIA Studio — Dedicated Blog Sidebar (sidebar.php)
  *
- * Renders user-assigned WordPress widgets when present in "Blog Sidebar",
- * or clean built-in MILEYM3DIA Studio widgets out of the box.
- *
  * @package mileym3dia-hud
  */
 
@@ -28,20 +25,18 @@ $m3_sidebar_bio = get_theme_mod(
 			<?php get_search_form(); ?>
 		</section>
 
-		<!-- Widget 2: About MILEYM3DIA -->
+		<!-- Widget 2: Studio Info -->
 		<section class="m3-widget">
-			<h3 class="m3-widget-title">
-				<span><?php echo wp_kses_post( m3_hud_brand_text( 'About MILEYM3DIA' ) ); ?></span>
-			</h3>
+			<h3 class="m3-widget-title"><?php esc_html_e( 'The Studio', 'mileym3dia-hud' ); ?></h3>
 			<div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.85rem;">
 				<img
 					src="<?php echo esc_url( m3_hud_logo_url() ); ?>"
 					alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>"
-					style="height: 34px; width: auto; object-fit: contain;"
+					style="height: 32px; width: auto; object-fit: contain;"
 				/>
-				<span class="m3-wordmark" style="font-size: 1.3rem;">MILEYM<span class="m3-red-3">3</span>DIA</span>
+				<span class="m3-wordmark" style="font-size: 1.28rem;">MILEYM<span class="m3-red-3">3</span>DIA</span>
 			</div>
-			<p style="font-size: 0.88rem; color: var(--m3-text-sec); margin-bottom: 1rem;">
+			<p style="font-size: 0.89rem; color: var(--m3-text-sec); margin-bottom: 1rem;">
 				<?php echo wp_kses_post( m3_hud_brand_text( $m3_sidebar_bio ) ); ?>
 			</p>
 			<div style="display: flex; flex-wrap: wrap; gap: 0.55rem;">
@@ -49,7 +44,7 @@ $m3_sidebar_bio = get_theme_mod(
 					<?php esc_html_e( 'GET A QUOTE ›', 'mileym3dia-hud' ); ?>
 				</a>
 				<a class="m3-btn m3-btn-outline m3-btn-sm" href="<?php echo esc_url( m3_hud_page_url( 'about' ) ); ?>">
-					<?php esc_html_e( 'ABOUT STUDIO', 'mileym3dia-hud' ); ?>
+					<?php esc_html_e( 'ABOUT', 'mileym3dia-hud' ); ?>
 				</a>
 			</div>
 		</section>
@@ -80,7 +75,7 @@ $m3_sidebar_bio = get_theme_mod(
 			</section>
 		<?php endif; ?>
 
-		<!-- Widget 4: Recent Articles -->
+		<!-- Widget 4: Recent Posts -->
 		<?php
 		$m3_recent = new WP_Query(
 			array(
@@ -122,19 +117,14 @@ $m3_sidebar_bio = get_theme_mod(
 
 		<!-- Widget 5: Free Creator Downloads CTA -->
 		<section class="m3-widget" style="border-color: rgba(238, 36, 43, 0.35);">
-			<span class="m3-eyebrow" style="margin-bottom: 0.35rem;"><?php esc_html_e( 'CREATOR RESOURCES', 'mileym3dia-hud' ); ?></span>
-			<h3 class="m3-h3" style="margin-bottom: 0.45rem;"><?php esc_html_e( 'FREE LUTS, PRESETS & KITS', 'mileym3dia-hud' ); ?></h3>
-			<p style="font-size: 0.86rem; color: var(--m3-text-sec); margin-bottom: 0.95rem;">
-				<?php esc_html_e( 'Download our cinema LUT pack, social reel templates, vocal chains, and production checklists.', 'mileym3dia-hud' ); ?>
+			<span class="m3-eyebrow" style="margin-bottom: 0.35rem;"><?php esc_html_e( 'FREE RESOURCES', 'mileym3dia-hud' ); ?></span>
+			<h3 class="m3-h3" style="margin-bottom: 0.45rem;"><?php esc_html_e( 'LUTS, PRESETS & KITS', 'mileym3dia-hud' ); ?></h3>
+			<p style="font-size: 0.88rem; color: var(--m3-text-sec); margin-bottom: 0.95rem;">
+				<?php esc_html_e( 'Download our cinema LUT pack, social templates, vocal chains, and shoot checklists.', 'mileym3dia-hud' ); ?>
 			</p>
-			<div style="display: flex; flex-wrap: wrap; gap: 0.55rem;">
-				<a class="m3-btn m3-btn-primary m3-btn-sm" href="<?php echo esc_url( m3_hud_page_url( 'resources' ) ); ?>">
-					<?php esc_html_e( 'BROWSE DOWNLOADS ›', 'mileym3dia-hud' ); ?>
-				</a>
-				<a class="m3-btn m3-btn-outline m3-btn-sm" href="<?php echo esc_url( m3_hud_page_url( 'creator-hub' ) ); ?>">
-					<?php esc_html_e( 'CREATOR HUB', 'mileym3dia-hud' ); ?>
-				</a>
-			</div>
+			<a class="m3-btn m3-btn-primary m3-btn-sm" style="width: 100%; justify-content: center;" href="<?php echo esc_url( m3_hud_page_url( 'resources' ) ); ?>">
+				<?php esc_html_e( 'BROWSE FREE DOWNLOADS ›', 'mileym3dia-hud' ); ?>
+			</a>
 		</section>
 	<?php endif; ?>
 </aside>

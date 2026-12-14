@@ -1,13 +1,13 @@
 <?php
 /**
- * MILEYM3DIA Studio — Editable Services CPT (m3_service) & Mini-Jobs Architecture
+ * MILEYM3DIA Studio — Editable Services CPT (m3_service) & Service Options Architecture
  *
- * Powers the 3-level Services experience:
- *   1. Homepage Services Grid -> clicks into each Service Category
- *   2. Full Services Page (/services/) -> lists all editable Services & Mini-Job counts
- *   3. Single Service Page (/service/<slug>/) -> full overview + clickable Mini-Jobs under that category
+ * Powers the clean Services experience:
+ *   1. Homepage Services Grid -> clean cards clicking straight into each Service's 2-column detail page
+ *   2. Full Services Page (/services/) -> lists all editable Services & deliverables
+ *   3. Single Service Page (/service/<slug>/) -> 2-column detail page with overview, project options & sticky inquiry sidebar
  *
- * Everything (Featured Image, Title, Description, Rate, Deliverable Pills, and Mini-Jobs)
+ * Everything (Featured Image, Title, Full Description, Rate, Deliverables, and Project Options)
  * is 100% editable inside WP Admin -> Services.
  *
  * @package mileym3dia-hud
@@ -24,37 +24,37 @@ function m3_hud_register_services_cpt() {
 	register_post_type(
 		'm3_service',
 		array(
-			'labels'       => array(
-				'name'               => __( 'Services', 'mileym3dia-hud' ),
-				'singular_name'      => __( 'Service', 'mileym3dia-hud' ),
-				'add_new'            => __( 'Add New Service', 'mileym3dia-hud' ),
-				'add_new_item'       => __( 'Add New Service Category', 'mileym3dia-hud' ),
-				'edit_item'          => __( 'Edit Service & Mini-Jobs', 'mileym3dia-hud' ),
-				'new_item'           => __( 'New Service', 'mileym3dia-hud' ),
-				'view_item'          => __( 'View Service Page', 'mileym3dia-hud' ),
-				'search_items'       => __( 'Search Services', 'mileym3dia-hud' ),
-				'not_found'          => __( 'No services found.', 'mileym3dia-hud' ),
-				'menu_name'          => __( 'Services', 'mileym3dia-hud' ),
+			'labels'        => array(
+				'name'          => __( 'Services', 'mileym3dia-hud' ),
+				'singular_name' => __( 'Service', 'mileym3dia-hud' ),
+				'add_new'       => __( 'Add New Service', 'mileym3dia-hud' ),
+				'add_new_item'  => __( 'Add New Service', 'mileym3dia-hud' ),
+				'edit_item'     => __( 'Edit Service', 'mileym3dia-hud' ),
+				'new_item'      => __( 'New Service', 'mileym3dia-hud' ),
+				'view_item'     => __( 'View Service Page', 'mileym3dia-hud' ),
+				'search_items'  => __( 'Search Services', 'mileym3dia-hud' ),
+				'not_found'     => __( 'No services found.', 'mileym3dia-hud' ),
+				'menu_name'     => __( 'Services', 'mileym3dia-hud' ),
 			),
-			'public'       => true,
-			'has_archive'  => false,
-			'menu_icon'    => 'dashicons-awards',
-			'menu_position'=> 21,
-			'supports'     => array( 'title', 'editor', 'thumbnail', 'excerpt', 'page-attributes', 'custom-fields' ),
-			'show_in_rest' => true,
-			'rewrite'      => array( 'slug' => 'service' ),
+			'public'        => true,
+			'has_archive'   => false,
+			'menu_icon'     => 'dashicons-awards',
+			'menu_position' => 21,
+			'supports'      => array( 'title', 'editor', 'thumbnail', 'excerpt', 'page-attributes', 'custom-fields' ),
+			'show_in_rest'  => true,
+			'rewrite'       => array( 'slug' => 'service' ),
 		)
 	);
 }
 add_action( 'init', 'm3_hud_register_services_cpt', 9 );
 
 /**
- * Register WP Admin Meta Box for Service details, deliverables, and Mini-Jobs.
+ * Register WP Admin Meta Box for Service details, deliverables, and project options.
  */
 function m3_hud_register_service_meta_boxes() {
 	add_meta_box(
 		'm3_hud_service_details_box',
-		__( 'Service Card Settings, Deliverables & Mini-Jobs', 'mileym3dia-hud' ),
+		__( 'Service Settings, Deliverables & Project Options', 'mileym3dia-hud' ),
 		'm3_hud_render_service_meta_box',
 		'm3_service',
 		'normal',
@@ -64,7 +64,7 @@ function m3_hud_register_service_meta_boxes() {
 add_action( 'add_meta_boxes', 'm3_hud_register_service_meta_boxes' );
 
 /**
- * Retrieve structured Mini-Jobs array for a Service post.
+ * Retrieve structured Service Options array for a Service post.
  *
  * @param int $post_id Service post ID.
  * @return array<int, array{title:string, price:string, spec:string, desc:string}>
@@ -125,8 +125,8 @@ function m3_hud_render_service_meta_box( $post ) {
 	$rate      = get_post_meta( $post->ID, '_m3_service_rate', true );
 	$pills     = get_post_meta( $post->ID, '_m3_service_pills', true );
 	$img_key   = get_post_meta( $post->ID, '_m3_card_img_key', true );
-	$minijobs  = m3_hud_get_service_minijobs( $post->ID );
-	$slot_max  = max( 6, count( $minijobs ) + 1 );
+	$options   = m3_hud_get_service_minijobs( $post->ID );
+	$slot_max  = max( 6, count( $options ) + 1 );
 	?>
 	<style>
 		.m3-admin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; margin-bottom: 16px; }
@@ -136,7 +136,7 @@ function m3_hud_render_service_meta_box( $post ) {
 	</style>
 
 	<p class="description" style="margin-bottom: 12px;">
-		<?php esc_html_e( 'Tip: Set the Service photograph using the "Featured Image" panel in the right sidebar. Edit all text, deliverables, and Mini-Jobs below.', 'mileym3dia-hud' ); ?>
+		<?php esc_html_e( 'Tip: Set the Service photograph in the "Featured Image" sidebar panel, write your full service breakdown in the main editor above, and customize deliverables or specific project options below.', 'mileym3dia-hud' ); ?>
 	</p>
 
 	<div class="m3-admin-grid">
@@ -145,7 +145,7 @@ function m3_hud_render_service_meta_box( $post ) {
 			<input type="text" id="m3_service_num" name="m3_service_num" value="<?php echo esc_attr( $num ); ?>" class="regular-text" style="width:100%;" />
 		</div>
 		<div>
-			<label for="m3_service_tag"><strong><?php esc_html_e( 'Category Eyebrow (e.g. FILM & VIDEO)', 'mileym3dia-hud' ); ?></strong></label><br />
+			<label for="m3_service_tag"><strong><?php esc_html_e( 'Category Label (e.g. FILM & VIDEO)', 'mileym3dia-hud' ); ?></strong></label><br />
 			<input type="text" id="m3_service_tag" name="m3_service_tag" value="<?php echo esc_attr( $tag ); ?>" class="regular-text" style="width:100%;" />
 		</div>
 		<div>
@@ -154,17 +154,17 @@ function m3_hud_render_service_meta_box( $post ) {
 		</div>
 		<div>
 			<label for="m3_service_rate"><strong><?php esc_html_e( 'Starting Price / Scope Note', 'mileym3dia-hud' ); ?></strong></label><br />
-			<input type="text" id="m3_service_rate" name="m3_service_rate" value="<?php echo esc_attr( $rate ); ?>" class="regular-text" style="width:100%;" placeholder="From $250 • Flat-Rate or Package" />
+			<input type="text" id="m3_service_rate" name="m3_service_rate" value="<?php echo esc_attr( $rate ); ?>" class="regular-text" style="width:100%;" placeholder="From $250 • Flat-Rate or Custom Scope" />
 		</div>
 	</div>
 
 	<p>
-		<label for="m3_service_pills"><strong><?php esc_html_e( 'Included Deliverables / Capability Pills (comma-separated)', 'mileym3dia-hud' ); ?></strong></label><br />
+		<label for="m3_service_pills"><strong><?php esc_html_e( 'Included Deliverables Checklist (comma-separated)', 'mileym3dia-hud' ); ?></strong></label><br />
 		<input type="text" id="m3_service_pills" name="m3_service_pills" value="<?php echo esc_attr( $pills ); ?>" class="large-text" placeholder="4K Cinema Capture, Directing & Lighting, Color Grading, 9:16 Social Cutdowns" />
 	</p>
 
 	<p>
-		<label for="m3_service_img_key"><strong><?php esc_html_e( 'Fallback Studio Photo (used only if no Featured Image is uploaded)', 'mileym3dia-hud' ); ?></strong></label><br />
+		<label for="m3_service_img_key"><strong><?php esc_html_e( 'Fallback Studio Photo (used if no Featured Image is uploaded)', 'mileym3dia-hud' ); ?></strong></label><br />
 		<select id="m3_service_img_key" name="m3_card_img_key">
 			<?php
 			$img_choices = array(
@@ -181,36 +181,36 @@ function m3_hud_render_service_meta_box( $post ) {
 	</p>
 
 	<hr style="margin: 18px 0 14px;" />
-	<h3 style="margin: 0 0 6px;"><?php esc_html_e( 'Mini-Jobs & Sub-Services Under This Category', 'mileym3dia-hud' ); ?></h3>
+	<h3 style="margin: 0 0 6px;"><?php esc_html_e( 'Common Projects & Options Under This Service', 'mileym3dia-hud' ); ?></h3>
 	<p class="description" style="margin-bottom: 12px;">
-		<?php esc_html_e( 'When visitors click into this Service, each filled Mini-Job below displays as its own card with a direct "Book This Job" inquiry link. Leave any unused slot title blank.', 'mileym3dia-hud' ); ?>
+		<?php esc_html_e( 'Optional specific offerings listed inside this service page (each includes a direct Inquiry link). Leave unused rows blank.', 'mileym3dia-hud' ); ?>
 	</p>
 
 	<?php
 	for ( $i = 0; $i < $slot_max; $i++ ) :
-		$mj = isset( $minijobs[ $i ] ) ? $minijobs[ $i ] : array( 'title' => '', 'price' => '', 'spec' => '', 'desc' => '' );
+		$mj = isset( $options[ $i ] ) ? $options[ $i ] : array( 'title' => '', 'price' => '', 'spec' => '', 'desc' => '' );
 		?>
 		<div class="m3-admin-minijob">
 			<div style="font-weight:700; margin-bottom:6px; color:#1d2327;">
-				<?php echo esc_html( sprintf( __( 'Mini-Job #%d', 'mileym3dia-hud' ), $i + 1 ) ); ?>
+				<?php echo esc_html( sprintf( __( 'Option #%d', 'mileym3dia-hud' ), $i + 1 ) ); ?>
 			</div>
 			<div class="m3-admin-minijob-top">
 				<div>
-					<label><?php esc_html_e( 'Job Title', 'mileym3dia-hud' ); ?></label>
-					<input type="text" name="m3_mj_title[]" value="<?php echo esc_attr( $mj['title'] ); ?>" style="width:100%;" placeholder="e.g. Music Video Shoot & Edit" />
+					<label><?php esc_html_e( 'Option Title', 'mileym3dia-hud' ); ?></label>
+					<input type="text" name="m3_mj_title[]" value="<?php echo esc_attr( $mj['title'] ); ?>" style="width:100%;" placeholder="e.g. Music Video Production" />
 				</div>
 				<div>
-					<label><?php esc_html_e( 'Starting Price / Rate', 'mileym3dia-hud' ); ?></label>
-					<input type="text" name="m3_mj_price[]" value="<?php echo esc_attr( $mj['price'] ); ?>" style="width:100%;" placeholder="e.g. From $350" />
+					<label><?php esc_html_e( 'Starting Price (optional)', 'mileym3dia-hud' ); ?></label>
+					<input type="text" name="m3_mj_price[]" value="<?php echo esc_attr( $mj['price'] ); ?>" style="width:100%;" placeholder="e.g. From $450" />
 				</div>
 				<div>
-					<label><?php esc_html_e( 'Deliverable / Turnaround Tag', 'mileym3dia-hud' ); ?></label>
+					<label><?php esc_html_e( 'Deliverables / Turnaround', 'mileym3dia-hud' ); ?></label>
 					<input type="text" name="m3_mj_spec[]" value="<?php echo esc_attr( $mj['spec'] ); ?>" style="width:100%;" placeholder="e.g. 4K Master + 3 Vertical Reels" />
 				</div>
 			</div>
 			<div>
 				<label><?php esc_html_e( 'Short Description', 'mileym3dia-hud' ); ?></label>
-				<textarea name="m3_mj_desc[]" rows="2" style="width:100%;" placeholder="What is included in this mini-job..."><?php echo esc_textarea( $mj['desc'] ); ?></textarea>
+				<textarea name="m3_mj_desc[]" rows="2" style="width:100%;" placeholder="What is included..."><?php echo esc_textarea( $mj['desc'] ); ?></textarea>
 			</div>
 		</div>
 	<?php endfor; ?>
@@ -218,7 +218,7 @@ function m3_hud_render_service_meta_box( $post ) {
 }
 
 /**
- * Save Service Meta Box fields & Mini-Jobs.
+ * Save Service Meta Box fields & Options.
  *
  * @param int $post_id Post ID.
  */
@@ -273,8 +273,7 @@ function m3_hud_save_service_meta( $post_id ) {
 add_action( 'save_post_m3_service', 'm3_hud_save_service_meta' );
 
 /**
- * Default starter Services & Mini-Jobs catalog (used to auto-seed m3_service posts
- * on new & upgraded WordPress installs so everything is editable in WP Admin immediately).
+ * Default starter Services catalog for fresh & upgraded WordPress installs.
  *
  * @return array<int, array<string, mixed>>
  */
@@ -287,34 +286,34 @@ function m3_hud_default_service_catalog() {
 			'title'      => 'Video Production',
 			'home_title' => 'VIDEO PRODUCTION',
 			'img'        => 'cinema',
-			'rate'       => 'From $250 • Flat-Rate or Custom Package',
+			'rate'       => 'From $250 • Flat-Rate or Custom Scope',
 			'excerpt'    => 'Commercials, music videos, brand films, and social visuals directed, shot, and color graded in-house with clean location sound.',
-			'content'    => '<p>MILEYM3DIA handles every stage of video production—from creative treatment, location lighting, and 4K cinema capture to editorial pacing, sound design, and signature color grading.</p><p>Pick a focused mini-job below or request a full custom production package tailored to your release timeline.</p>',
-			'pills'      => '4K Cinema Capture, Directing & Lighting, Color Grading, 9:16 Social Cutdowns',
+			'content'    => '<h2>Full-Service Directing, Shooting &amp; Post</h2><p>MILEYM3DIA handles every stage of video production—from treatment planning, lighting setup, and 4K cinema capture to editing, audio sweetening, and color grading.</p><p>Every shoot is planned around how you actually publish: widescreen masters for YouTube and web alongside vertical 9:16 cutdowns ready for Reels, Shorts, and TikTok.</p>',
+			'pills'      => '4K Cinema Capture, Directing & Lighting, Color Grading, Clean Location Audio, 9:16 Social Cutdowns',
 			'minijobs'   => array(
 				array(
 					'title' => 'Music Video Shoot & Full Edit',
 					'price' => 'From $450',
 					'spec'  => '4K Master + 3 Vertical Teasers',
-					'desc'  => 'Performance and storyline direction, cinema lighting setup, multi-angle 4K capture, rhythm-locked edit, and custom film grade.',
+					'desc'  => 'Performance and storyline direction, lighting setup, multi-angle 4K capture, rhythm-locked edit, and custom film grade.',
 				),
 				array(
-					'title' => 'Commercial / Brand Promo Spot',
+					'title' => 'Commercial & Brand Promo',
 					'price' => 'From $350',
-					'spec'  => '30–90 Sec Hero Spot + Social Cut',
-					'desc'  => 'High-impact product, storefront, or service promo engineered to convert across your website, YouTube, and paid social.',
+					'spec'  => '30–90 Sec Spot + Social Cut',
+					'desc'  => 'Focused product, storefront, or service video built for your website homepage, YouTube channel, and social ads.',
 				),
 				array(
 					'title' => 'Event, Show or Studio Session Recap',
 					'price' => 'From $250',
-					'spec'  => '60 Sec Highlight Reel • 72h Delivery',
-					'desc'  => 'Run-and-gun gimbal coverage, live atmosphere capture, crowd energy, and fast-turnaround recap editing.',
+					'spec'  => '60 Sec Highlight • 72h Turnaround',
+					'desc'  => 'On-site gimbal coverage, live atmosphere capture, and fast-turnaround highlight editing.',
 				),
 				array(
-					'title' => 'Video Editing & Cinema Color Grading',
+					'title' => 'Editing & Color Grading Only',
 					'price' => 'From $150',
-					'spec'  => 'Send Your Footage • Remote Post',
-					'desc'  => 'Already shot your footage? Send the raw clips for professional assembly, audio sweetening, titles, and signature color grading.',
+					'spec'  => 'Send Your Raw Footage • Remote Post',
+					'desc'  => 'Already filmed your footage? Send the raw clips for clean assembly, sound polish, titles, and color grading.',
 				),
 			),
 		),
@@ -326,33 +325,33 @@ function m3_hud_default_service_catalog() {
 			'home_title' => 'WEB DESIGN',
 			'img'        => 'web',
 			'rate'       => 'From $300 • Full Ownership & Easy Editing',
-			'excerpt'    => 'Fast, responsive custom WordPress websites and creator storefronts engineered with intuitive controls and zero plugin bloat.',
-			'content'    => '<p>Your website should look like a flagship brand and still be effortless for you to update. MILEYM3DIA designs and builds custom WordPress platforms, digital shops, and landing pages tuned for mobile speed and conversion.</p>',
-			'pills'      => 'Custom WordPress Themes, Responsive Mobile UX, Digital Downloads, Speed Optimization',
+			'excerpt'    => 'Fast, responsive custom WordPress websites and creator storefronts built with clean controls and zero plugin bloat.',
+			'content'    => '<h2>Built to Look Sharp &amp; Load Fast</h2><p>Your website should represent your brand at the highest level while remaining simple for you to update yourself. MILEYM3DIA designs and builds custom WordPress sites, landing pages, and digital download hubs tuned for mobile speed and clarity.</p><p>No bloated page builders or confusing plugins—just clean structure, responsive layouts, and full ownership of your site.</p>',
+			'pills'      => 'Custom WordPress Themes, Mobile-First Layout, Digital Downloads Setup, Speed & SEO Foundation, Easy Admin Controls',
 			'minijobs'   => array(
 				array(
-					'title' => 'Creator or Artist Landing Page',
+					'title' => 'Creator or Release Landing Page',
 					'price' => 'From $300',
-					'spec'  => 'Single-Page High-Impact Launch Site',
-					'desc'  => 'Custom one-page hub for a release, EPK, booking funnel, or product drop—mobile-first and ready to launch fast.',
+					'spec'  => 'Single-Page Launch Site',
+					'desc'  => 'Focused one-page site for an artist EPK, booking funnel, service offer, or product drop.',
 				),
 				array(
 					'title' => 'Multi-Page Custom WordPress Website',
 					'price' => 'From $650',
 					'spec'  => '5–8 Custom Pages + Full Customizer',
-					'desc'  => 'Complete flagship studio or business website with editable services, portfolio, blog, member login, and contact funnel.',
+					'desc'  => 'Complete studio or business website with editable services, portfolio, blog, downloads, and contact form.',
 				),
 				array(
-					'title' => 'Digital Shop & Member Downloads Setup',
+					'title' => 'Digital Downloads & Member Hub Setup',
 					'price' => 'From $275',
-					'spec'  => 'Instant File Delivery + Member Gating',
-					'desc'  => 'Sell or distribute beats, LUTs, templates, and digital packs directly from your site with clean member login controls.',
+					'spec'  => 'File Delivery + Member Access',
+					'desc'  => 'Distribute or sell beats, LUTs, templates, and digital packs directly from your own website.',
 				),
 				array(
-					'title' => 'Website Redesign, Fix-Up & Speed Tune',
+					'title' => 'Website Refresh, Cleanup & Speed Tune',
 					'price' => 'From $150',
-					'spec'  => 'Layout Polish + Mobile & Core Web Vitals',
-					'desc'  => 'Fix broken mobile layouts, clean up bloated plugins, refresh typography/colors, and make your existing WordPress site fly.',
+					'spec'  => 'Mobile Fixes + Performance',
+					'desc'  => 'Fix broken mobile layouts, remove heavy plugins, and sharpen typography and colors on an existing WordPress site.',
 				),
 			),
 		),
@@ -363,34 +362,34 @@ function m3_hud_default_service_catalog() {
 			'title'      => 'Music & Audio Production',
 			'home_title' => 'MUSIC PRODUCTION',
 			'img'        => 'music',
-			'rate'       => 'From $125 • Studio-Grade Stems & Masters',
-			'excerpt'    => 'Original beat production, commercial scoring, vocal tracking, mixing, mastering, and tactile foley sound design.',
-			'content'    => '<p>Great visuals demand great sound. From custom instrumentals and vocal mixing to commercial sound design and streaming-ready masters, MILEYM3DIA crafts audio that hits on every system.</p>',
-			'pills'      => 'Original Beats & Score, Vocal Mixing, Foley & SFX Stems, Streaming Masters',
+			'rate'       => 'From $125 • Studio Stems & Streaming Masters',
+			'excerpt'    => 'Original beat production, commercial scoring, vocal mixing, mastering, and custom sound design.',
+			'content'    => '<h2>Sound That Translates Everywhere</h2><p>Strong visuals need equally strong sound. From custom instrumentals and vocal mixing to video sound design and streaming-ready masters, MILEYM3DIA delivers clean, punchy audio ready for release.</p><p>Every project includes organized WAV masters and stems ready for streaming platforms, live performance, or video edits.</p>',
+			'pills'      => 'Custom Beats & Scoring, Vocal Mixing, Streaming-Ready Mastering, Video Sound Design & Cleanup, Trackout WAV Stems',
 			'minijobs'   => array(
 				array(
 					'title' => 'Custom Beat / Exclusive Instrumental',
 					'price' => 'From $200',
-					'spec'  => 'WAV Trackout Stems + Commercial Rights',
-					'desc'  => 'Tailor-made instrumental produced around your vocal pocket, reference vibe, and arrangement structure.',
+					'spec'  => 'WAV Trackout Stems Included',
+					'desc'  => 'Original instrumental produced around your vocal style, tempo, and arrangement direction.',
 				),
 				array(
-					'title' => 'Full Song Vocal Mix & Streaming Master',
+					'title' => 'Vocal Mix & Streaming Master',
 					'price' => 'From $150',
-					'spec'  => '24-Bit Master + Instrumental & Performance Mix',
-					'desc'  => 'Pitch polish, vocal chain processing, punchy low-end balance, and LUFS-calibrated mastering for Spotify, Apple Music, and YouTube.',
+					'spec'  => '24-Bit Master + Instrumental & Show Mix',
+					'desc'  => 'Vocal tuning and polish, balanced low end, and loudness-calibrated mastering for Spotify, Apple Music, and YouTube.',
 				),
 				array(
-					'title' => 'Video Sound Design, Score & Audio Cleanup',
+					'title' => 'Video Sound Design & Dialogue Cleanup',
 					'price' => 'From $125',
-					'spec'  => 'Dialogue Repair + Foley & Risers',
-					'desc'  => 'Remove background noise from location dialogue and layer custom foley, impacts, and original underscore onto your video.',
+					'spec'  => 'Noise Removal + Foley & Score',
+					'desc'  => 'Clean up noisy location dialogue and layer subtle foley, transitions, and custom music onto your video.',
 				),
 				array(
-					'title' => 'Podcast / Creator Intro & Sonic Logo',
+					'title' => 'Podcast / Channel Intro & Audio Tag',
 					'price' => 'From $125',
-					'spec'  => '15–30 Sec Theme + Stinger Cutdowns',
-					'desc'  => 'Signature audio intro, outro bumper, and transition stingers that give your channel an unmistakable sonic identity.',
+					'spec'  => '15–30 Sec Theme + Cutdowns',
+					'desc'  => 'Original intro theme, outro music, and short transition bumpers for your show or channel.',
 				),
 			),
 		),
@@ -402,33 +401,33 @@ function m3_hud_default_service_catalog() {
 			'home_title' => 'BRANDING & CONTENT',
 			'img'        => 'branding',
 			'rate'       => 'From $150 • Vector Masters & Style Kits',
-			'excerpt'    => 'Complete logo systems, color and typography standards, apparel graphics, cover art, and cohesive campaign direction.',
-			'content'    => '<p>Stand out instantly across every screen and physical touchpoint. MILEYM3DIA builds bold, disciplined visual identities—from standalone marks and cover art to complete brand guidelines and social kits.</p>',
-			'pills'      => 'Logo & Mark Systems, 60-30-10 Color Systems, Cover & Packaging Art, Brand Guidelines',
+			'excerpt'    => 'Logo systems, color and type direction, apparel graphics, release cover art, and cohesive social templates.',
+			'content'    => '<h2>Cohesive Visual Identity Across Every Screen</h2><p>MILEYM3DIA builds clear, memorable visual identities—from standalone logos and single/album artwork to complete brand guidelines, merch graphics, and social media templates.</p><p>You receive organized vector source files, dark and light variations, and practical assets you can put to work right away.</p>',
+			'pills'      => 'Logo & Mark Systems, Color & Type Direction, Release Cover Artwork, Merch & Packaging Graphics, Social Template Kits',
 			'minijobs'   => array(
 				array(
-					'title' => 'Logo & Signature Brand Mark Design',
+					'title' => 'Logo & Brand Mark Design',
 					'price' => 'From $200',
-					'spec'  => 'SVG / PNG / Print Vectors + Dark & Light Variants',
-					'desc'  => 'Distinctive primary mark, icon badge, and wordmark lockup engineered to read cleanly from a mobile avatar to a billboard.',
+					'spec'  => 'SVG / PNG / Vector Masters',
+					'desc'  => 'Primary mark, icon badge, and dark/light lockups built to read cleanly from a phone icon to print.',
 				),
 				array(
-					'title' => 'Single, EP or Album Cover Art Package',
+					'title' => 'Single, EP or Album Cover Art',
 					'price' => 'From $150',
-					'spec'  => '3000px Master + Animated Canvas / Banner',
-					'desc'  => 'Release-ready cover artwork plus matching YouTube thumbnail, Spotify header, and social announcement plates.',
+					'spec'  => '3000px Master + Social Banners',
+					'desc'  => 'Release-ready cover artwork paired with matching YouTube thumbnail and social announcement graphics.',
 				),
 				array(
-					'title' => 'Complete Visual Identity & Style Guide',
+					'title' => 'Complete Brand Identity & Style Kit',
 					'price' => 'From $400',
-					'spec'  => 'Logos + Color Palette + Typography + Social Kit',
-					'desc'  => 'A unified brand system locking in your colors, fonts, photo treatment, and reusable templates so every post looks cohesive.',
+					'spec'  => 'Logos + Palette + Fonts + Templates',
+					'desc'  => 'Unified visual system locking in your logos, colors, typography, and reusable post templates.',
 				),
 				array(
-					'title' => 'Merch, Streetwear & Packaging Graphics',
+					'title' => 'Merch & Apparel Graphics',
 					'price' => 'From $175',
-					'spec'  => 'Print-Ready Separations + Tech Mockups',
-					'desc'  => 'Bold apparel graphics, drop capsules, labels, and physical packaging artwork ready for screen print or DTG.',
+					'spec'  => 'Print-Ready Files + Mockups',
+					'desc'  => 'Custom streetwear, merch, and packaging graphics prepared for screen printing or DTG.',
 				),
 			),
 		),
@@ -440,33 +439,33 @@ function m3_hud_default_service_catalog() {
 			'home_title' => 'SOCIAL CONTENT',
 			'img'        => 'cinema',
 			'rate'       => 'From $175 • Batch Shoots & Short-Form Edits',
-			'excerpt'    => 'Short-form vertical reels, YouTube production, motion title templates, and ongoing monthly content retainers.',
-			'content'    => '<p>Stay consistent without burning out. We turn a single shoot day or long-form recording into a full month of sharp, captioned, high-retention Reels, Shorts, and YouTube episodes.</p>',
-			'pills'      => 'Reels & Shorts, YouTube Production, Motion Graphics, Monthly Batches',
+			'excerpt'    => 'Short-form vertical reels, YouTube episode editing, thumbnails, and recurring monthly content production.',
+			'content'    => '<h2>Consistent Content Without the Burnout</h2><p>Turn one shoot day or long-form recording into weeks of sharp, ready-to-post Reels, Shorts, and YouTube videos. We handle pacing, captions, color, audio leveling, and thumbnails so you stay consistent.</p>',
+			'pills'      => 'Vertical Reels & Shorts, YouTube Long-Form Editing, Custom Thumbnails, Batch Shoot Days, Monthly Retainers',
 			'minijobs'   => array(
 				array(
-					'title' => '5x Vertical Reels / Shorts / TikTok Edit Pack',
+					'title' => '5-Pack Vertical Reels / Shorts Edits',
 					'price' => 'From $175',
-					'spec'  => '9:16 1080x1920 • Dynamic Captions & Hooks',
-					'desc'  => 'Five punchy short-form edits cut from your footage or long-form video with kinetic captions, sound effects, and color polish.',
+					'spec'  => '9:16 1080x1920 • Captions & Color',
+					'desc'  => 'Five tight short-form edits cut from your footage with clean captions, sound polish, and color grading.',
 				),
 				array(
-					'title' => 'YouTube Episode Edit + Click-Ready Thumbnail',
+					'title' => 'YouTube Episode Edit + Thumbnail',
 					'price' => 'From $200',
-					'spec'  => 'Long-Form 4K Edit + Custom Thumbnail',
-					'desc'  => 'Tight storytelling pacing, B-roll callouts, lower thirds, clean audio leveling, and a high-contrast custom thumbnail.',
+					'spec'  => '4K Edit + Custom Thumbnail',
+					'desc'  => 'Full long-form edit with B-roll, graphics, audio leveling, and a high-contrast thumbnail.',
 				),
 				array(
 					'title' => 'Half-Day Content Batch Shoot',
 					'price' => 'From $400',
-					'spec'  => 'Half-Day Capture + 8 Ready-To-Post Clips',
-					'desc'  => 'Knock out weeks of social video and stills in one organized studio or location session.',
+					'spec'  => 'Shoot + 8 Finished Clips',
+					'desc'  => 'Capture weeks of social video and photos in one organized studio or on-location session.',
 				),
 				array(
-					'title' => 'Monthly Creator Content Retainer',
+					'title' => 'Monthly Content Retainer',
 					'price' => 'From $600 / mo',
-					'spec'  => 'Ongoing Shoots, Edits & Priority Turnaround',
-					'desc'  => 'Dedicated monthly creative partner handling recurring video edits, graphics, and campaign rollouts.',
+					'spec'  => 'Recurring Edits & Priority Turnaround',
+					'desc'  => 'Ongoing monthly production support for regular video releases, graphics, and campaigns.',
 				),
 			),
 		),
@@ -477,34 +476,34 @@ function m3_hud_default_service_catalog() {
 			'title'      => 'Custom LUTs, Presets & Templates',
 			'home_title' => 'CREATOR TOOLS',
 			'img'        => 'web',
-			'rate'       => 'From $125 • Built For Your Exact Workflow',
-			'excerpt'    => 'Custom-built grading LUTs, vocal chains, social overlay kits, and digital product storefronts built for your workflow.',
-			'content'    => '<p>Want your own signature look or sound bottled into a reusable tool—or ready to launch your own digital product pack? MILEYM3DIA builds custom LUTs, presets, and motion templates from scratch.</p>',
-			'pills'      => 'Custom Show LUTs, Mix Chains, Brand Templates, Storefront Setup',
+			'rate'       => 'From $125 • Built For Your Workflow',
+			'excerpt'    => 'Custom camera grading LUTs, DAW vocal chains, motion title packs, and digital product packaging.',
+			'content'    => '<h2>Tools Built Around Your Exact Setup</h2><p>Whether you want a signature color LUT matched to your camera, a vocal recording template built around your mic and DAW, or a reusable motion title pack locked to your brand fonts, MILEYM3DIA builds custom workflow tools from scratch.</p>',
+			'pills'      => 'Custom .CUBE Show LUTs, DAW Vocal & Mix Templates, Branded Motion Titles, Digital Product Packaging',
 			'minijobs'   => array(
 				array(
-					'title' => 'Custom Camera Show LUT Development',
+					'title' => 'Custom Camera Show LUT',
 					'price' => 'From $150',
-					'spec'  => '.CUBE 33-Point LUTs Tuned To Your Sensor',
-					'desc'  => 'Custom color-science LUT calibrated to your camera profile (S-Log3, C-Log, LogC, Rec.709) for instant signature grades.',
+					'spec'  => '33-Point .CUBE LUTs',
+					'desc'  => 'Calibrated to your camera profile (S-Log3, C-Log, LogC, Rec.709) for consistent color across shoots.',
 				),
 				array(
-					'title' => 'Custom DAW Vocal Chain & Mix Template',
+					'title' => 'Custom DAW Vocal & Mix Template',
 					'price' => 'From $125',
 					'spec'  => 'Logic / Ableton / FL / Pro Tools',
-					'desc'  => 'Personalized recording and mixing template built around your mic, voice, and stock or favorite third-party plugins.',
+					'desc'  => 'Recording and mixing session template tailored to your voice, mic, and preferred plugins.',
 				),
 				array(
 					'title' => 'Branded Motion Title & Lower-Third Pack',
 					'price' => 'From $175',
-					'spec'  => 'Premiere / Resolve / Final Cut Drag & Drop',
-					'desc'  => 'Reusable animated intros, lower thirds, and callout overlays locked to your exact brand fonts and colors.',
+					'spec'  => 'Premiere / Resolve / Final Cut',
+					'desc'  => 'Drag-and-drop animated titles, lower thirds, and overlays built with your exact brand colors and fonts.',
 				),
 				array(
-					'title' => 'Digital Product Pack Packaging & Launch',
+					'title' => 'Digital Product Packaging & Launch Assets',
 					'price' => 'From $225',
-					'spec'  => '3D Box Mockups + Demo Preview + Listing',
-					'desc'  => 'Turn your presets, samples, or guides into a polished, sellable digital product with cover mockups and download setup.',
+					'spec'  => 'Cover Mockups + Preview + Setup',
+					'desc'  => 'Package your own presets, samples, or guides into a clean, ready-to-sell digital download.',
 				),
 			),
 		),
@@ -512,51 +511,66 @@ function m3_hud_default_service_catalog() {
 }
 
 /**
- * Ensure editable m3_service posts exist on both fresh and upgraded WordPress installs.
+ * Ensure editable m3_service posts exist on fresh and upgraded WordPress installs,
+ * and upgrade legacy v5.0 "mini-job" body copy to clean 2-column detail prose once.
  */
 function m3_hud_ensure_services_seeded() {
-	if ( get_option( 'm3_hud_services_seeded_v50' ) ) {
-		return;
-	}
-
 	m3_hud_register_services_cpt();
 
-	$existing = get_posts(
-		array(
-			'post_type'      => 'm3_service',
-			'post_status'    => array( 'publish', 'draft', 'private' ),
-			'posts_per_page' => 1,
-			'fields'         => 'ids',
-		)
-	);
+	if ( ! get_option( 'm3_hud_services_seeded_v50' ) ) {
+		$existing = get_posts(
+			array(
+				'post_type'      => 'm3_service',
+				'post_status'    => array( 'publish', 'draft', 'private' ),
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+			)
+		);
 
-	if ( empty( $existing ) ) {
-		$order = 1;
-		foreach ( m3_hud_default_service_catalog() as $svc ) {
-			$sid = (int) wp_insert_post(
-				array(
-					'post_title'   => $svc['title'],
-					'post_name'    => $svc['slug'],
-					'post_excerpt' => $svc['excerpt'],
-					'post_content' => $svc['content'],
-					'post_status'  => 'publish',
-					'post_type'    => 'm3_service',
-					'menu_order'   => $order++,
-				)
-			);
-			if ( $sid > 0 ) {
-				update_post_meta( $sid, '_m3_service_num', $svc['num'] );
-				update_post_meta( $sid, '_m3_service_tag', $svc['tag'] );
-				update_post_meta( $sid, '_m3_service_home_title', $svc['home_title'] );
-				update_post_meta( $sid, '_m3_service_rate', $svc['rate'] );
-				update_post_meta( $sid, '_m3_service_pills', $svc['pills'] );
-				update_post_meta( $sid, '_m3_card_img_key', $svc['img'] );
-				update_post_meta( $sid, '_m3_service_minijobs', wp_slash( wp_json_encode( $svc['minijobs'], JSON_UNESCAPED_UNICODE ) ) );
+		if ( empty( $existing ) ) {
+			$order = 1;
+			foreach ( m3_hud_default_service_catalog() as $svc ) {
+				$sid = (int) wp_insert_post(
+					array(
+						'post_title'   => $svc['title'],
+						'post_name'    => $svc['slug'],
+						'post_excerpt' => $svc['excerpt'],
+						'post_content' => $svc['content'],
+						'post_status'  => 'publish',
+						'post_type'    => 'm3_service',
+						'menu_order'   => $order++,
+					)
+				);
+				if ( $sid > 0 ) {
+					update_post_meta( $sid, '_m3_service_num', $svc['num'] );
+					update_post_meta( $sid, '_m3_service_tag', $svc['tag'] );
+					update_post_meta( $sid, '_m3_service_home_title', $svc['home_title'] );
+					update_post_meta( $sid, '_m3_service_rate', $svc['rate'] );
+					update_post_meta( $sid, '_m3_service_pills', $svc['pills'] );
+					update_post_meta( $sid, '_m3_card_img_key', $svc['img'] );
+					update_post_meta( $sid, '_m3_service_minijobs', wp_slash( wp_json_encode( $svc['minijobs'], JSON_UNESCAPED_UNICODE ) ) );
+				}
 			}
+			flush_rewrite_rules();
 		}
-		flush_rewrite_rules();
+		update_option( 'm3_hud_services_seeded_v50', 1 );
 	}
 
-	update_option( 'm3_hud_services_seeded_v50', 1 );
+	if ( ! get_option( 'm3_hud_services_upgraded_v51' ) ) {
+		foreach ( m3_hud_default_service_catalog() as $svc ) {
+			$post_obj = get_page_by_path( $svc['slug'], OBJECT, 'm3_service' );
+			if ( $post_obj instanceof WP_Post ) {
+				if ( false !== stripos( $post_obj->post_content, 'mini-job' ) || strlen( wp_strip_all_tags( $post_obj->post_content ) ) < 260 ) {
+					wp_update_post(
+						array(
+							'ID'           => $post_obj->ID,
+							'post_content' => $svc['content'],
+						)
+					);
+				}
+			}
+		}
+		update_option( 'm3_hud_services_upgraded_v51', 1 );
+	}
 }
 add_action( 'init', 'm3_hud_ensure_services_seeded', 22 );

@@ -155,7 +155,7 @@ get_template_part(
 
 				<div class="m3-field">
 					<label for="m3_notes"><?php esc_html_e( 'Message *', 'mileym3dia-hud' ); ?></label>
-					<textarea id="m3_notes" name="m3_notes" rows="4" class="m3-input" required placeholder="<?php esc_attr_e( 'Tell us about your project, goals, and target dates...', 'mileym3dia-hud' ); ?>"><?php echo ! empty( $m3_prefill_mj ) ? esc_textarea( sprintf( __( "Interested in Mini-Job: %s\n\nProject details & timeline: ", 'mileym3dia-hud' ), $m3_prefill_mj ) ) : ''; ?></textarea>
+					<textarea id="m3_notes" name="m3_notes" rows="4" class="m3-input" required placeholder="<?php esc_attr_e( 'Tell us about your project, goals, and target dates...', 'mileym3dia-hud' ); ?>"><?php echo ! empty( $m3_prefill_mj ) ? esc_textarea( sprintf( __( "Interested in: %s\n\nProject details & timeline: ", 'mileym3dia-hud' ), $m3_prefill_mj ) ) : ''; ?></textarea>
 				</div>
 
 				<button type="submit" class="m3-btn m3-btn-primary" style="width: 100%;">

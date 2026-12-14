@@ -610,12 +610,13 @@ function m3_hud_customize_register( $wp_customize ) {
 	$sec_toggles = array(
 		'm3_show_sec_hero'      => array( __( 'Show Hero Banner', 'mileym3dia-hud' ), true ),
 		'm3_show_sec_partners'  => array( __( 'Show Partner & Gear Strip', 'mileym3dia-hud' ), true ),
-		'm3_show_sec_services'  => array( __( 'Show Services Grid (Clicks Into Full Services & Mini-Jobs)', 'mileym3dia-hud' ), true ),
+		'm3_show_sec_services'  => array( __( 'Show Services Grid', 'mileym3dia-hud' ), true ),
 		'm3_show_sec_pillars'   => array( __( 'Show 4-Pillar Capability Row (Optional Extra Section)', 'mileym3dia-hud' ), false ),
 		'm3_show_sec_work'      => array( __( 'Show Featured Work / Showreel Split', 'mileym3dia-hud' ), true ),
 		'm3_show_sec_resources' => array( __( 'Show Creator Tools & Downloads Grid', 'mileym3dia-hud' ), true ),
 		'm3_show_sec_about'     => array( __( 'Show About MILEYM3DIA Story Split', 'mileym3dia-hud' ), true ),
 		'm3_show_sec_process'   => array( __( 'Show 3-Step Studio Process Band (Optional Extra Section)', 'mileym3dia-hud' ), false ),
+		'm3_show_sec_content'   => array( __( 'Show WordPress Block Editor Content on Home Page', 'mileym3dia-hud' ), false ),
 		'm3_show_sec_blog'      => array( __( 'Show Latest From The Blog Grid', 'mileym3dia-hud' ), true ),
 		'm3_show_sec_cta'       => array( __( 'Show Closing Call-To-Action Banner', 'mileym3dia-hud' ), true ),
 	);
@@ -749,10 +750,10 @@ function m3_hud_customize_register( $wp_customize ) {
 		),
 		'm3_resources_card_layout' => array(
 			'label'   => __( 'Resources / Downloads Card Style', 'mileym3dia-hud' ),
-			'default' => 'spotlight-plus-tools',
+			'default' => 'classic-grid',
 			'choices' => array(
-				'spotlight-plus-tools' => __( 'Featured Flagship Spotlight + Spec-Bar Tool Cards (Default)', 'mileym3dia-hud' ),
-				'classic-grid'         => __( 'Uniform 3-Column Resource Grid', 'mileym3dia-hud' ),
+				'classic-grid'         => __( 'Uniform 3-Column Resource Grid (Default)', 'mileym3dia-hud' ),
+				'spotlight-plus-tools' => __( 'Featured Top Spotlight Banner + 3-Column Grid', 'mileym3dia-hud' ),
 			),
 		),
 		'm3_blog_card_layout'      => array(

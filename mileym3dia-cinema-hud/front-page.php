@@ -5,7 +5,7 @@
  * Modular Front-Page Architecture:
  *   - Hero Banner (Full-Bleed / Split / Centered + Video / 3-Slide Slider / X-Y Shift + Brush "DIFFERENT.")
  *   - Add, Remove & Reorder any homepage section in Appearance -> Customize -> 4. Homepage Sections
- *   - Plus renders any Gutenberg Section Templates added directly onto the Home page in WP Admin!
+ *   - Page editor blocks render only if explicitly enabled in Customizer (prevents leftover legacy page text)
  *
  * @package mileym3dia-hud
  */
@@ -50,10 +50,15 @@ if ( ! in_array( 'content', $m3_order, true ) ) {
 		$m3_rendered[ $sec_key ] = true;
 
 		if ( 'content' === $sec_key ) {
-			if ( have_posts() ) {
+			if ( (bool) get_theme_mod( 'm3_show_sec_content', false ) && have_posts() ) {
 				while ( have_posts() ) {
 					the_post();
-					if ( '' !== trim( get_the_content() ) ) {
+					$m3_raw_home = trim( get_the_content() );
+					if (
+						'' !== $m3_raw_home
+						&& false === stripos( $m3_raw_home, 'Click any text here to rewrite it' )
+						&& false === stripos( $m3_raw_home, 'CLICK THIS HERO BACKGROUND' )
+					) {
 						echo '<div class="m3-builder-canvas">';
 						the_content();
 						echo '</div>';

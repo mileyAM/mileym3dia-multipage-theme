@@ -18,9 +18,10 @@ $lead     = isset( $args['lead'] ) ? $args['lead'] : '';
 	<div class="m3-wrap">
 		<span class="m3-eyebrow"><?php echo wp_kses_post( m3_hud_brand_text( $eyebrow ) ); ?></span>
 		<h1 class="m3-h1">
-			<?php echo wp_kses_post( m3_hud_brand_text( $headline ) ); ?>
+			<?php echo wp_kses_post( m3_hud_motto_text( $headline ) ); ?>
 			<?php if ( $accent ) : ?>
-				<span class="m3-accent-red"><?php echo esc_html( $accent ); ?></span>
+				<?php $is_elevate = ( 0 === stripos( trim( $accent ), 'ELEVATE' ) ); ?>
+				<span class="<?php echo esc_attr( $is_elevate ? 'm3-elevate-word' : 'm3-accent-red' ); ?>"><?php echo esc_html( $accent ); ?></span>
 			<?php endif; ?>
 		</h1>
 		<?php if ( $lead ) : ?>

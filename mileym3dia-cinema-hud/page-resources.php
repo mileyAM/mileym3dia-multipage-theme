@@ -85,6 +85,30 @@ $m3_res_query = new WP_Query(
 			</div>
 		</div>
 
+		<!-- Clear Access Status Bar (Shows Guest vs Logged-In Member Download State) -->
+		<div class="m3-access-status-bar">
+			<?php if ( is_user_logged_in() ) : ?>
+				<?php $m3_cu = wp_get_current_user(); ?>
+				<div class="m3-access-status-copy">
+					<span class="m3-access-pill m3-access-pill--unlocked"><?php esc_html_e( 'MEMBER SESSION ACTIVE', 'mileym3dia-hud' ); ?></span>
+					<span>
+						<?php echo esc_html( sprintf( __( 'Signed in as %s — all Public and Member-Only downloads below are unlocked.', 'mileym3dia-hud' ), $m3_cu->display_name ?: $m3_cu->user_login ) ); ?>
+					</span>
+				</div>
+				<a href="<?php echo esc_url( wp_logout_url( get_permalink() ) ); ?>" class="m3-btn m3-btn-outline m3-btn-sm">
+					<?php esc_html_e( 'LOG OUT', 'mileym3dia-hud' ); ?>
+				</a>
+			<?php else : ?>
+				<div class="m3-access-status-copy">
+					<span class="m3-access-pill m3-access-pill--public"><?php esc_html_e( 'GUEST BROWSING', 'mileym3dia-hud' ); ?></span>
+					<span><?php esc_html_e( 'Items marked OPEN DOWNLOAD are instant. Sign in or create a free account to unlock Member-Only packs.', 'mileym3dia-hud' ); ?></span>
+				</div>
+				<a href="<?php echo esc_url( m3_hud_login_url( get_permalink() ) ); ?>" class="m3-btn m3-btn-primary m3-btn-sm">
+					<?php esc_html_e( 'LOGIN / REGISTER ›', 'mileym3dia-hud' ); ?>
+				</a>
+			<?php endif; ?>
+		</div>
+
 		<div id="hudResScope">
 			<?php
 			if ( 'spotlight-plus-tools' === $m3_card_layout && $m3_res_query->have_posts() ) :
@@ -93,6 +117,7 @@ $m3_res_query = new WP_Query(
 				$spot_badge  = get_post_meta( $spot_id, '_m3_resource_badge', true );
 				$spot_format = get_post_meta( $spot_id, '_m3_resource_format', true );
 				$spot_compat = get_post_meta( $spot_id, '_m3_resource_compat', true );
+				$spot_access = m3_hud_resource_access_info( $spot_id );
 				?>
 				<!-- Flagship Featured Download Spotlight -->
 				<article class="m3-resource-spotlight" data-m3-spotlight="1">
@@ -102,6 +127,9 @@ $m3_res_query = new WP_Query(
 					<div class="m3-resource-spotlight-body">
 						<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem;">
 							<span class="m3-badge"><span class="m3-badge-dot"></span> <?php echo esc_html( $spot_badge ? $spot_badge : 'FEATURED DOWNLOAD' ); ?></span>
+							<span class="m3-access-pill <?php echo esc_attr( $spot_access['status_class'] ); ?>">
+								<?php echo esc_html( $spot_access['status_label'] ); ?>
+							</span>
 							<?php if ( ! empty( $spot_format ) ) : ?>
 								<span class="m3-meta-mono"><?php echo esc_html( $spot_format ); ?></span>
 							<?php endif; ?>
@@ -167,6 +195,7 @@ $m3_res_query = new WP_Query(
 						$r_badge  = get_post_meta( $rid, '_m3_resource_badge', true );
 						$r_format = get_post_meta( $rid, '_m3_resource_format', true );
 						$r_price  = get_post_meta( $rid, '_m3_resource_price', true );
+						$r_access = m3_hud_resource_access_info( $rid );
 						?>
 						<article class="m3-card" data-cat="<?php echo esc_attr( implode( ' ', $r_slugs ) ); ?>">
 							<a href="<?php the_permalink(); ?>" class="m3-card-media">
@@ -174,6 +203,11 @@ $m3_res_query = new WP_Query(
 								<span class="m3-badge"><span class="m3-badge-dot"></span> <?php echo esc_html( $r_badge ? $r_badge : $r_cat ); ?></span>
 							</a>
 							<div class="m3-card-body">
+								<div style="margin-bottom: 0.45rem;">
+									<span class="m3-access-pill <?php echo esc_attr( $r_access['status_class'] ); ?>">
+										<?php echo esc_html( $r_access['status_label'] ); ?>
+									</span>
+								</div>
 								<h2 class="m3-card-title">
 									<a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
 								</h2>

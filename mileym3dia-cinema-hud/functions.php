@@ -12,9 +12,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'M3_STUDIO_VERSION', '4.0.1' );
+define( 'M3_STUDIO_VERSION', '5.0.0' );
 
 require_once get_theme_file_path( 'inc/customizer.php' );
+require_once get_theme_file_path( 'inc/services-cpt.php' );
+require_once get_theme_file_path( 'inc/auth-portal.php' );
+require_once get_theme_file_path( 'inc/block-patterns.php' );
 
 /**
  * Set up theme defaults and register WordPress features.
@@ -26,6 +29,7 @@ function m3_hud_setup() {
 	add_theme_support( 'responsive-embeds' );
 	add_theme_support( 'wp-block-styles' );
 	add_theme_support( 'align-wide' );
+	add_theme_support( 'editor-styles' );
 	add_theme_support( 'customize-selective-refresh-widgets' );
 
 	add_theme_support(
@@ -73,7 +77,110 @@ function m3_hud_widgets_init() {
 add_action( 'widgets_init', 'm3_hud_widgets_init' );
 
 /**
- * Enqueue theme stylesheet, dynamic Customizer CSS variables, and navigation script.
+ * Convert #RRGGBB hex string to "R, G, B" comma triplet for rgba() CSS rules.
+ *
+ * @param string $hex     Hex color.
+ * @param string $default Fallback triplet.
+ * @return string
+ */
+function m3_hud_hex_to_rgb( $hex, $default = '9, 10, 14' ) {
+	$hex = ltrim( (string) $hex, '#' );
+	if ( 3 === strlen( $hex ) ) {
+		$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+	}
+	if ( 6 !== strlen( $hex ) ) {
+		return $default;
+	}
+	return hexdec( substr( $hex, 0, 2 ) ) . ', ' . hexdec( substr( $hex, 2, 2 ) ) . ', ' . hexdec( substr( $hex, 4, 2 ) );
+}
+
+/**
+ * Build dynamic :root CSS variable overrides from Customizer Colors & Grid Box settings.
+ *
+ * @return string
+ */
+function m3_hud_build_dynamic_css() {
+	$logo_height = max( 24, min( 72, absint( get_theme_mod( 'm3_logo_height', 38 ) ) ) );
+	$preset      = get_theme_mod( 'm3_color_preset', 'custom' );
+
+	$bg_dark    = sanitize_hex_color( get_theme_mod( 'm3_color_bg_dark', '#090A0E' ) ) ?: '#090A0E';
+	$surface    = sanitize_hex_color( get_theme_mod( 'm3_color_surface', '#12141C' ) ) ?: '#12141C';
+	$bg_light   = sanitize_hex_color( get_theme_mod( 'm3_color_bg_light', '#F5F6F8' ) ) ?: '#F5F6F8';
+	$accent     = sanitize_hex_color( get_theme_mod( 'm3_color_accent', '#EE242B' ) ) ?: '#EE242B';
+	$btn_bg     = sanitize_hex_color( get_theme_mod( 'm3_color_btn_bg', '#EE242B' ) ) ?: '#EE242B';
+	$btn_text   = sanitize_hex_color( get_theme_mod( 'm3_color_btn_text', '#FFFFFF' ) ) ?: '#FFFFFF';
+	$elevate    = sanitize_hex_color( get_theme_mod( 'm3_color_elevate', '#EE242B' ) ) ?: '#EE242B';
+	$text_main  = sanitize_hex_color( get_theme_mod( 'm3_color_text_main', '#FFFFFF' ) ) ?: '#FFFFFF';
+	$text_muted = sanitize_hex_color( get_theme_mod( 'm3_color_text_muted', '#A1A7B5' ) ) ?: '#A1A7B5';
+	$text_dark  = sanitize_hex_color( get_theme_mod( 'm3_color_text_dark', '#0B0D13' ) ) ?: '#0B0D13';
+
+	if ( 'royal-obsidian' === $preset ) {
+		$bg_dark  = '#070B14';
+		$surface  = '#0F172A';
+		$bg_light = '#F1F5F9';
+		$accent   = '#2563EB';
+		$btn_bg   = '#EE242B';
+		$elevate  = '#3B82F6';
+	} elseif ( 'midnight-noir' === $preset ) {
+		$bg_dark  = '#040406';
+		$surface  = '#0D0E12';
+		$bg_light = '#EFEFF2';
+		$accent   = '#E11D48';
+		$btn_bg   = '#E11D48';
+		$elevate  = '#E11D48';
+	} elseif ( 'studio-light' === $preset ) {
+		$bg_dark    = '#F5F6F8';
+		$surface    = '#FFFFFF';
+		$bg_light   = '#EAECEF';
+		$text_main  = '#0B0D13';
+		$text_muted = '#4E5463';
+	}
+
+	$svc_ratio_map = array(
+		'portrait'   => '4 / 4.6',
+		'widescreen' => '16 / 10',
+		'classic'    => '4 / 3',
+		'square'     => '1 / 1',
+	);
+	$card_ratio_map = array(
+		'16-10' => '16 / 10',
+		'16-9'  => '16 / 9',
+		'4-3'   => '4 / 3',
+		'1-1'   => '1 / 1',
+	);
+
+	$svc_ratio_key  = get_theme_mod( 'm3_service_tile_ratio', 'portrait' );
+	$card_ratio_key = get_theme_mod( 'm3_card_aspect_ratio', '16-10' );
+	$svc_ratio      = isset( $svc_ratio_map[ $svc_ratio_key ] ) ? $svc_ratio_map[ $svc_ratio_key ] : '4 / 4.6';
+	$card_ratio     = isset( $card_ratio_map[ $card_ratio_key ] ) ? $card_ratio_map[ $card_ratio_key ] : '16 / 10';
+	$overlay_alpha  = round( max( 15, min( 95, intval( get_theme_mod( 'm3_hero_overlay_opacity', 78 ) ) ) ) / 100, 2 );
+
+	$accent_rgb = m3_hud_hex_to_rgb( $accent, '238, 36, 43' );
+	$bg_rgb     = m3_hud_hex_to_rgb( $bg_dark, '9, 10, 14' );
+
+	return sprintf(
+		':root { --m3-logo-height: %dpx; --m3-obsidian: %s; --m3-obsidian-rgb: %s; --m3-surface: %s; --m3-light-bg: %s; --m3-red: %s; --m3-red-soft: rgba(%s, 0.15); --m3-btn-bg: %s; --m3-btn-text: %s; --m3-elevate: %s; --m3-text: %s; --m3-text-sec: %s; --m3-text-dark: %s; --m3-service-tile-ratio: %s; --m3-card-ratio: %s; --m3-hero-overlay-alpha: %s; }',
+		$logo_height,
+		$bg_dark,
+		$bg_rgb,
+		$surface,
+		$bg_light,
+		$accent,
+		$accent_rgb,
+		$btn_bg,
+		$btn_text,
+		$elevate,
+		$text_main,
+		$text_muted,
+		$text_dark,
+		$svc_ratio,
+		$card_ratio,
+		(string) $overlay_alpha
+	);
+}
+
+/**
+ * Enqueue theme stylesheet, dynamic Customizer CSS variables, and navigation/slider script.
  */
 function m3_hud_enqueue() {
 	$style_path = get_theme_file_path( 'style.css' );
@@ -86,11 +193,7 @@ function m3_hud_enqueue() {
 		$style_ver
 	);
 
-	$logo_height = max( 24, min( 72, absint( get_theme_mod( 'm3_logo_height', 38 ) ) ) );
-	wp_add_inline_style(
-		'm3-studio-style',
-		':root { --m3-logo-height: ' . $logo_height . 'px; }'
-	);
+	wp_add_inline_style( 'm3-studio-style', m3_hud_build_dynamic_css() );
 
 	$script_path = get_theme_file_path( 'assets/js/navigation.js' );
 	$script_ver  = file_exists( $script_path ) ? (string) filemtime( $script_path ) : M3_STUDIO_VERSION;
@@ -207,13 +310,24 @@ add_action( 'add_meta_boxes', 'm3_hud_register_meta_boxes' );
 function m3_hud_render_resource_meta_box( $post ) {
 	wp_nonce_field( 'm3_hud_save_resource_meta', 'm3_hud_resource_nonce' );
 
+	$access  = get_post_meta( $post->ID, '_m3_resource_access', true );
 	$badge   = get_post_meta( $post->ID, '_m3_resource_badge', true );
 	$format  = get_post_meta( $post->ID, '_m3_resource_format', true );
 	$compat  = get_post_meta( $post->ID, '_m3_resource_compat', true );
 	$price   = get_post_meta( $post->ID, '_m3_resource_price', true );
 	$dl_url  = get_post_meta( $post->ID, '_m3_resource_download_url', true );
 	$btn_lbl = get_post_meta( $post->ID, '_m3_resource_btn_label', true );
+	if ( '' === $access ) {
+		$access = 'public';
+	}
 	?>
+	<p>
+		<label for="m3_resource_access"><strong><?php esc_html_e( 'Download Access Requirement (when Customizer is set to Per-Resource Toggle)', 'mileym3dia-hud' ); ?></strong></label><br />
+		<select id="m3_resource_access" name="m3_resource_access">
+			<option value="public" <?php selected( $access, 'public' ); ?>><?php esc_html_e( 'Open Public Download (No Login Required)', 'mileym3dia-hud' ); ?></option>
+			<option value="members" <?php selected( $access, 'members' ); ?>><?php esc_html_e( 'Members Only — Require Login / Free Registration', 'mileym3dia-hud' ); ?></option>
+		</select>
+	</p>
 	<p>
 		<label for="m3_resource_badge"><strong><?php esc_html_e( 'Badge Label (e.g. FREE DOWNLOAD, STARTER KIT, AUDIO PRESETS)', 'mileym3dia-hud' ); ?></strong></label><br />
 		<input type="text" id="m3_resource_badge" name="m3_resource_badge" value="<?php echo esc_attr( $badge ); ?>" class="regular-text" />
@@ -258,6 +372,7 @@ function m3_hud_save_resource_meta( $post_id ) {
 	}
 
 	$map = array(
+		'm3_resource_access'    => '_m3_resource_access',
 		'm3_resource_badge'     => '_m3_resource_badge',
 		'm3_resource_format'    => '_m3_resource_format',
 		'm3_resource_compat'    => '_m3_resource_compat',
@@ -373,31 +488,65 @@ function m3_hud_render_brand( $extra_class = '' ) {
 }
 
 /**
- * Escape plain text and style every brand occurrence of MILEYM3DIA so the entire
- * word is white (#FFFFFF) EXCEPT the '3', which is Official M3 Red (#EE242B).
- * Leaves email addresses and domain names (e.g. hello@mileym3dia.com) untouched.
+ * Apply universal MILEYM3DIA red-3 rule AND universal "CREATE. CAPTURE. ELEVATE." highlight
+ * on an already-escaped HTML text node.
  *
- * @param string $text Raw plain text.
- * @return string Safe HTML with styled MILEYM3DIA wordmark spans.
+ * @param string $escaped_text Escaped text chunk.
+ * @return string
  */
-function m3_hud_brand_text( $text ) {
-	$escaped = esc_html( (string) $text );
-	return (string) preg_replace(
+function m3_hud_apply_brand_tokens( $escaped_text ) {
+	$out = (string) preg_replace(
 		'/(?<![@\/.\w])MILEYM3DIA(?!(?:\.[a-z]{2,}|[\-\w]))/i',
 		'<span class="m3-brand-inline">MILEYM<span class="m3-red-3">3</span>DIA</span>',
-		$escaped
+		$escaped_text
 	);
+
+	// Universal fluid motto rule: highlight ELEVATE (and optional trailing period) inside CREATE / CAPTURE / ELEVATE.
+	$out = (string) preg_replace(
+		'/(CREATE(?:\s*[.&bull;\x{2022},]\s*|\s+)CAPTURE(?:\s*[.&bull;\x{2022},]\s*(?:AND\s+)?|\s+))(ELEVATE\.?)/iu',
+		'$1<span class="m3-elevate-word">$2</span>',
+		$out
+	);
+
+	return $out;
 }
 
 /**
- * Filter post/page HTML content so any MILEYM3DIA text node renders white with ONLY the '3' in red,
- * without touching HTML tags, attributes, emails, or URLs.
+ * Escape plain text and style MILEYM3DIA (white + red 3) and CREATE. CAPTURE. ELEVATE. universally.
+ *
+ * @param string $text Raw plain text.
+ * @return string Safe HTML.
+ */
+function m3_hud_brand_text( $text ) {
+	return m3_hud_apply_brand_tokens( esc_html( (string) $text ) );
+}
+
+/**
+ * Format headings/mottos where standalone "ELEVATE." or "CREATE. CAPTURE. ELEVATE." should highlight ELEVATE.
+ *
+ * @param string $text Raw heading/motto string.
+ * @return string Safe HTML.
+ */
+function m3_hud_motto_text( $text ) {
+	$out = m3_hud_brand_text( $text );
+	if ( false === strpos( $out, 'm3-elevate-word' ) ) {
+		$out = (string) preg_replace(
+			'/\b(ELEVATE\.?)(?!\w)/i',
+			'<span class="m3-elevate-word">$1</span>',
+			$out
+		);
+	}
+	return $out;
+}
+
+/**
+ * Filter post/page HTML content so MILEYM3DIA and CREATE. CAPTURE. ELEVATE. follow universal brand styling.
  *
  * @param string $html Rendered HTML content.
  * @return string
  */
 function m3_hud_filter_brand_html( $html ) {
-	if ( empty( $html ) || false === stripos( $html, 'MILEYM3DIA' ) ) {
+	if ( empty( $html ) || ( false === stripos( $html, 'MILEYM3DIA' ) && false === stripos( $html, 'ELEVATE' ) ) ) {
 		return $html;
 	}
 
@@ -420,11 +569,7 @@ function m3_hud_filter_brand_html( $html ) {
 			continue;
 		}
 
-		$chunks[ $i ] = (string) preg_replace(
-			'/(?<![@\/.\w])MILEYM3DIA(?!(?:\.[a-z]{2,}|[\-\w]))/i',
-			'<span class="m3-brand-inline">MILEYM<span class="m3-red-3">3</span>DIA</span>',
-			$chunk
-		);
+		$chunks[ $i ] = m3_hud_apply_brand_tokens( $chunk );
 	}
 
 	return implode( '', $chunks );
@@ -444,6 +589,76 @@ function m3_hud_hero_image_url( $fullbleed = true ) {
 		return $custom;
 	}
 	return m3_hud_asset_url( $fullbleed ? 'images/hero-fullbleed.jpg' : 'images/hero-cinema.jpg' );
+}
+
+/**
+ * Resolve Hero background video URL (checks Media Library video attachment first, then direct URL).
+ *
+ * @return string
+ */
+function m3_hud_get_hero_video_url() {
+	$vid_id = absint( get_theme_mod( 'm3_hero_video_id', 0 ) );
+	if ( $vid_id > 0 ) {
+		$att_url = wp_get_attachment_url( $vid_id );
+		if ( $att_url ) {
+			return $att_url;
+		}
+	}
+	$direct = trim( (string) get_theme_mod( 'm3_hero_video_url', '' ) );
+	return $direct;
+}
+
+/**
+ * Return structured Hero slides array with per-slide image URL, X% Left/Right shift, Y% Up/Down shift, and label.
+ *
+ * @param bool   $fullbleed  Whether fullbleed fallback photo should be used for Slide 1.
+ * @param string $media_mode Optional override ('single', 'slider', 'video').
+ * @return array<int, array{url:string, x:int, y:int, label:string}>
+ */
+function m3_hud_get_hero_slides( $fullbleed = true, $media_mode = '' ) {
+	if ( '' === $media_mode ) {
+		$media_mode = get_theme_mod( 'm3_hero_media_mode', 'single' );
+	}
+
+	$fallbacks = array(
+		1 => m3_hud_hero_image_url( $fullbleed ),
+		2 => m3_hud_asset_url( 'images/card-web.jpg' ),
+		3 => m3_hud_asset_url( 'images/card-music.jpg' ),
+	);
+
+	$s1_x = m3_hud_sanitize_pct( get_theme_mod( 'm3_hero_slide_1_x', 68 ) );
+	$s1_y = m3_hud_sanitize_pct( get_theme_mod( 'm3_hero_slide_1_y', 50 ) );
+	$s1_l = get_theme_mod( 'm3_hero_slide_1_label', '01 · FILM & CINEMA' );
+
+	$slides = array(
+		array(
+			'url'   => $fallbacks[1],
+			'x'     => $s1_x,
+			'y'     => $s1_y,
+			'label' => $s1_l,
+		),
+	);
+
+	if ( 'slider' === $media_mode ) {
+		$s2_img = get_theme_mod( 'm3_hero_slide_2_image', '' );
+		$s3_img = get_theme_mod( 'm3_hero_slide_3_image', '' );
+
+		$slides[] = array(
+			'url'   => ! empty( $s2_img ) ? $s2_img : $fallbacks[2],
+			'x'     => m3_hud_sanitize_pct( get_theme_mod( 'm3_hero_slide_2_x', 50 ) ),
+			'y'     => m3_hud_sanitize_pct( get_theme_mod( 'm3_hero_slide_2_y', 50 ) ),
+			'label' => get_theme_mod( 'm3_hero_slide_2_label', '02 · WEB & PLATFORMS' ),
+		);
+
+		$slides[] = array(
+			'url'   => ! empty( $s3_img ) ? $s3_img : $fallbacks[3],
+			'x'     => m3_hud_sanitize_pct( get_theme_mod( 'm3_hero_slide_3_x', 50 ) ),
+			'y'     => m3_hud_sanitize_pct( get_theme_mod( 'm3_hero_slide_3_y', 50 ) ),
+			'label' => get_theme_mod( 'm3_hero_slide_3_label', '03 · SOUND & IDENTITY' ),
+		);
+	}
+
+	return $slides;
 }
 
 /**

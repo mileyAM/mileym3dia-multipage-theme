@@ -36,8 +36,12 @@ if ( empty( $m3_budget_opts ) ) {
 	$m3_budget_opts = m3_hud_parse_lines( m3_hud_default_budgets_list() );
 }
 
-$m3_sent        = isset( $_GET['status'] ) && 'sent' === sanitize_key( wp_unslash( $_GET['status'] ) );
-$m3_prefill_svc = isset( $_GET['service'] ) ? sanitize_text_field( wp_unslash( $_GET['service'] ) ) : '';
+$m3_sent        = isset( $_GET['status'] ) && 'sent' === sanitize_key( wp_unslash( $_GET['status'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+$m3_prefill_svc = isset( $_GET['service'] ) ? sanitize_text_field( wp_unslash( $_GET['service'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+$m3_prefill_mj  = isset( $_GET['minijob'] ) ? sanitize_text_field( wp_unslash( $_GET['minijob'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+if ( ! empty( $m3_prefill_svc ) && ! in_array( $m3_prefill_svc, $m3_service_opts, true ) ) {
+	array_unshift( $m3_service_opts, $m3_prefill_svc );
+}
 
 get_template_part(
 	'template-parts/subpage-hud-header',
@@ -151,7 +155,7 @@ get_template_part(
 
 				<div class="m3-field">
 					<label for="m3_notes"><?php esc_html_e( 'Message *', 'mileym3dia-hud' ); ?></label>
-					<textarea id="m3_notes" name="m3_notes" rows="4" class="m3-input" required placeholder="<?php esc_attr_e( 'Tell us about your project, goals, and target dates...', 'mileym3dia-hud' ); ?>"></textarea>
+					<textarea id="m3_notes" name="m3_notes" rows="4" class="m3-input" required placeholder="<?php esc_attr_e( 'Tell us about your project, goals, and target dates...', 'mileym3dia-hud' ); ?>"><?php echo ! empty( $m3_prefill_mj ) ? esc_textarea( sprintf( __( "Interested in Mini-Job: %s\n\nProject details & timeline: ", 'mileym3dia-hud' ), $m3_prefill_mj ) ) : ''; ?></textarea>
 				</div>
 
 				<button type="submit" class="m3-btn m3-btn-primary" style="width: 100%;">

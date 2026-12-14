@@ -33,6 +33,8 @@ $m3_contact_url   = m3_hud_page_url( 'contact' );
 		$m3_dl_url = get_post_meta( $m3_rid, '_m3_resource_download_url', true );
 		$m3_btn    = get_post_meta( $m3_rid, '_m3_resource_btn_label', true );
 
+		$m3_access = m3_hud_resource_access_info( $m3_rid );
+
 		if ( empty( $m3_badge ) ) {
 			$m3_badge = __( 'FREE DOWNLOAD', 'mileym3dia-hud' );
 		}
@@ -45,10 +47,8 @@ $m3_contact_url   = m3_hud_page_url( 'contact' );
 		if ( empty( $m3_price ) ) {
 			$m3_price = __( 'Free · Commercial & Personal Use', 'mileym3dia-hud' );
 		}
-		if ( empty( $m3_btn ) ) {
-			$m3_btn = ! empty( $m3_dl_url ) ? __( 'DOWNLOAD RESOURCE ↓', 'mileym3dia-hud' ) : __( 'GET INSTANT ACCESS ›', 'mileym3dia-hud' );
-		}
-		$m3_action_href = ! empty( $m3_dl_url ) ? $m3_dl_url : add_query_arg( 'resource', get_post_field( 'post_name', $m3_rid ), $m3_hub_url );
+		$m3_btn         = $m3_access['button_label'];
+		$m3_action_href = $m3_access['action_url'];
 		?>
 
 		<section class="m3-page-hero">
@@ -61,6 +61,9 @@ $m3_contact_url   = m3_hud_page_url( 'contact' );
 				<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; margin-bottom: 0.65rem;">
 					<span class="m3-eyebrow" style="margin-bottom: 0;"><?php echo esc_html( $m3_cat ); ?></span>
 					<span class="m3-badge"><span class="m3-badge-dot"></span> <?php echo esc_html( $m3_badge ); ?></span>
+					<span class="m3-access-pill <?php echo esc_attr( $m3_access['status_class'] ); ?>">
+						<?php echo esc_html( $m3_access['status_label'] ); ?>
+					</span>
 				</div>
 				<h1 class="m3-h1" style="max-width: 24ch;"><?php the_title(); ?></h1>
 				<?php if ( has_excerpt() ) : ?>
@@ -75,7 +78,7 @@ $m3_contact_url   = m3_hud_page_url( 'contact' );
 			<div class="m3-wrap">
 				<div class="m3-resource-single-grid">
 					<div>
-						<div class="m3-hero-media" style="margin-bottom: 2rem;">
+						<div class="m3-hero-media" style="margin-bottom: 2rem; width: 100%;">
 							<img src="<?php echo esc_url( m3_hud_card_image( $m3_rid, 0 ) ); ?>" alt="<?php the_title_attribute(); ?>" />
 						</div>
 
@@ -105,10 +108,21 @@ $m3_contact_url   = m3_hud_page_url( 'contact' );
 					<!-- Sticky Right-Hand Download & Specifications Card -->
 					<aside class="m3-resource-buy-card" aria-label="<?php esc_attr_e( 'Resource Download and Specifications', 'mileym3dia-hud' ); ?>">
 						<div>
-							<span class="m3-badge" style="margin-bottom: 0.7rem;"><span class="m3-badge-dot"></span> <?php echo esc_html( $m3_badge ); ?></span>
+							<div style="display:flex; flex-wrap:wrap; gap:0.45rem; margin-bottom:0.7rem;">
+								<span class="m3-badge"><span class="m3-badge-dot"></span> <?php echo esc_html( $m3_badge ); ?></span>
+								<span class="m3-access-pill <?php echo esc_attr( $m3_access['status_class'] ); ?>">
+									<?php echo esc_html( $m3_access['status_label'] ); ?>
+								</span>
+							</div>
 							<h2 class="m3-h3" style="margin-bottom: 0.3rem;"><?php echo esc_html( $m3_price ); ?></h2>
 							<p style="font-size: 0.86rem; color: var(--m3-text-sec);">
-								<?php esc_html_e( 'Built and tested inside our studio workflow and ready to use immediately.', 'mileym3dia-hud' ); ?>
+								<?php
+								if ( ! $m3_access['can_download'] ) {
+									esc_html_e( 'This pack requires a free MILEYM3DIA member account. Sign in or register below to download immediately.', 'mileym3dia-hud' );
+								} else {
+									esc_html_e( 'Built and tested inside our studio workflow and ready to use immediately.', 'mileym3dia-hud' );
+								}
+								?>
 							</p>
 						</div>
 
@@ -116,12 +130,16 @@ $m3_contact_url   = m3_hud_page_url( 'contact' );
 							class="m3-btn m3-btn-primary"
 							style="width: 100%; justify-content: center;"
 							href="<?php echo esc_url( $m3_action_href ); ?>"
-							<?php echo ! empty( $m3_dl_url ) ? 'target="_blank" rel="noopener"' : ''; ?>
+							<?php echo $m3_access['is_external'] ? 'target="_blank" rel="noopener"' : ''; ?>
 						>
 							<?php echo esc_html( $m3_btn ); ?>
 						</a>
 
 						<div class="m3-spec-list">
+							<div class="m3-spec-row">
+								<span class="m3-spec-label"><?php esc_html_e( 'Access', 'mileym3dia-hud' ); ?></span>
+								<span class="m3-spec-val"><?php echo esc_html( $m3_access['requires_login'] ? __( 'Members (Free Login)', 'mileym3dia-hud' ) : __( 'Public (Open)', 'mileym3dia-hud' ) ); ?></span>
+							</div>
 							<div class="m3-spec-row">
 								<span class="m3-spec-label"><?php esc_html_e( 'Category', 'mileym3dia-hud' ); ?></span>
 								<span class="m3-spec-val"><?php echo esc_html( $m3_cat ); ?></span>

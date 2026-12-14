@@ -34,7 +34,7 @@ $m3_socials = array_filter(
 					<?php m3_hud_render_brand(); ?>
 				</div>
 				<div style="font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--m3-text-muted); margin-bottom: 0.7rem;">
-					<?php esc_html_e( 'CREATE. CAPTURE. ELEVATE.', 'mileym3dia-hud' ); ?>
+					<?php echo wp_kses_post( m3_hud_motto_text( 'CREATE. CAPTURE. ELEVATE.' ) ); ?>
 				</div>
 				<p style="font-size: 0.88rem; color: var(--m3-text-sec); max-width: 30ch;">
 					<?php echo wp_kses_post( m3_hud_brand_text( $m3_blurb ) ); ?>
@@ -77,18 +77,30 @@ $m3_socials = array_filter(
 					);
 					?>
 				<?php else : ?>
+					<?php
+					$m3_ft_svcs = get_posts(
+						array(
+							'post_type'      => 'm3_service',
+							'post_status'    => 'publish',
+							'posts_per_page' => 5,
+							'orderby'        => array( 'menu_order' => 'ASC', 'ID' => 'ASC' ),
+						)
+					);
+					?>
 					<ul>
-						<li><a href="<?php echo esc_url( m3_hud_page_url( 'services' ) . '#video-production' ); ?>"><?php esc_html_e( 'Video Production', 'mileym3dia-hud' ); ?></a></li>
-						<li><a href="<?php echo esc_url( m3_hud_page_url( 'services' ) . '#web-design' ); ?>"><?php esc_html_e( 'Web Design & WordPress', 'mileym3dia-hud' ); ?></a></li>
-						<li><a href="<?php echo esc_url( m3_hud_page_url( 'services' ) . '#music-production' ); ?>"><?php esc_html_e( 'Music Production', 'mileym3dia-hud' ); ?></a></li>
-						<li><a href="<?php echo esc_url( m3_hud_page_url( 'services' ) . '#branding-design' ); ?>"><?php esc_html_e( 'Branding & Content', 'mileym3dia-hud' ); ?></a></li>
-						<li><a href="<?php echo esc_url( m3_hud_page_url( 'resources' ) ); ?>"><?php esc_html_e( 'Digital Tools', 'mileym3dia-hud' ); ?></a></li>
+						<?php if ( ! empty( $m3_ft_svcs ) ) : ?>
+							<?php foreach ( $m3_ft_svcs as $ft_s ) : ?>
+								<li><a href="<?php echo esc_url( get_permalink( $ft_s->ID ) ); ?>"><?php echo esc_html( $ft_s->post_title ); ?></a></li>
+							<?php endforeach; ?>
+						<?php else : ?>
+							<li><a href="<?php echo esc_url( m3_hud_page_url( 'services' ) ); ?>"><?php esc_html_e( 'All Studio Services', 'mileym3dia-hud' ); ?></a></li>
+						<?php endif; ?>
 					</ul>
 				<?php endif; ?>
 			</div>
 
 			<div class="m3-footer-col">
-				<h4><?php esc_html_e( 'Resources', 'mileym3dia-hud' ); ?></h4>
+				<h4><?php esc_html_e( 'Resources & Account', 'mileym3dia-hud' ); ?></h4>
 				<?php if ( has_nav_menu( 'footer_resources' ) ) : ?>
 					<?php
 					wp_nav_menu(
@@ -101,10 +113,14 @@ $m3_socials = array_filter(
 					?>
 				<?php else : ?>
 					<ul>
-						<li><a href="<?php echo esc_url( m3_hud_page_url( 'resources' ) ); ?>"><?php esc_html_e( 'Free Downloads', 'mileym3dia-hud' ); ?></a></li>
-						<li><a href="<?php echo esc_url( m3_hud_page_url( 'resources' ) ); ?>"><?php esc_html_e( 'Templates & Kits', 'mileym3dia-hud' ); ?></a></li>
-						<li><a href="<?php echo esc_url( m3_hud_page_url( 'resources' ) ); ?>"><?php esc_html_e( 'LUTs & Audio Presets', 'mileym3dia-hud' ); ?></a></li>
+						<li><a href="<?php echo esc_url( m3_hud_page_url( 'resources' ) ); ?>"><?php esc_html_e( 'Tools & Downloads', 'mileym3dia-hud' ); ?></a></li>
 						<li><a href="<?php echo esc_url( m3_hud_page_url( 'creator-hub' ) ); ?>"><?php esc_html_e( 'Creator Hub', 'mileym3dia-hud' ); ?></a></li>
+						<?php if ( is_user_logged_in() ) : ?>
+							<li><a href="<?php echo esc_url( m3_hud_login_url() ); ?>"><?php esc_html_e( 'Member Downloads', 'mileym3dia-hud' ); ?></a></li>
+							<li><a href="<?php echo esc_url( wp_logout_url( home_url( '/' ) ) ); ?>"><?php esc_html_e( 'Log Out', 'mileym3dia-hud' ); ?></a></li>
+						<?php else : ?>
+							<li><a href="<?php echo esc_url( m3_hud_login_url() ); ?>"><?php esc_html_e( 'Member Login / Register', 'mileym3dia-hud' ); ?></a></li>
+						<?php endif; ?>
 					</ul>
 				<?php endif; ?>
 			</div>
@@ -140,7 +156,7 @@ $m3_socials = array_filter(
 				&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo wp_kses_post( m3_hud_brand_text( get_bloginfo( 'name' ) ? get_bloginfo( 'name' ) : 'MILEYM3DIA' ) ); ?>. <?php esc_html_e( 'All rights reserved.', 'mileym3dia-hud' ); ?>
 			</span>
 			<span style="letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.72rem;">
-				<?php esc_html_e( 'CREATE. CAPTURE. ELEVATE.', 'mileym3dia-hud' ); ?>
+				<?php echo wp_kses_post( m3_hud_motto_text( 'CREATE. CAPTURE. ELEVATE.' ) ); ?>
 			</span>
 		</div>
 	</div>

@@ -1,7 +1,7 @@
 <?php
 /**
- * Single Blog Post (with Blog Sidebar) & Single Portfolio Project Template
- * (Single Resources/Downloads are rendered by single-m3_resource.php)
+ * Single Blog Post (with Blog Sidebar + Previous/Next Post Cards) & Single Portfolio Project Template
+ * (Single Services use single-m3_service.php; Single Resources use single-m3_resource.php)
  *
  * @package mileym3dia-hud
  */
@@ -67,7 +67,7 @@ get_header();
 			<div class="m3-wrap">
 				<div class="<?php echo esc_attr( $m3_layout_cls ); ?>">
 					<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
-						<div class="m3-hero-media" style="margin-bottom: 2.25rem; max-width: 880px;">
+						<div class="m3-hero-media" style="margin-bottom: 2.25rem; max-width: 880px; width: 100%;">
 							<img src="<?php echo esc_url( m3_hud_card_image( $m3_pid, 0 ) ); ?>" alt="<?php the_title_attribute(); ?>" />
 						</div>
 
@@ -84,21 +84,88 @@ get_header();
 							?>
 						</div>
 
-						<div style="margin-top: 2.75rem; padding-top: 1.75rem; border-top: 1px solid var(--m3-border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;">
-							<a class="m3-btn m3-btn-outline" href="<?php echo esc_url( $m3_back_url ); ?>">
-								<?php echo esc_html( $m3_back_lbl ); ?>
-							</a>
-							<div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
-								<?php if ( ! empty( $m3_proj_url ) ) : ?>
-									<a class="m3-btn m3-btn-outline" href="<?php echo esc_url( $m3_proj_url ); ?>" target="_blank" rel="noopener">
-										<?php esc_html_e( 'VISIT LIVE PROJECT ↗', 'mileym3dia-hud' ); ?>
-									</a>
-								<?php endif; ?>
-								<a class="m3-btn m3-btn-primary" href="<?php echo esc_url( m3_hud_page_url( 'contact' ) ); ?>">
-									<?php esc_html_e( 'START A PROJECT ›', 'mileym3dia-hud' ); ?>
+						<?php if ( $m3_is_post ) : ?>
+							<?php
+							// Previous Post / Next Post Navigation (with wrap-around fallback so both directions are always rich & navigable).
+							$m3_prev_post = get_previous_post();
+							$m3_next_post = get_next_post();
+
+							if ( ! ( $m3_prev_post instanceof WP_Post ) ) {
+								$latest_wrap = get_posts(
+									array(
+										'post_type'      => 'post',
+										'post_status'    => 'publish',
+										'posts_per_page' => 1,
+										'post__not_in'   => array( $m3_pid ),
+										'orderby'        => 'date',
+										'order'          => 'DESC',
+									)
+								);
+								if ( ! empty( $latest_wrap ) ) {
+									$m3_prev_post = $latest_wrap[0];
+								}
+							}
+
+							if ( ! ( $m3_next_post instanceof WP_Post ) ) {
+								$oldest_wrap = get_posts(
+									array(
+										'post_type'      => 'post',
+										'post_status'    => 'publish',
+										'posts_per_page' => 1,
+										'post__not_in'   => array( $m3_pid, ( $m3_prev_post instanceof WP_Post ) ? $m3_prev_post->ID : 0 ),
+										'orderby'        => 'date',
+										'order'          => 'ASC',
+									)
+								);
+								if ( ! empty( $oldest_wrap ) ) {
+									$m3_next_post = $oldest_wrap[0];
+								}
+							}
+							?>
+							<?php if ( ( $m3_prev_post instanceof WP_Post ) || ( $m3_next_post instanceof WP_Post ) ) : ?>
+								<nav class="m3-post-nav" aria-label="<?php esc_attr_e( 'Previous and Next Articles', 'mileym3dia-hud' ); ?>">
+									<?php if ( $m3_prev_post instanceof WP_Post ) : ?>
+										<a href="<?php echo esc_url( get_permalink( $m3_prev_post->ID ) ); ?>" class="m3-post-nav-card m3-post-nav-card--prev" rel="prev">
+											<div class="m3-post-nav-thumb">
+												<img src="<?php echo esc_url( m3_hud_card_image( $m3_prev_post->ID, 1 ) ); ?>" alt="<?php echo esc_attr( get_the_title( $m3_prev_post->ID ) ); ?>" loading="lazy" />
+											</div>
+											<div class="m3-post-nav-body">
+												<span class="m3-post-nav-kicker"><?php esc_html_e( '← PREVIOUS POST', 'mileym3dia-hud' ); ?></span>
+												<strong class="m3-post-nav-title"><?php echo esc_html( get_the_title( $m3_prev_post->ID ) ); ?></strong>
+											</div>
+										</a>
+									<?php endif; ?>
+
+									<?php if ( $m3_next_post instanceof WP_Post ) : ?>
+										<a href="<?php echo esc_url( get_permalink( $m3_next_post->ID ) ); ?>" class="m3-post-nav-card m3-post-nav-card--next" rel="next">
+											<div class="m3-post-nav-body">
+												<span class="m3-post-nav-kicker"><?php esc_html_e( 'NEXT POST →', 'mileym3dia-hud' ); ?></span>
+												<strong class="m3-post-nav-title"><?php echo esc_html( get_the_title( $m3_next_post->ID ) ); ?></strong>
+											</div>
+											<div class="m3-post-nav-thumb">
+												<img src="<?php echo esc_url( m3_hud_card_image( $m3_next_post->ID, 2 ) ); ?>" alt="<?php echo esc_attr( get_the_title( $m3_next_post->ID ) ); ?>" loading="lazy" />
+											</div>
+										</a>
+									<?php endif; ?>
+								</nav>
+							<?php endif; ?>
+						<?php else : ?>
+							<div style="margin-top: 2.75rem; padding-top: 1.75rem; border-top: 1px solid var(--m3-border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;">
+								<a class="m3-btn m3-btn-outline" href="<?php echo esc_url( $m3_back_url ); ?>">
+									<?php echo esc_html( $m3_back_lbl ); ?>
 								</a>
+								<div style="display: flex; flex-wrap: wrap; gap: 0.65rem;">
+									<?php if ( ! empty( $m3_proj_url ) ) : ?>
+										<a class="m3-btn m3-btn-outline" href="<?php echo esc_url( $m3_proj_url ); ?>" target="_blank" rel="noopener">
+											<?php esc_html_e( 'VISIT LIVE PROJECT ↗', 'mileym3dia-hud' ); ?>
+										</a>
+									<?php endif; ?>
+									<a class="m3-btn m3-btn-primary" href="<?php echo esc_url( m3_hud_page_url( 'contact' ) ); ?>">
+										<?php esc_html_e( 'START A PROJECT ›', 'mileym3dia-hud' ); ?>
+									</a>
+								</div>
 							</div>
-						</div>
+						<?php endif; ?>
 					</article>
 
 					<?php if ( 'none' !== $m3_sidebar_pos ) : ?>
